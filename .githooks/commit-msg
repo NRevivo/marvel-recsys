@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Rejects commits that carry AI/Claude attribution or a Claude author identity.
+# Enable once per clone:  git config core.hooksPath .githooks
+msg_file="$1"
+if grep -qiE 'co-authored-by:.*(claude|anthropic)|generated with.*claude|claude\.ai/code|noreply@anthropic\.com' "$msg_file"; then
+  echo "commit-msg: AI attribution found in commit message — remove it (see CLAUDE.md)." >&2
+  exit 1
+fi
+ident="$(git var GIT_AUTHOR_IDENT) $(git var GIT_COMMITTER_IDENT)"
+if echo "$ident" | grep -qiE 'claude|anthropic'; then
+  echo "commit-msg: author/committer is not the repo owner: $ident" >&2
+  echo "Set git config user.name / user.email in this repo (see CLAUDE.md)." >&2
+  exit 1
+fi

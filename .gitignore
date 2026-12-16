@@ -1,0 +1,45 @@
+# --- Data: never committed (MovieLens license + size) ---
+data/**
+!data/
+!data/raw/
+!data/processed/
+!data/**/.gitkeep
+*.zip
+*.parquet
+*.csv
+# Hand-made Marvel resources ARE versioned
+!resources/**/*.csv
+!resources/**/*.json
+
+# --- Experiments & model artifacts ---
+mlruns/
+mlartifacts/
+artifacts/
+*.pt
+*.pth
+*.ckpt
+*.npz
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+dist/
+build/
+
+# --- Frontend (stage 9) ---
+frontend/node_modules/
+frontend/dist/
+
+# --- Env / secrets / OS ---
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
