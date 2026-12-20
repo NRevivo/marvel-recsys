@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Design tokens. Mirrors the design canvas: near-black, one red accent, liquid glass. */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+
+  --color-accent: #e62429;
+  --color-accent-soft: #ff6b6f; /* accent for small text on black, passes 4.5:1 */
+  --color-surface: #1c1c1e; /* grouped cards on black */
+  --color-sheet: #0e0e10;
+  --color-skeleton: #1a1a1c;
+
+  --radius-poster: 14px;
+  --radius-card: 24px;
+
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@layer base {
+  html {
+    background: #000;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+/* Liquid glass: only over content (hero, posters), never on flat black. */
+@utility glass {
+  background: rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.38),
+    inset 0 -1px 0 rgb(255 255 255 / 0.06),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.2),
+    0 10px 30px rgb(0 0 0 / 0.35);
+}
+
+/* Red-tinted glass for the one primary action on a screen. */
+@utility glass-tint {
+  background: color-mix(in srgb, var(--color-accent) 80%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -1px 0 rgb(0 0 0 / 0.1),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.25),
+    0 10px 30px rgb(0 0 0 / 0.35);
+}
+
+/* Soft blur that fades out downward, used as the scroll-edge bar. */
+@utility scroll-edge {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask-image: linear-gradient(#000 55%, transparent);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Skeleton block with a slow shimmer. */
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-skeleton);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
