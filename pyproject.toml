@@ -13,6 +13,8 @@ dependencies = [
     "duckdb>=1.1",
     "matplotlib>=3.9",
     "pyyaml>=6.0",
+    # Stage 3: sparse user x film matrix for item-based CF
+    "scipy>=1.18.1",
     "certifi>=2026.11.20",
 ]
 # Later stages add their own dependencies when you reach them, e.g.:

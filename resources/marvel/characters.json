@@ -1,0 +1,3600 @@
+{
+  "characters": [
+    {
+      "name": "Tony Stark",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0371746",
+          "title": "Iron Man (2008)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1228705",
+          "title": "Iron Man 2 (2010)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1300854",
+          "title": "Iron Man 3 (2013)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt2250912",
+          "title": "Spider-Man: Homecoming (2017)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Steve Rogers",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0103923",
+          "title": "Captain America (1990)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0458339",
+          "title": "Captain America: The First Avenger (2011)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1843866",
+          "title": "Captain America: The Winter Soldier (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Sam Wilson",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1843866",
+          "title": "Captain America: The Winter Soldier (2014)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt0478970",
+          "title": "Ant-Man (2015)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt9208876",
+          "title": "The Falcon and the Winter Soldier (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt14513804",
+          "title": "Captain America: Brave New World (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Bucky Barnes",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0458339",
+          "title": "Captain America: The First Avenger (2011)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1843866",
+          "title": "Captain America: The Winter Soldier (2014)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt9208876",
+          "title": "The Falcon and the Winter Soldier (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt20969586",
+          "title": "Thunderbolts* (2025)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Thor",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0800369",
+          "title": "Thor (2011)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1981115",
+          "title": "Thor: The Dark World (2013)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3501632",
+          "title": "Thor: Ragnarok (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt10648342",
+          "title": "Thor: Love and Thunder (2022)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Loki",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0800369",
+          "title": "Thor (2011)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1981115",
+          "title": "Thor: The Dark World (2013)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3501632",
+          "title": "Thor: Ragnarok (2017)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt9140554",
+          "title": "Loki (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Bruce Banner",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0286716",
+          "title": "Hulk (2003)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0800080",
+          "title": "The Incredible Hulk (2008)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3501632",
+          "title": "Thor: Ragnarok (2017)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10857160",
+          "title": "She-Hulk: Attorney at Law (2022)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt22084616",
+          "title": "Spider-Man: Brand New Day (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Natasha Romanoff",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1228705",
+          "title": "Iron Man 2 (2010)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1843866",
+          "title": "Captain America: The Winter Soldier (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3480822",
+          "title": "Black Widow (2021)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Yelena Belova",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt3480822",
+          "title": "Black Widow (2021)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10160804",
+          "title": "Hawkeye (2021)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt20969586",
+          "title": "Thunderbolts* (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt16027014",
+          "title": "Marvel Zombies (2025)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Sentry",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt20969586",
+          "title": "Thunderbolts* (2025)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Clint Barton",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10160804",
+          "title": "Hawkeye (2021)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Nick Fury",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1228705",
+          "title": "Iron Man 2 (2010)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1843866",
+          "title": "Captain America: The Winter Soldier (2014)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4154664",
+          "title": "Captain Marvel (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt6320628",
+          "title": "Spider-Man: Far From Home (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10676048",
+          "title": "The Marvels (2023)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt13157618",
+          "title": "Secret Invasion (2023)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Peter Parker",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0145487",
+          "title": "Spider-Man (2002)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0316654",
+          "title": "Spider-Man 2 (2004)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0413300",
+          "title": "Spider-Man 3 (2007)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0948470",
+          "title": "The Amazing Spider-Man (2012)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1872181",
+          "title": "The Amazing Spider-Man 2 (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt2250912",
+          "title": "Spider-Man: Homecoming (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt6320628",
+          "title": "Spider-Man: Far From Home (2019)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt10872600",
+          "title": "Spider-Man: No Way Home (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt22084616",
+          "title": "Spider-Man: Brand New Day (2026)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt16027074",
+          "title": "Your Friendly Neighborhood Spider-Man (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4633694",
+          "title": "Spider-Man: Into the Spider-Verse (2018)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt9362722",
+          "title": "Spider-Man: Across the Spider-Verse (2023)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "cameo"
+        }
+      ]
+    },
+    {
+      "name": "Miles Morales",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4633694",
+          "title": "Spider-Man: Into the Spider-Verse (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt9362722",
+          "title": "Spider-Man: Across the Spider-Verse (2023)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Ben Reilly",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt30460310",
+          "title": "Spider-Noir (2026)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Stephen Strange",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1211837",
+          "title": "Doctor Strange (2016)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt10872600",
+          "title": "Spider-Man: No Way Home (2021)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt9419884",
+          "title": "Doctor Strange in the Multiverse of Madness (2022)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt10168312",
+          "title": "What If...? (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Carol Danvers",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4154664",
+          "title": "Captain Marvel (2019)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt10676048",
+          "title": "The Marvels (2023)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Kamala Khan",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt10857164",
+          "title": "Ms. Marvel (2022)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt10676048",
+          "title": "The Marvels (2023)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt16027014",
+          "title": "Marvel Zombies (2025)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Scott Lang",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0478970",
+          "title": "Ant-Man (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt5095030",
+          "title": "Ant-Man and the Wasp (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10954600",
+          "title": "Ant-Man and the Wasp: Quantumania (2023)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Wanda Maximoff",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt9140560",
+          "title": "WandaVision (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt9419884",
+          "title": "Doctor Strange in the Multiverse of Madness (2022)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Agatha Harkness",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9140560",
+          "title": "WandaVision (2021)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt15571732",
+          "title": "Agatha All Along (2024)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Vision",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt9140560",
+          "title": "WandaVision (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt23112594",
+          "title": "VisionQuest (2026)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Shuri",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1825683",
+          "title": "Black Panther (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt9114286",
+          "title": "Black Panther: Wakanda Forever (2022)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Namor",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9114286",
+          "title": "Black Panther: Wakanda Forever (2022)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Riri Williams",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9114286",
+          "title": "Black Panther: Wakanda Forever (2022)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt13623126",
+          "title": "Ironheart (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt16027014",
+          "title": "Marvel Zombies (2025)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Shang-Chi",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9376612",
+          "title": "Shang-Chi and the Legend of the Ten Rings (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Logan",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0120903",
+          "title": "X-Men (2000)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0290334",
+          "title": "X2 (2003)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0376994",
+          "title": "X-Men: The Last Stand (2006)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0458525",
+          "title": "X-Men Origins: Wolverine (2009)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1270798",
+          "title": "X-Men: First Class (2011)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt1430132",
+          "title": "The Wolverine (2013)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1877832",
+          "title": "X-Men: Days of Future Past (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3385516",
+          "title": "X-Men: Apocalypse (2016)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt3315342",
+          "title": "Logan (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt6263850",
+          "title": "Deadpool & Wolverine (2024)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt16026746",
+          "title": "X-Men '97 (2024)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Deadpool",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0458525",
+          "title": "X-Men Origins: Wolverine (2009)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt1431045",
+          "title": "Deadpool (2016)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt5463162",
+          "title": "Deadpool 2 (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt6263850",
+          "title": "Deadpool & Wolverine (2024)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Charles Xavier",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0120903",
+          "title": "X-Men (2000)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt0290334",
+          "title": "X2 (2003)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt0376994",
+          "title": "X-Men: The Last Stand (2006)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1270798",
+          "title": "X-Men: First Class (2011)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1877832",
+          "title": "X-Men: Days of Future Past (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3385516",
+          "title": "X-Men: Apocalypse (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt6565702",
+          "title": "Dark Phoenix (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3315342",
+          "title": "Logan (2017)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt16026746",
+          "title": "X-Men '97 (2024)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt9419884",
+          "title": "Doctor Strange in the Multiverse of Madness (2022)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt5114356",
+          "title": "Legion (2017)",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "name": "Magneto",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0120903",
+          "title": "X-Men (2000)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt0290334",
+          "title": "X2 (2003)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt0376994",
+          "title": "X-Men: The Last Stand (2006)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1270798",
+          "title": "X-Men: First Class (2011)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1877832",
+          "title": "X-Men: Days of Future Past (2014)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3385516",
+          "title": "X-Men: Apocalypse (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt6565702",
+          "title": "Dark Phoenix (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt16026746",
+          "title": "X-Men '97 (2024)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Cyclops",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0120903",
+          "title": "X-Men (2000)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt0290334",
+          "title": "X2 (2003)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt0376994",
+          "title": "X-Men: The Last Stand (2006)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt3385516",
+          "title": "X-Men: Apocalypse (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt6565702",
+          "title": "Dark Phoenix (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt16026746",
+          "title": "X-Men '97 (2024)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Beast",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0376994",
+          "title": "X-Men: The Last Stand (2006)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt1270798",
+          "title": "X-Men: First Class (2011)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1877832",
+          "title": "X-Men: Days of Future Past (2014)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt3385516",
+          "title": "X-Men: Apocalypse (2016)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt6565702",
+          "title": "Dark Phoenix (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt16026746",
+          "title": "X-Men '97 (2024)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10676048",
+          "title": "The Marvels (2023)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Nightcrawler",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0290334",
+          "title": "X2 (2003)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3385516",
+          "title": "X-Men: Apocalypse (2016)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt6565702",
+          "title": "Dark Phoenix (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt16026746",
+          "title": "X-Men '97 (2024)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Mystique",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0120903",
+          "title": "X-Men (2000)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt0290334",
+          "title": "X2 (2003)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt0376994",
+          "title": "X-Men: The Last Stand (2006)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt1270798",
+          "title": "X-Men: First Class (2011)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1877832",
+          "title": "X-Men: Days of Future Past (2014)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3385516",
+          "title": "X-Men: Apocalypse (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt6565702",
+          "title": "Dark Phoenix (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Gambit",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0458525",
+          "title": "X-Men Origins: Wolverine (2009)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt6263850",
+          "title": "Deadpool & Wolverine (2024)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt16026746",
+          "title": "X-Men '97 (2024)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Jean Grey",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0120903",
+          "title": "X-Men (2000)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt0290334",
+          "title": "X2 (2003)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt0376994",
+          "title": "X-Men: The Last Stand (2006)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3385516",
+          "title": "X-Men: Apocalypse (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt6565702",
+          "title": "Dark Phoenix (2019)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt16026746",
+          "title": "X-Men '97 (2024)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt22084616",
+          "title": "Spider-Man: Brand New Day (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Eddie Brock",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0413300",
+          "title": "Spider-Man 3 (2007)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1270797",
+          "title": "Venom (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt7097896",
+          "title": "Venom: Let There Be Carnage (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt16366836",
+          "title": "Venom: The Last Dance (2024)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Blade",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0120611",
+          "title": "Blade (1998)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0187738",
+          "title": "Blade II (2002)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0359013",
+          "title": "Blade: Trinity (2004)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt6263850",
+          "title": "Deadpool & Wolverine (2024)",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "name": "Elektra",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0287978",
+          "title": "Daredevil (2003)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt0357277",
+          "title": "Elektra (2005)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3322312",
+          "title": "Daredevil (2015)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4230076",
+          "title": "The Defenders (2017)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt6263850",
+          "title": "Deadpool & Wolverine (2024)",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "name": "Frank Castle",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0098141",
+          "title": "The Punisher (1989)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0330793",
+          "title": "The Punisher (2004)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0450314",
+          "title": "Punisher: War Zone (2008)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3322312",
+          "title": "Daredevil (2015)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt5675620",
+          "title": "The Punisher (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt18923754",
+          "title": "Daredevil: Born Again (2025)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt22084616",
+          "title": "Spider-Man: Brand New Day (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Matt Murdock",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0287978",
+          "title": "Daredevil (2003)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3322312",
+          "title": "Daredevil (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4230076",
+          "title": "The Defenders (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt18923754",
+          "title": "Daredevil: Born Again (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt10857160",
+          "title": "She-Hulk: Attorney at Law (2022)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt13966962",
+          "title": "Echo (2024)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt10872600",
+          "title": "Spider-Man: No Way Home (2021)",
+          "role": "cameo"
+        }
+      ]
+    },
+    {
+      "name": "Jessica Jones",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2357547",
+          "title": "Jessica Jones (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4230076",
+          "title": "The Defenders (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Luke Cage",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2357547",
+          "title": "Jessica Jones (2015)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3322314",
+          "title": "Luke Cage (2016)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4230076",
+          "title": "The Defenders (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Danny Rand",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt3322310",
+          "title": "Iron Fist (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3322314",
+          "title": "Luke Cage (2016)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4230076",
+          "title": "The Defenders (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Ghost Rider",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0259324",
+          "title": "Ghost Rider (2007)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1071875",
+          "title": "Ghost Rider: Spirit of Vengeance (2011)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Moon Knight",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt10234724",
+          "title": "Moon Knight (2022)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Jennifer Walters",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt10857160",
+          "title": "She-Hulk: Attorney at Law (2022)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Maya Lopez",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt10160804",
+          "title": "Hawkeye (2021)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt13966962",
+          "title": "Echo (2024)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Thanos",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt2015381",
+          "title": "Guardians of the Galaxy (2014)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10168312",
+          "title": "What If...? (2021)",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "name": "Kingpin",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt0287978",
+          "title": "Daredevil (2003)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3322312",
+          "title": "Daredevil (2015)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10160804",
+          "title": "Hawkeye (2021)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt13966962",
+          "title": "Echo (2024)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt18923754",
+          "title": "Daredevil: Born Again (2025)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4633694",
+          "title": "Spider-Man: Into the Spider-Verse (2018)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Ultron",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt10168312",
+          "title": "What If...? (2021)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt23112594",
+          "title": "VisionQuest (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Red Skull",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt0103923",
+          "title": "Captain America (1990)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt0458339",
+          "title": "Captain America: The First Avenger (2011)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "cameo"
+        }
+      ]
+    },
+    {
+      "name": "Kang",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt9140554",
+          "title": "Loki (2021)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10954600",
+          "title": "Ant-Man and the Wasp: Quantumania (2023)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Doctor Doom",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt0120667",
+          "title": "Fantastic Four (2005)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt0486576",
+          "title": "Fantastic Four: Rise of the Silver Surfer (2007)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1502712",
+          "title": "Fantastic Four (2015)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10676052",
+          "title": "The Fantastic Four: First Steps (2025)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Green Goblin",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt0145487",
+          "title": "Spider-Man (2002)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10872600",
+          "title": "Spider-Man: No Way Home (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Doctor Octopus",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt0316654",
+          "title": "Spider-Man 2 (2004)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10872600",
+          "title": "Spider-Man: No Way Home (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Electro",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt1872181",
+          "title": "The Amazing Spider-Man 2 (2014)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10872600",
+          "title": "Spider-Man: No Way Home (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Sandman",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt0413300",
+          "title": "Spider-Man 3 (2007)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10872600",
+          "title": "Spider-Man: No Way Home (2021)",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "name": "Lizard",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt0948470",
+          "title": "The Amazing Spider-Man (2012)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10872600",
+          "title": "Spider-Man: No Way Home (2021)",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "name": "Captain America",
+      "kind": "mantle",
+      "titles": [
+        {
+          "imdb_id": "tt0103923",
+          "title": "Captain America (1990)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0458339",
+          "title": "Captain America: The First Avenger (2011)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1843866",
+          "title": "Captain America: The Winter Soldier (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt9208876",
+          "title": "The Falcon and the Winter Soldier (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt14513804",
+          "title": "Captain America: Brave New World (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Spider-Man",
+      "kind": "mantle",
+      "titles": [
+        {
+          "imdb_id": "tt0145487",
+          "title": "Spider-Man (2002)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0316654",
+          "title": "Spider-Man 2 (2004)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0413300",
+          "title": "Spider-Man 3 (2007)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0948470",
+          "title": "The Amazing Spider-Man (2012)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1872181",
+          "title": "The Amazing Spider-Man 2 (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt2250912",
+          "title": "Spider-Man: Homecoming (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt6320628",
+          "title": "Spider-Man: Far From Home (2019)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt10872600",
+          "title": "Spider-Man: No Way Home (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt22084616",
+          "title": "Spider-Man: Brand New Day (2026)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt16027074",
+          "title": "Your Friendly Neighborhood Spider-Man (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4633694",
+          "title": "Spider-Man: Into the Spider-Verse (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt9362722",
+          "title": "Spider-Man: Across the Spider-Verse (2023)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt30460310",
+          "title": "Spider-Noir (2026)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "cameo"
+        }
+      ]
+    },
+    {
+      "name": "Black Panther",
+      "kind": "mantle",
+      "titles": [
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1825683",
+          "title": "Black Panther (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt9114286",
+          "title": "Black Panther: Wakanda Forever (2022)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt13968252",
+          "title": "Eyes of Wakanda (2025)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Avengers",
+      "kind": "team",
+      "titles": [
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "X-Men",
+      "kind": "team",
+      "titles": [
+        {
+          "imdb_id": "tt0120903",
+          "title": "X-Men (2000)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0290334",
+          "title": "X2 (2003)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0376994",
+          "title": "X-Men: The Last Stand (2006)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1270798",
+          "title": "X-Men: First Class (2011)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1877832",
+          "title": "X-Men: Days of Future Past (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3385516",
+          "title": "X-Men: Apocalypse (2016)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt6565702",
+          "title": "Dark Phoenix (2019)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt16026746",
+          "title": "X-Men '97 (2024)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Guardians of the Galaxy",
+      "kind": "team",
+      "titles": [
+        {
+          "imdb_id": "tt2015381",
+          "title": "Guardians of the Galaxy (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3896198",
+          "title": "Guardians of the Galaxy Vol. 2 (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt10648342",
+          "title": "Thor: Love and Thunder (2022)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt6791350",
+          "title": "Guardians of the Galaxy Vol. 3 (2023)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Fantastic Four",
+      "kind": "team",
+      "titles": [
+        {
+          "imdb_id": "tt0120667",
+          "title": "Fantastic Four (2005)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0486576",
+          "title": "Fantastic Four: Rise of the Silver Surfer (2007)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1502712",
+          "title": "Fantastic Four (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt10676052",
+          "title": "The Fantastic Four: First Steps (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Thunderbolts",
+      "kind": "team",
+      "titles": [
+        {
+          "imdb_id": "tt20969586",
+          "title": "Thunderbolts* (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Wakanda",
+      "kind": "team",
+      "titles": [
+        {
+          "imdb_id": "tt1825683",
+          "title": "Black Panther (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt9114286",
+          "title": "Black Panther: Wakanda Forever (2022)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt13968252",
+          "title": "Eyes of Wakanda (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Defenders",
+      "kind": "team",
+      "titles": [
+        {
+          "imdb_id": "tt4230076",
+          "title": "The Defenders (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "S.H.I.E.L.D.",
+      "kind": "team",
+      "titles": [
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1843866",
+          "title": "Captain America: The Winter Soldier (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154664",
+          "title": "Captain Marvel (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt2364582",
+          "title": "Agents of S.H.I.E.L.D. (2013)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3475734",
+          "title": "Agent Carter (2015)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt13157618",
+          "title": "Secret Invasion (2023)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Eternals",
+      "kind": "team",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Mutants (other)",
+      "kind": "team",
+      "titles": [
+        {
+          "imdb_id": "tt4682266",
+          "title": "The New Mutants (2020)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4396630",
+          "title": "The Gifted (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt5114356",
+          "title": "Legion (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Peter Quill",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2015381",
+          "title": "Guardians of the Galaxy (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3896198",
+          "title": "Guardians of the Galaxy Vol. 2 (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt10648342",
+          "title": "Thor: Love and Thunder (2022)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt6791350",
+          "title": "Guardians of the Galaxy Vol. 3 (2023)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Gamora",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2015381",
+          "title": "Guardians of the Galaxy (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3896198",
+          "title": "Guardians of the Galaxy Vol. 2 (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt6791350",
+          "title": "Guardians of the Galaxy Vol. 3 (2023)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Drax",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2015381",
+          "title": "Guardians of the Galaxy (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3896198",
+          "title": "Guardians of the Galaxy Vol. 2 (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt10648342",
+          "title": "Thor: Love and Thunder (2022)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt6791350",
+          "title": "Guardians of the Galaxy Vol. 3 (2023)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Rocket",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2015381",
+          "title": "Guardians of the Galaxy (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3896198",
+          "title": "Guardians of the Galaxy Vol. 2 (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10648342",
+          "title": "Thor: Love and Thunder (2022)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt6791350",
+          "title": "Guardians of the Galaxy Vol. 3 (2023)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Groot",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2015381",
+          "title": "Guardians of the Galaxy (2014)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt3896198",
+          "title": "Guardians of the Galaxy Vol. 2 (2017)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt10648342",
+          "title": "Thor: Love and Thunder (2022)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt6791350",
+          "title": "Guardians of the Galaxy Vol. 3 (2023)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Nebula",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2015381",
+          "title": "Guardians of the Galaxy (2014)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt3896198",
+          "title": "Guardians of the Galaxy Vol. 2 (2017)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10648342",
+          "title": "Thor: Love and Thunder (2022)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt6791350",
+          "title": "Guardians of the Galaxy Vol. 3 (2023)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Mantis",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt3896198",
+          "title": "Guardians of the Galaxy Vol. 2 (2017)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154756",
+          "title": "Avengers: Infinity War (2018)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt10648342",
+          "title": "Thor: Love and Thunder (2022)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt6791350",
+          "title": "Guardians of the Galaxy Vol. 3 (2023)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Yondu",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2015381",
+          "title": "Guardians of the Galaxy (2014)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt3896198",
+          "title": "Guardians of the Galaxy Vol. 2 (2017)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Howard the Duck",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0091225",
+          "title": "Howard the Duck (1986)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt2015381",
+          "title": "Guardians of the Galaxy (2014)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt3896198",
+          "title": "Guardians of the Galaxy Vol. 2 (2017)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt10168312",
+          "title": "What If...? (2021)",
+          "role": "cameo"
+        }
+      ]
+    },
+    {
+      "name": "Reed Richards",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0120667",
+          "title": "Fantastic Four (2005)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0486576",
+          "title": "Fantastic Four: Rise of the Silver Surfer (2007)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1502712",
+          "title": "Fantastic Four (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt9419884",
+          "title": "Doctor Strange in the Multiverse of Madness (2022)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt10676052",
+          "title": "The Fantastic Four: First Steps (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Sue Storm",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0120667",
+          "title": "Fantastic Four (2005)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0486576",
+          "title": "Fantastic Four: Rise of the Silver Surfer (2007)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1502712",
+          "title": "Fantastic Four (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt10676052",
+          "title": "The Fantastic Four: First Steps (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Johnny Storm",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0120667",
+          "title": "Fantastic Four (2005)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0486576",
+          "title": "Fantastic Four: Rise of the Silver Surfer (2007)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1502712",
+          "title": "Fantastic Four (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt6263850",
+          "title": "Deadpool & Wolverine (2024)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt10676052",
+          "title": "The Fantastic Four: First Steps (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Ben Grimm",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0120667",
+          "title": "Fantastic Four (2005)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt0486576",
+          "title": "Fantastic Four: Rise of the Silver Surfer (2007)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1502712",
+          "title": "Fantastic Four (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt10676052",
+          "title": "The Fantastic Four: First Steps (2025)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt21357150",
+          "title": "Avengers: Doomsday (2026)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Silver Surfer",
+      "kind": "mantle",
+      "titles": [
+        {
+          "imdb_id": "tt0486576",
+          "title": "Fantastic Four: Rise of the Silver Surfer (2007)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt10676052",
+          "title": "The Fantastic Four: First Steps (2025)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Galactus",
+      "kind": "villain",
+      "titles": [
+        {
+          "imdb_id": "tt0486576",
+          "title": "Fantastic Four: Rise of the Silver Surfer (2007)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt10676052",
+          "title": "The Fantastic Four: First Steps (2025)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Hiro Hamada",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2245084",
+          "title": "Big Hero 6 (2014)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Baymax",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2245084",
+          "title": "Big Hero 6 (2014)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Sersi",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Ikaris",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Ajak",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Thena",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Kingo",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Sprite",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Druig",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Makkari",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Phastos",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Gilgamesh",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Dane Whitman",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9032400",
+          "title": "Eternals (2021)",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "name": "Dani Moonstar",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4682266",
+          "title": "The New Mutants (2020)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Rahne Sinclair",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4682266",
+          "title": "The New Mutants (2020)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Illyana Rasputin",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4682266",
+          "title": "The New Mutants (2020)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Sam Guthrie",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4682266",
+          "title": "The New Mutants (2020)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Roberto da Costa",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4682266",
+          "title": "The New Mutants (2020)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Michael Morbius",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt5108870",
+          "title": "Morbius (2022)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Cassandra Webb",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt11057302",
+          "title": "Madame Web (2024)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Julia Carpenter",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt11057302",
+          "title": "Madame Web (2024)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Mattie Franklin",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt11057302",
+          "title": "Madame Web (2024)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Anya Corazon",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt11057302",
+          "title": "Madame Web (2024)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Ben Parker",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0145487",
+          "title": "Spider-Man (2002)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt0316654",
+          "title": "Spider-Man 2 (2004)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt0413300",
+          "title": "Spider-Man 3 (2007)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt0948470",
+          "title": "The Amazing Spider-Man (2012)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt11057302",
+          "title": "Madame Web (2024)",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "name": "Sergei Kravinoff",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt8790086",
+          "title": "Kraven the Hunter (2024)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Phil Coulson",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0371746",
+          "title": "Iron Man (2008)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt1228705",
+          "title": "Iron Man 2 (2010)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt0800369",
+          "title": "Thor (2011)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt0848228",
+          "title": "The Avengers (2012)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt4154664",
+          "title": "Captain Marvel (2019)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt2364582",
+          "title": "Agents of S.H.I.E.L.D. (2013)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Daisy Johnson",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2364582",
+          "title": "Agents of S.H.I.E.L.D. (2013)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Melinda May",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt2364582",
+          "title": "Agents of S.H.I.E.L.D. (2013)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Peggy Carter",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0458339",
+          "title": "Captain America: The First Avenger (2011)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt1843866",
+          "title": "Captain America: The Winter Soldier (2014)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt2395427",
+          "title": "Avengers: Age of Ultron (2015)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt0478970",
+          "title": "Ant-Man (2015)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt3475734",
+          "title": "Agent Carter (2015)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt2364582",
+          "title": "Agents of S.H.I.E.L.D. (2013)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt10168312",
+          "title": "What If...? (2021)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt9419884",
+          "title": "Doctor Strange in the Multiverse of Madness (2022)",
+          "role": "cameo"
+        }
+      ]
+    },
+    {
+      "name": "Howard Stark",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt0458339",
+          "title": "Captain America: The First Avenger (2011)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt1228705",
+          "title": "Iron Man 2 (2010)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt0478970",
+          "title": "Ant-Man (2015)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt3498820",
+          "title": "Captain America: Civil War (2016)",
+          "role": "cameo"
+        },
+        {
+          "imdb_id": "tt4154796",
+          "title": "Avengers: Endgame (2019)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt3475734",
+          "title": "Agent Carter (2015)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Edwin Jarvis",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt3475734",
+          "title": "Agent Carter (2015)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Black Bolt",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4154858",
+          "title": "Inhumans (2017)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt9419884",
+          "title": "Doctor Strange in the Multiverse of Madness (2022)",
+          "role": "cameo"
+        }
+      ]
+    },
+    {
+      "name": "Medusa",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4154858",
+          "title": "Inhumans (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Crystal",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4154858",
+          "title": "Inhumans (2017)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Karnak",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4154858",
+          "title": "Inhumans (2017)",
+          "role": "major"
+        }
+      ]
+    },
+    {
+      "name": "Alex Wilder",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1236246",
+          "title": "Runaways (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Nico Minoru",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1236246",
+          "title": "Runaways (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Karolina Dean",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1236246",
+          "title": "Runaways (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Gert Yorkes",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1236246",
+          "title": "Runaways (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Chase Stein",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1236246",
+          "title": "Runaways (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Molly Hernandez",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1236246",
+          "title": "Runaways (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Tandy Bowen",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt5614844",
+          "title": "Cloak & Dagger (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1236246",
+          "title": "Runaways (2017)",
+          "role": "cameo"
+        }
+      ]
+    },
+    {
+      "name": "Tyrone Johnson",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt5614844",
+          "title": "Cloak & Dagger (2018)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt1236246",
+          "title": "Runaways (2017)",
+          "role": "cameo"
+        }
+      ]
+    },
+    {
+      "name": "Daimon Helstrom",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt10266874",
+          "title": "Helstrom (2020)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Ana Helstrom",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt10266874",
+          "title": "Helstrom (2020)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "kind": "mantle",
+      "titles": [
+        {
+          "imdb_id": "tt9811118",
+          "title": "M.O.D.O.K. (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt10954600",
+          "title": "Ant-Man and the Wasp: Quantumania (2023)",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "name": "Hit-Monkey",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9811316",
+          "title": "Hit-Monkey (2021)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Bryce Fowler",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt9811316",
+          "title": "Hit-Monkey (2021)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "David Haller",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt5114356",
+          "title": "Legion (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Syd Barrett",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt5114356",
+          "title": "Legion (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Lorna Dane",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4396630",
+          "title": "The Gifted (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "John Proudstar",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4396630",
+          "title": "The Gifted (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Clarice Fong",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4396630",
+          "title": "The Gifted (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Reed Strucker",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4396630",
+          "title": "The Gifted (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Caitlin Strucker",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt4396630",
+          "title": "The Gifted (2017)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Simon Williams",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt21066182",
+          "title": "Wonder Man (2026)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "Trevor Slattery",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt1300854",
+          "title": "Iron Man 3 (2013)",
+          "role": "major"
+        },
+        {
+          "imdb_id": "tt9376612",
+          "title": "Shang-Chi and the Legend of the Ten Rings (2021)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt21066182",
+          "title": "Wonder Man (2026)",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "name": "P. Cleary",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt10872600",
+          "title": "Spider-Man: No Way Home (2021)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt10857164",
+          "title": "Ms. Marvel (2022)",
+          "role": "supporting"
+        },
+        {
+          "imdb_id": "tt21066182",
+          "title": "Wonder Man (2026)",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "name": "Kate Bishop",
+      "kind": "character",
+      "titles": [
+        {
+          "imdb_id": "tt10160804",
+          "title": "Hawkeye (2021)",
+          "role": "lead"
+        },
+        {
+          "imdb_id": "tt16027014",
+          "title": "Marvel Zombies (2025)",
+          "role": "lead"
+        }
+      ]
+    }
+  ]
+}

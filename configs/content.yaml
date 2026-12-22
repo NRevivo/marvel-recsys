@@ -1,0 +1,37 @@
+# Content vector settings. Every value here is chosen on VALIDATION only;
+# test results must never change this file (see docs/METHODOLOGY.md).
+
+# How much each block counts.
+# 2026-12-21 grid over {0, 1, 2} per block with the reviewed data: the character block alone
+# is best; adding style or genres lowers it.
+block_weights:
+  style: 0.0
+  genre: 0.0
+  character: 1.0
+
+# Weight of a character's role in a title (resources/marvel/characters.json).
+# Set by judgment; beats plain 0/1 on validation (NDCG@5 0.253 vs 0.204, all kinds).
+role_weights:
+  lead: 1.0
+  major: 0.7
+  supporting: 0.3
+  cameo: 0.1
+
+# Weight of each kind of entry in characters.json; cell = role weight x kind weight.
+# 0 switches a kind off without touching the file (the metadata stays for the app).
+# Validation 2026-12-21 (kinds on/off): all 0.253 | no villains 0.297 | no villains, no teams 0.309.
+kind_weights:
+  character: 1.0
+  mantle: 1.0
+  team: 0.0
+  villain: 0.0
+
+# Minimum number of titles a tag column must appear in to be kept, per tag block (1 = keep all).
+# Not allowed for style (scores, not tags). Both blocks are 1 (no filter), decided 2026-12-21:
+# - character: validation cannot tell 1 from 2 (both NDCG@5 0.3085), because every one-title
+#   character is in a series. On series, 2 removed the lead and inflated links through minor
+#   characters (She-Hulk -> Hulk films 0.71 instead of 0.28; Daredevil -> She-Hulk 0.50).
+# - genre: genres are off (weight 0); the rule was never measured for them.
+min_titles:
+  genre: 1
+  character: 1
