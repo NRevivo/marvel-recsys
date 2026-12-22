@@ -1,0 +1,26 @@
+# Hybrid recommender (src/recsys/models/hybrid.py). Written by scripts/tune_hybrid.py:
+# change the grid and rerun instead of editing. Everything here was chosen on the tuning
+# window 2018-07 to 2019-07 (inside the training data); validation was not used.
+fixed:
+  cf_weight: 0.8
+adaptive:
+  cf_weight: 0.8
+  item_prior: 0.0
+  user_prior: 20.0
+new_user_component: bias
+calibration:
+  mf:
+    slope: 1.9593077532750178
+    intercept: -3.7223552812418585
+  bias:
+    slope: 2.0875261789188335
+    intercept: -3.844522976592849
+  content:
+    slope: 0.7025200184693982
+    intercept: -2.861492422983535
+  popularity:
+    slope: 0.3497662806805542
+    intercept: -2.8881856887383863
+  content_new:
+    slope: 0.6186246740722009
+    intercept: -1.174762323962349

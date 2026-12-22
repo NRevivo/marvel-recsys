@@ -1,0 +1,19 @@
+# Rolling temporal evaluation (src/recsys/evaluation/rolling.py, docs/METHODOLOGY.md).
+# Models are refit at the start of every step on all ratings before it; within a step, films
+# become eligible on their release day.
+step_months: 1
+
+# validation: the reported window (same as T0 / T1). tuning: an earlier window INSIDE the
+# training data, used to calibrate and tune the hybrid so that validation stays untouched by it.
+# Chosen because six films were released in it (Ant-Man and the Wasp ... Far From Home).
+windows:
+  validation: {start: "2021-07-01", end: "2022-07-01"}
+  tuning: {start: "2018-07-01", end: "2019-07-01"}
+
+# The main protocol drops films with < 50 ratings from the history (removes none there). Here it
+# would erase exactly the few early ratings of a new film, so every rating counts.
+min_movie_ratings: 1
+
+# Ratings a film had when the models were last refit: 0 = cold, then nearly cold ... warm.
+# Upper bounds (exclusive); the last bucket is open.
+item_count_buckets: [1, 50, 500]
