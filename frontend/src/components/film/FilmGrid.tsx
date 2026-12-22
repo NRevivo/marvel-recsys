@@ -32,7 +32,7 @@ export function FilmGrid({ films, onOpen, density = 'regular' }: FilmGridProps) 
               className="aspect-[2/3] w-full transition-[transform,box-shadow] duration-250 ease-apple group-hover:scale-105 group-hover:shadow-[0_20px_40px_rgb(0_0_0/0.7)] group-active:scale-[0.97]"
             />
             <span className="truncate text-xs text-white/55 md:text-sm">
-              {density === 'dense' ? film.title : `${film.year} · ${film.genres[0]}`}
+              {density === 'dense' ? film.title : `${film.year} · ${film.kind === 'series' ? 'Series' : (film.genres[0] ?? 'Film')}`}
             </span>
           </button>
         </li>

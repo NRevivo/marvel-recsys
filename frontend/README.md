@@ -17,7 +17,7 @@ src/
   styles/index.css        design tokens (@theme) and shared utilities: glass, glass-tint, scroll-edge, skeleton
   types.ts                Film, Recommendation, Taste, ForYouFeed, FeedState
   data/
-    catalog.ts            placeholder films (colors stand in for artwork)
+    catalog.ts            the full catalog (118 titles) from data/processed/app_catalog.json
     api.ts                the only place that fetches data; mock today, FastAPI at milestone 9
   hooks/
     useForYouFeed.ts      loading / error / empty / ready + retry
@@ -46,5 +46,6 @@ Rules the code follows:
 
 - One button component (`GlassButton`), one chip (`Chip`), one sheet (`Sheet`) and one icon set (`Icon`) for the whole app.
 - Liquid glass only over content (hero, posters). Red-tinted glass only for the primary action.
-- `Poster` and `HeroArt` switch to real TMDB images once `posterUrl` / `backdropUrl` exist.
+- Data: before `npm run dev`, run `uv run python scripts/fetch_artwork.py` then `uv run python scripts/export_app_catalog.py` (writes `data/processed/app_catalog.json`, gitignored). Onboarding lists films only; Browse lists films and series.
+- Artwork: `vite.config.ts` serves `../data/images` at `/artwork/...` (run `uv run python scripts/fetch_artwork.py` first; the images are gitignored). `Poster` and `HeroArt` fall back to the color card if an image is missing (`hooks/useImageFallback.ts`). TMDB credit is in Profile > Data.
 - No ranking in the frontend. Recommendations and reasons come from the API.

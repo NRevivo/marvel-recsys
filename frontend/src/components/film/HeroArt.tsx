@@ -1,3 +1,4 @@
+import { useImageFallback } from '../../hooks/useImageFallback'
 import type { Film } from '../../types'
 
 interface HeroArtProps {
@@ -7,12 +8,17 @@ interface HeroArtProps {
 }
 
 /**
- * Backdrop for the hero and the detail sheet. Shows the TMDB backdrop when
- * available, otherwise an abstract composition in the film's color.
+ * Backdrop for the hero and the detail sheet. Shows the TMDB backdrop (on the film's color
+ * while it loads), otherwise an abstract composition in the film's color.
  */
 export function HeroArt({ film, layout = 'responsive' }: HeroArtProps) {
-  if (film.backdropUrl) {
-    return <img src={film.backdropUrl} alt="" className="absolute inset-0 size-full object-cover" />
+  const backdrop = useImageFallback(film.backdropUrl)
+  if (backdrop.src) {
+    return (
+      <div aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: film.color }}>
+        <img src={backdrop.src} onError={backdrop.onError} alt="" className="size-full object-cover" />
+      </div>
+    )
   }
 
   const responsive = layout === 'responsive'

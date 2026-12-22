@@ -4,7 +4,7 @@ import { ListGroup, ListRow } from '../components/ui/ListGroup'
 import { PosterStack } from '../components/ui/PosterStack'
 import { Sheet, SheetGrabber } from '../components/ui/Sheet'
 import { ToneMeter } from '../components/ui/ToneMeter'
-import { catalog } from '../data/catalog'
+import { catalog, films } from '../data/catalog'
 import type { Film, Taste } from '../types'
 
 interface ProfileSheetProps {
@@ -70,9 +70,14 @@ export function ProfileSheet(props: ProfileSheetProps) {
           />
         </ListGroup>
 
-        <ListGroup title="Data" footer="Everything you pick and answer is saved on this device only.">
+        <ListGroup
+          title="Data"
+          footer="Everything you pick and answer is saved on this device only. This product uses the TMDB API but is not endorsed or certified by TMDB."
+        >
           <ListRow label="Ratings" value="MovieLens 32M" />
-          <ListRow label="Films in catalog" value={String(catalog.length)} />
+          <ListRow label="Posters and backdrops" value="TMDB" />
+          <ListRow label="Films in catalog" value={String(films.length)} />
+          <ListRow label="Series in catalog" value={String(catalog.length - films.length)} />
         </ListGroup>
 
         {confirmReset ? (

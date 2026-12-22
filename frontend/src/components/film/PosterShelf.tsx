@@ -15,7 +15,7 @@ interface PosterShelfProps {
 
 /**
  * Horizontal row of posters. The first card lines up with the page margin and
- * the next one peeks in, so it is clear the row scrolls (SPEC 10.2).
+ * the next one peeks in, so it is clear the row scrolls.
  */
 export function PosterShelf({ title, subtitle, action, items, onOpen, titleOnArt = true }: PosterShelfProps) {
   return (

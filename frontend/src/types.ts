@@ -1,14 +1,18 @@
-/** A film as the UI needs it. Will map 1:1 to the FastAPI response later. */
+/** A film or series as the UI needs it. Same shape as data/processed/app_catalog.json. */
 export interface Film {
   id: string
+  /** IMDb id, e.g. tt0371746. Joins the UI to the catalog and the artwork files. */
+  imdbId: string
+  kind: 'film' | 'series'
   title: string
   year: number
+  /** '2h 6m' for a film, '3 seasons' for a series. */
   runtime: string
   genres: string[]
-  /** 0 = light, 1 = dark. Comes from the style features (SPEC 4). */
+  /** 0 = light, 1 = dark. Comes from the style features. */
   tone: number
   blurb: string
-  /** Placeholder art color until TMDB artwork is allowed (SPEC 10.2). */
+  /** Card color: shown while artwork loads, and as the fallback when there is none. */
   color: string
   posterUrl?: string
   backdropUrl?: string

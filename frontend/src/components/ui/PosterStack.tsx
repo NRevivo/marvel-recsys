@@ -1,4 +1,5 @@
 import type { Film } from '../../types'
+import { Poster } from './Poster'
 
 interface PosterStackProps {
   films: Film[]
@@ -13,10 +14,12 @@ export function PosterStack({ films, size = 34 }: PosterStackProps) {
   return (
     <div aria-hidden="true" className="relative shrink-0" style={{ width: size + step * (films.length - 1), height }}>
       {films.map((f, i) => (
-        <span
+        <Poster
           key={f.id}
-          className="absolute top-0 rounded-[7px] ring-2 ring-surface"
-          style={{ left: i * step, width: size, height, backgroundColor: f.color }}
+          film={f}
+          showTitle={false}
+          className="absolute! top-0 rounded-[7px]! ring-2 ring-surface"
+          style={{ left: i * step, width: size, height }}
         />
       ))}
     </div>

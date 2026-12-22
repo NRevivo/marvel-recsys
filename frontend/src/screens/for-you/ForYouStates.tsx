@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { GlassButton } from '../../components/ui/GlassButton'
+import { Poster } from '../../components/ui/Poster'
 import { Icon } from '../../components/ui/Icon'
 import { Skeleton } from '../../components/ui/Skeleton'
 import { StateMessage } from '../../components/ui/StateMessage'
@@ -60,19 +61,19 @@ export function ForYouError({ onRetry }: { onRetry: () => void }) {
 }
 
 export function ForYouEmpty({ onAddPicks, onShowSkipped }: { onAddPicks: () => void; onShowSkipped: () => void }) {
-  const fan = [filmsById['gotg'], filmsById['black-widow'], filmsById['deadpool']]
+  const fan = [filmsById['tt2015381'], filmsById['tt3480822'], filmsById['tt1431045']]
   return (
     <CenteredState>
       <StateMessage
         visual={
           <div aria-hidden="true" className="relative h-24 w-[120px]">
-            <span className="absolute top-3 left-1 h-[78px] w-[52px] -rotate-10 rounded-[9px] opacity-55" style={{ backgroundColor: fan[0].color }} />
-            <span className="absolute top-3 right-1 h-[78px] w-[52px] rotate-10 rounded-[9px] opacity-55" style={{ backgroundColor: fan[2].color }} />
-            <span
-              className="absolute top-1 left-[34px] flex h-[78px] w-[52px] items-center justify-center rounded-[9px] text-white/75 shadow-[0_10px_24px_rgb(0_0_0/0.6),inset_0_0_0_0.5px_rgb(255_255_255/0.2)]"
-              style={{ backgroundColor: fan[1].color }}
-            >
-              <Icon name="check" size={22} strokeWidth={2.2} />
+            <Poster film={fan[0]} showTitle={false} className="absolute! top-3 left-1 h-[78px] w-[52px] -rotate-10 rounded-[9px]! opacity-55" />
+            <Poster film={fan[2]} showTitle={false} className="absolute! top-3 right-1 h-[78px] w-[52px] rotate-10 rounded-[9px]! opacity-55" />
+            <span className="absolute top-1 left-[34px] h-[78px] w-[52px] shadow-[0_10px_24px_rgb(0_0_0/0.6)]">
+              <Poster film={fan[1]} showTitle={false} className="size-full rounded-[9px]!" />
+              <span className="absolute inset-0 flex items-center justify-center rounded-[9px] bg-black/45 text-white/85">
+                <Icon name="check" size={22} strokeWidth={2.2} />
+              </span>
             </span>
           </div>
         }

@@ -17,7 +17,7 @@ export function SearchNoResults({ query, onSuggest }: SearchNoResultsProps) {
       <StateMessage
         headingLevel="h2"
         visual={<Icon name="search" size={44} strokeWidth={1.6} className="text-white/45" />}
-        title={`No Marvel films match “${query.trim()}”`}
+        title={`No Marvel titles match “${query.trim()}”`}
         body="Check the spelling, or search by a hero's name."
       />
       <div className="flex flex-col items-center gap-3">

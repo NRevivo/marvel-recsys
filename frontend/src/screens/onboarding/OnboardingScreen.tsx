@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { SearchNoResults } from '../../components/film/SearchNoResults'
 import { GlassButton } from '../../components/ui/GlassButton'
 import { SearchField } from '../../components/ui/SearchField'
-import { catalog } from '../../data/catalog'
+import { films } from '../../data/catalog'
 import { PickCard } from './PickCard'
 
 interface OnboardingScreenProps {
@@ -16,7 +16,7 @@ interface OnboardingScreenProps {
 export function OnboardingScreen({ picks, minPicks, onChange, onBack, onDone }: OnboardingScreenProps) {
   const [query, setQuery] = useState('')
   const q = query.trim().toLowerCase()
-  const results = q ? catalog.filter((f) => f.title.toLowerCase().includes(q)) : catalog
+  const results = q ? films.filter((f) => f.title.toLowerCase().includes(q)) : films
   const ready = picks.length >= minPicks
 
   const toggle = (id: string) => onChange(picks.includes(id) ? picks.filter((p) => p !== id) : [...picks, id])
