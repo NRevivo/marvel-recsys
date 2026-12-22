@@ -1,0 +1,10 @@
+# Bias baseline (src/recsys/models/bias.py).
+# Regularization chosen on validation RMSE, 2026-12-21 (old protocol, 7 runs): item_reg has no
+# effect (every film has >= 102 ratings); user_reg 0 -> 0.8178, 2 -> 0.8132, 5 -> 0.8291.
+item_reg: 10.0
+user_reg: 2.0
+# one_pass vs alternating, 2026-12-21 (corrected protocol): alternating converged in 48 sweeps,
+# RMSE 0.7890 vs 0.7906, NDCG@5 +0.0004 ± 0.0018 (paired SE): no meaningful gain, so one_pass.
+method: one_pass
+max_iterations: 50     # used by alternating only
+tolerance: 1.0e-6      # alternating stops when no user bias moves more than this

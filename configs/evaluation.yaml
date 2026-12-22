@@ -1,0 +1,22 @@
+# Global time split. Every rating before validation_start is train,
+# ratings from validation_start up to test_start are validation, the rest is test.
+validation_start: "2021-07-01"
+test_start: "2022-07-01"
+# End of the test window: the day after the last rating in MovieLens 32M (2023-10-13).
+# Needed to decide which titles are available during the test window.
+test_end: "2023-10-14"
+
+# Which titles may be recommended (src/recsys/evaluation/protocol.py, docs/METHODOLOGY.md):
+# window_start = T0, PRIMARY: a real-time list can only hold films already released at the
+#                cutoff; films released inside the window are excluded everywhere.
+# window_end   = T1, separate window scenario: the list stays up through the window, so films
+#                released inside it count (the cold-start case).
+# both = print T0 then T1 from the same fitted models.
+availability: both
+
+relevant_rating: 4.0   # a rating >= this counts as a film the user liked
+ks: [5, 10]            # NDCG@5 is the main metric
+
+# Rating scale of MovieLens: predictions are clipped to it for RMSE / MAE.
+rating_min: 0.5
+rating_max: 5.0
