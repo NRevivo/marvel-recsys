@@ -13,9 +13,9 @@ dependencies = [
     "duckdb>=1.1",
     "matplotlib>=3.9",
     "pyyaml>=6.0",
+    "certifi>=2026.11.20",
 ]
 # Later stages add their own dependencies when you reach them, e.g.:
-#   uv add torch mlflow          (stage 5, MF in PyTorch)
 #   uv add fastapi "uvicorn[standard]"   (stage 8, serving)
 
 [dependency-groups]

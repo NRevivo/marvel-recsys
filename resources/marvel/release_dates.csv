@@ -1,0 +1,119 @@
+imdb_id,kind,title,release_date,us_release_date,wikidata_date,check
+tt0371746,film,Iron Man,2008-04-30,2008-05-02,2008-04-30,TMDB and Wikidata agree within 7 days
+tt0800080,film,The Incredible Hulk,2008-06-12,2008-06-12,2008-06-13,TMDB and Wikidata agree within 7 days
+tt1228705,film,Iron Man 2,2010-04-28,2010-05-07,2010-04-29,TMDB and Wikidata agree within 7 days
+tt0800369,film,Thor,2011-04-27,2011-05-06,2011-04-27,TMDB and Wikidata agree within 7 days
+tt0458339,film,Captain America: The First Avenger,2011-07-22,2011-07-22,2011-07-22,TMDB and Wikidata agree within 7 days
+tt0848228,film,The Avengers,2012-04-25,2012-05-04,2011-07-15,"TMDB right: theatrical from 2012-04-25 abroad, US 2012-05-04; W 2011-07-15 is not a release"
+tt1300854,film,Iron Man 3,2013-04-18,2013-05-03,2013-04-24,TMDB and Wikidata agree within 7 days
+tt1981115,film,Thor: The Dark World,2013-10-30,2013-11-08,2013-10-31,TMDB and Wikidata agree within 7 days
+tt1843866,film,Captain America: The Winter Soldier,2014-03-20,2014-04-04,2014-03-26,TMDB and Wikidata agree within 7 days
+tt2015381,film,Guardians of the Galaxy,2014-07-30,2014-08-01,2014-07-31,TMDB and Wikidata agree within 7 days
+tt2395427,film,Avengers: Age of Ultron,2015-04-22,2015-05-01,2015-04-22,TMDB and Wikidata agree within 7 days
+tt0478970,film,Ant-Man,2015-07-14,2015-07-17,2015-07-14,TMDB and Wikidata agree within 7 days
+tt3498820,film,Captain America: Civil War,2016-04-27,2016-05-06,2016-04-27,TMDB and Wikidata agree within 7 days
+tt1211837,film,Doctor Strange,2016-10-25,2016-11-04,2016-07-08,"TMDB right: 2016-10-25 abroad, US 2016-11-04; W 2016-07-08 is an old scheduled date"
+tt3896198,film,Guardians of the Galaxy Vol. 2,2017-04-25,2017-05-05,2017-04-10,"TMDB right: 2017-04-25 abroad, US 2017-05-05; W 2017-04-10 is the Tokyo premiere"
+tt2250912,film,Spider-Man: Homecoming,2017-07-05,2017-07-07,2017-06-28,TMDB and Wikidata agree within 7 days
+tt3501632,film,Thor: Ragnarok,2017-10-24,2017-11-03,2017-07-28,"TMDB right: 2017-10-24 abroad, US 2017-11-03; W 2017-07-28 is the old scheduled date"
+tt1825683,film,Black Panther,2018-02-13,2018-02-16,2018-02-14,TMDB and Wikidata agree within 7 days
+tt4154756,film,Avengers: Infinity War,2018-04-25,2018-04-27,2018-04-25,TMDB and Wikidata agree within 7 days
+tt5095030,film,Ant-Man and the Wasp,2018-07-04,2018-07-06,2018-07-04,TMDB and Wikidata agree within 7 days
+tt4154664,film,Captain Marvel,2019-03-06,2019-03-08,2019-03-06,TMDB and Wikidata agree within 7 days
+tt4154796,film,Avengers: Endgame,2019-04-24,2019-04-26,2019-04-22,TMDB and Wikidata agree within 7 days
+tt6320628,film,Spider-Man: Far From Home,2019-06-28,2019-07-02,2019-06-28,TMDB and Wikidata agree within 7 days
+tt3480822,film,Black Widow,2021-07-07,2021-07-09,2021-07-07,TMDB and Wikidata agree within 7 days
+tt9376612,film,Shang-Chi and the Legend of the Ten Rings,2021-09-01,2021-09-03,2021-09-01,TMDB and Wikidata agree within 7 days
+tt9032400,film,Eternals,2021-11-03,2021-11-05,2021-11-03,TMDB and Wikidata agree within 7 days
+tt10872600,film,Spider-Man: No Way Home,2021-12-15,2021-12-17,2021-07-16,"TMDB right: 2021-12-15 abroad, US 2021-12-17; W 2021-07-16 was the planned date before delays"
+tt9419884,film,Doctor Strange in the Multiverse of Madness,2022-05-04,2022-05-06,2021-05-06,"TMDB right: 2022-05-04 abroad, US 2022-05-06; W 2021-05-06 was the planned date before delays"
+tt10648342,film,Thor: Love and Thunder,2022-07-06,2022-07-07,2021-10-28,"TMDB right: 2022-07-06 abroad, US 2022-07-08; W 2021-10-28 was the planned date"
+tt9114286,film,Black Panther: Wakanda Forever,2022-11-09,2022-11-11,2022-11-09,TMDB and Wikidata agree within 7 days
+tt10954600,film,Ant-Man and the Wasp: Quantumania,2023-02-15,2023-02-17,2023-02-15,TMDB and Wikidata agree within 7 days
+tt6791350,film,Guardians of the Galaxy Vol. 3,2023-05-03,2023-05-05,2023-04-22,"TMDB right: 2023-05-03 abroad, US 2023-05-05; W 2023-04-22 is the Paris premiere"
+tt10676048,film,The Marvels,2023-11-08,2023-11-10,2023-02-16,"TMDB right: 2023-11-08 abroad, US 2023-11-10; W 2023-02-16 was the planned date"
+tt6263850,film,Deadpool & Wolverine,2024-07-24,2024-07-26,2024-05-03,"TMDB right: 2024-07-24 abroad, US 2024-07-26; W 2024-05-03 was the planned date"
+tt14513804,film,Captain America: Brave New World,2025-02-12,2025-02-14,2025-02-12,TMDB and Wikidata agree within 7 days
+tt20969586,film,Thunderbolts*,2025-04-30,2025-05-02,2025-05-01,TMDB and Wikidata agree within 7 days
+tt10676052,film,The Fantastic Four: First Steps,2025-07-23,2025-07-25,2025-07-24,TMDB and Wikidata agree within 7 days
+tt22084616,film,Spider-Man: Brand New Day,2026-07-29,2026-07-31,2026-07-29,TMDB and Wikidata agree within 7 days
+tt21357150,film,Avengers: Doomsday,2026-12-16,2026-12-18,2026-12-14,TMDB and Wikidata agree within 7 days
+tt0120903,film,X-Men,2000-07-13,2000-07-14,2000-07-13,TMDB and Wikidata agree within 7 days
+tt0290334,film,X2,2003-04-27,2003-05-02,2003-05-01,TMDB and Wikidata agree within 7 days
+tt0376994,film,X-Men: The Last Stand,2006-05-24,2006-05-26,2006-05-24,TMDB and Wikidata agree within 7 days
+tt0458525,film,X-Men Origins: Wolverine,2009-04-28,2009-05-01,2009-04-29,TMDB and Wikidata agree within 7 days
+tt1270798,film,X-Men: First Class,2011-06-01,2011-06-03,2011-05-25,TMDB and Wikidata agree within 7 days
+tt1430132,film,The Wolverine,2013-07-24,2013-07-26,2013-07-25,TMDB and Wikidata agree within 7 days
+tt1877832,film,X-Men: Days of Future Past,2014-05-15,2014-05-23,2014-05-21,TMDB and Wikidata agree within 7 days
+tt1431045,film,Deadpool,2016-02-09,2016-02-12,2016-02-10,TMDB and Wikidata agree within 7 days
+tt3385516,film,X-Men: Apocalypse,2016-05-18,2016-05-27,2016-05-18,TMDB and Wikidata agree within 7 days
+tt3315342,film,Logan,2017-02-28,2017-03-03,2017-02-17,"TMDB right: 2017-02-28 abroad, US 2017-03-03; W 2017-02-17 is the Berlinale premiere"
+tt5463162,film,Deadpool 2,2018-05-15,2018-05-18,2018-05-15,TMDB and Wikidata agree within 7 days
+tt6565702,film,Dark Phoenix,2019-06-05,2019-06-07,2019-02-13,"TMDB right: 2019-06-05 abroad, US 2019-06-07; W 2019-02-13 was the planned date"
+tt4682266,film,The New Mutants,2020-08-26,2020-08-28,2020-08-27,TMDB and Wikidata agree within 7 days
+tt1270797,film,Venom,2018-09-28,2018-10-05,2018-10-04,TMDB and Wikidata agree within 7 days
+tt7097896,film,Venom: Let There Be Carnage,2021-09-30,2021-10-01,2021-09-30,TMDB and Wikidata agree within 7 days
+tt5108870,film,Morbius,2022-03-30,2022-04-01,2022-01-26,"TMDB right: 2022-03-30 abroad, US 2022-04-01; W 2022-01-26 was the planned date"
+tt11057302,film,Madame Web,2024-02-14,2024-02-14,2024-02-14,TMDB and Wikidata agree within 7 days
+tt16366836,film,Venom: The Last Dance,2024-10-22,2024-10-25,2024-10-21,TMDB and Wikidata agree within 7 days
+tt8790086,film,Kraven the Hunter,2024-12-11,2024-12-13,2024-08-30,"TMDB right: 2024-12-11 abroad, US 2024-12-13; W 2024-08-30 was the planned date"
+tt0145487,film,Spider-Man,2002-05-01,2002-05-03,2002-05-03,TMDB and Wikidata agree within 7 days
+tt0316654,film,Spider-Man 2,2004-06-25,2004-06-30,2004-06-30,TMDB and Wikidata agree within 7 days
+tt0413300,film,Spider-Man 3,2007-05-01,2007-05-03,2007-05-01,TMDB and Wikidata agree within 7 days
+tt0948470,film,The Amazing Spider-Man,2012-06-23,2012-07-03,2012-06-28,TMDB and Wikidata agree within 7 days
+tt1872181,film,The Amazing Spider-Man 2,2014-04-16,2014-05-02,2014-04-17,TMDB and Wikidata agree within 7 days
+tt0120667,film,Fantastic Four,2005-06-29,2005-07-08,2005-07-08,"TMDB earliest theatrical 2005-06-29 abroad, US 2005-07-08 (= W); far from any cutoff"
+tt0486576,film,Fantastic Four: Rise of the Silver Surfer,2007-06-13,2007-06-15,2007-06-15,TMDB and Wikidata agree within 7 days
+tt1502712,film,Fantastic Four,2015-08-05,2015-08-07,2015-08-04,TMDB and Wikidata agree within 7 days
+tt0120611,film,Blade,1998-08-21,1998-08-21,1998-08-19,TMDB and Wikidata agree within 7 days
+tt0187738,film,Blade II,2002-03-22,2002-03-22,2002-03-12,TMDB 2002-03-22 (US); W 2002-03-12 is a premiere; far from any cutoff
+tt0359013,film,Blade: Trinity,2004-12-08,2004-12-08,2004-12-08,TMDB and Wikidata agree within 7 days
+tt0098141,film,The Punisher,1989-10-05,1989-10-05,1989-10-19,TMDB 1989-10-05 (first country); W 1989-10-19; far from any cutoff
+tt0330793,film,The Punisher,2004-04-15,2004-04-16,2004-04-16,TMDB and Wikidata agree within 7 days
+tt0450314,film,Punisher: War Zone,2008-12-05,2008-12-05,2008-12-05,TMDB and Wikidata agree within 7 days
+tt0259324,film,Ghost Rider,2007-01-15,2007-02-16,2007-01-15,TMDB and Wikidata agree within 7 days
+tt1071875,film,Ghost Rider: Spirit of Vengeance,2011-12-10,2011-12-10,2012-02-17,"TMDB lists a 2011-12-10 theatrical entry, wide release was 2012-02; unverified, but either date is 9+ years before any cutoff"
+tt0287978,film,Daredevil,2003-02-14,2003-02-14,2003-02-09,TMDB and Wikidata agree within 7 days
+tt0357277,film,Elektra,2005-01-13,2005-01-14,2005-01-08,TMDB and Wikidata agree within 7 days
+tt0103923,film,Captain America,1990-12-14,,1990-12-14,TMDB and Wikidata agree within 7 days
+tt0286716,film,Hulk,2003-06-19,2003-06-20,2003-06-20,TMDB and Wikidata agree within 7 days
+tt0091225,film,Howard the Duck,1986-08-01,1986-08-01,1986-08-01,TMDB and Wikidata agree within 7 days
+tt2245084,film,Big Hero 6,2014-10-24,2014-11-07,2014-11-07,"TMDB 2014-10-24 abroad, US 2014-11-07 (= W); far from any cutoff"
+tt4633694,film,Spider-Man: Into the Spider-Verse,2018-12-06,2018-12-14,2018-12-13,TMDB and Wikidata agree within 7 days
+tt9362722,film,Spider-Man: Across the Spider-Verse,2023-05-31,2023-06-02,2022-10-07,"TMDB right: 2023-05-31 abroad, US 2023-06-02; W 2022-10-07 was the planned date"
+tt2364582,series,Agents of S.H.I.E.L.D.,2013-09-24,,2013-09-24,TMDB and Wikidata agree within 7 days
+tt3475734,series,Agent Carter,2015-01-06,,2015-01-06,TMDB and Wikidata agree within 7 days
+tt4154858,series,Inhumans,2017-09-29,,2017-09-29,TMDB and Wikidata agree within 7 days
+tt3322312,series,Daredevil,2015-04-10,,2015-04-10,TMDB and Wikidata agree within 7 days
+tt2357547,series,Jessica Jones,2015-11-20,,2015-11-20,TMDB and Wikidata agree within 7 days
+tt3322314,series,Luke Cage,2016-09-30,,2016-09-30,TMDB and Wikidata agree within 7 days
+tt3322310,series,Iron Fist,2017-03-17,,2017-03-17,TMDB and Wikidata agree within 7 days
+tt4230076,series,The Defenders,2017-08-18,,2017-08-18,TMDB and Wikidata agree within 7 days
+tt5675620,series,The Punisher,2017-11-17,,2017-11-17,TMDB and Wikidata agree within 7 days
+tt1236246,series,Runaways,2017-11-21,,2017-11-21,TMDB and Wikidata agree within 7 days
+tt5614844,series,Cloak & Dagger,2018-06-07,,2018-06-07,TMDB and Wikidata agree within 7 days
+tt10266874,series,Helstrom,2020-10-16,,,"Series, first episode 2020-10-16 (Hulu); no Wikidata day-precision date"
+tt9811118,series,M.O.D.O.K.,2021-05-21,,2021-05-21,TMDB and Wikidata agree within 7 days
+tt9811316,series,Hit-Monkey,2021-11-17,,,"Series, first episode 2021-11-17 (Hulu); no Wikidata day-precision date"
+tt5114356,series,Legion,2017-02-08,,2017-02-08,TMDB and Wikidata agree within 7 days
+tt4396630,series,The Gifted,2017-10-02,,2017-10-02,TMDB and Wikidata agree within 7 days
+tt9140560,series,WandaVision,2021-01-15,,2021-01-15,TMDB and Wikidata agree within 7 days
+tt9208876,series,The Falcon and the Winter Soldier,2021-03-19,,2021-03-19,TMDB and Wikidata agree within 7 days
+tt9140554,series,Loki,2021-06-09,,2021-06-09,TMDB and Wikidata agree within 7 days
+tt10168312,series,What If...?,2021-08-11,,2021-08-11,TMDB and Wikidata agree within 7 days
+tt10160804,series,Hawkeye,2021-11-24,,2021-11-24,TMDB and Wikidata agree within 7 days
+tt10234724,series,Moon Knight,2022-03-30,,2022-03-30,TMDB and Wikidata agree within 7 days
+tt10857164,series,Ms. Marvel,2022-06-08,,2022-06-08,TMDB and Wikidata agree within 7 days
+tt10857160,series,She-Hulk: Attorney at Law,2022-08-18,,2022-08-18,TMDB and Wikidata agree within 7 days
+tt13157618,series,Secret Invasion,2023-06-21,,2023-06-21,TMDB and Wikidata agree within 7 days
+tt13966962,series,Echo,2024-01-09,,2024-01-10,TMDB and Wikidata agree within 7 days
+tt15571732,series,Agatha All Along,2024-09-18,,2024-09-18,TMDB and Wikidata agree within 7 days
+tt16026746,series,X-Men '97,2024-03-20,,2024-03-20,TMDB and Wikidata agree within 7 days
+tt18923754,series,Daredevil: Born Again,2025-03-04,,2025-03-04,TMDB and Wikidata agree within 7 days
+tt13623126,series,Ironheart,2025-06-24,,2025-06-24,TMDB and Wikidata agree within 7 days
+tt16027074,series,Your Friendly Neighborhood Spider-Man,2025-01-29,,2025-01-29,TMDB and Wikidata agree within 7 days
+tt13968252,series,Eyes of Wakanda,2025-08-01,,2025-08-01,TMDB and Wikidata agree within 7 days
+tt16027014,series,Marvel Zombies,2025-09-24,,2025-09-24,TMDB and Wikidata agree within 7 days
+tt21066182,series,Wonder Man,2026-01-27,,2026-01-27,TMDB and Wikidata agree within 7 days
+tt23112594,series,VisionQuest,2026-10-13,,2026-10-13,TMDB and Wikidata agree within 7 days
+tt30460310,series,Spider-Noir,2026-05-25,,2026-05-25,TMDB and Wikidata agree within 7 days

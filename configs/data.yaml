@@ -1,0 +1,15 @@
+# Paths for building the Marvel dataset. Relative to the repo root.
+movielens_dir: data/raw/ml-32m
+imdb_ratings_path: data/raw/imdb/title.ratings.tsv.gz
+imdb_titles_path: data/raw/imdb/title.basics.tsv.gz
+films_path: resources/marvel/marvel_movies.csv
+series_path: resources/marvel/marvel_series.csv
+processed_dir: data/processed
+
+# Activity rules, applied to the HISTORY of each evaluation run only
+# (src/recsys/evaluation/protocol.py), never to the whole timeline: that would use the future.
+min_user_ratings: 5    # a user needs at least 5 Marvel ratings in the history
+min_movie_ratings: 50  # safety floor: removes no film from the training history (2026-12-21)
+
+# Artwork from TMDB (scripts/fetch_artwork.py). Gitignored: the images are copyrighted.
+images_dir: data/images
