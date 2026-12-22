@@ -1,0 +1,25 @@
+# Milestone 4 search, exactly as reported in docs/RESULTS.md. Run with:
+#   uv run python scripts/run_experiments.py mf_search
+# Predefined before the runs. Do not add values here to improve validation scores.
+model: numpy_mf
+fixed:
+  learning_rate: 0.05
+  bias_reg: 0.02
+  batch_size: 256
+  max_epochs: 400
+  min_epochs: 20
+  patience: 10
+  tolerance: 1.0e-4
+  lr_decay: 0.5
+  max_decays: 3
+  init_std: 0.1
+seeds: [42, 0, 1]
+variants:   # name -> settings on top of `fixed`; every variant runs with every seed
+  als_k8_l0.02: {solver: als, n_factors: 8, factor_reg: 0.02}
+  als_k8_l0.1: {solver: als, n_factors: 8, factor_reg: 0.1}
+  als_k32_l0.02: {solver: als, n_factors: 32, factor_reg: 0.02}
+  als_k32_l0.1: {solver: als, n_factors: 32, factor_reg: 0.1}
+  sgd_k8_l0.02: {solver: sgd, n_factors: 8, factor_reg: 0.02}
+  sgd_k8_l0.1: {solver: sgd, n_factors: 8, factor_reg: 0.1}
+  sgd_k32_l0.02: {solver: sgd, n_factors: 32, factor_reg: 0.02}
+  sgd_k32_l0.1: {solver: sgd, n_factors: 32, factor_reg: 0.1}

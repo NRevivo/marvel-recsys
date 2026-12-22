@@ -1,0 +1,5 @@
+{
+ "lr_0.01_s42": {"epochs": 60, "final_objective": 0.21361},
+ "lr_0.02_s42": {"epochs": 60, "final_objective": 0.19584},
+ "lr_0.05_s42": {"epochs": 60, "final_objective": 0.19214}
+}

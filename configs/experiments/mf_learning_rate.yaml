@@ -1,0 +1,11 @@
+# How the SGD start step was chosen (2026-12-22): training objective J only, no validation.
+# min_epochs = max_epochs, so the step stays constant for all 60 epochs.
+#   uv run python scripts/run_experiments.py mf_learning_rate
+model: numpy_mf
+training_only: true
+fixed: {n_factors: 8, factor_reg: 0.1, bias_reg: 0.02, batch_size: 256, max_epochs: 60, min_epochs: 60}
+seeds: [42]
+variants:
+  lr_0.01: {learning_rate: 0.01}
+  lr_0.02: {learning_rate: 0.02}
+  lr_0.05: {learning_rate: 0.05}

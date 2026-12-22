@@ -1,0 +1,23 @@
+# Milestone 5 runs, exactly as reported in docs/RESULTS.md. Run with:
+#   uv run python scripts/run_experiments.py torch_mf
+# k and the MSE lambda come from milestone 4; the BPR set (2 x 2) was predefined.
+model: torch_mf
+fixed:
+  n_factors: 32
+  bias_reg: 0.02
+  learning_rate: 0.01
+  batch_size: 1024
+  max_epochs: 200
+  min_epochs: 10
+  patience: 5
+  tolerance: 1.0e-4
+  lr_decay: 0.5
+  max_decays: 3
+  init_std: 0.1
+seeds: [42, 0, 1]
+variants:   # `seeds` inside a variant overrides the list above
+  mse: {loss: mse, factor_reg: 0.1}
+  bpr_all_l0.01: {loss: bpr, factor_reg: 0.01}
+  bpr_all_l0.1: {loss: bpr, factor_reg: 0.1}
+  bpr_pos4_l0.01: {loss: bpr, factor_reg: 0.01, positive_rating: 4.0, seeds: [42]}
+  bpr_pos4_l0.1: {loss: bpr, factor_reg: 0.1, positive_rating: 4.0, seeds: [42]}
