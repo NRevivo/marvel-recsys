@@ -1,0 +1,19 @@
+# MF in PyTorch, pairwise BPR loss with temporally valid negatives (src/recsys/models/torch_mf.py).
+# k = 32 reused from milestone 4. Predefined set only (2026-12-22, validation, T0 NDCG@5, seed 42):
+#   positives = any rating:  factor_reg 0.01 0.4497 (3-seed mean 0.4476), 0.1 0.4731 (0.4715)
+#   positives = rating >= 4: factor_reg 0.01 0.5093,                       0.1 0.4801
+# (bias baseline 0.4914). Chosen: positives >= 4, factor_reg 0.01. See docs/RESULTS.md.
+n_factors: 32
+factor_reg: 0.01
+bias_reg: 0.02
+positive_rating: 4.0
+learning_rate: 0.01
+batch_size: 1024
+max_epochs: 200
+min_epochs: 10
+patience: 5
+tolerance: 1.0e-4
+lr_decay: 0.5
+max_decays: 3
+init_std: 0.1
+seed: 42

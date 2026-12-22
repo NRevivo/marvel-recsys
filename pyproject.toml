@@ -16,6 +16,8 @@ dependencies = [
     # Stage 3: sparse user x film matrix for item-based CF
     "scipy>=1.18.1",
     "certifi>=2026.11.20",
+    # Stage 5: MF in PyTorch (explicit MSE and BPR)
+    "torch>=2.16.0",
 ]
 # Later stages add their own dependencies when you reach them, e.g.:
 #   uv add fastapi "uvicorn[standard]"   (stage 8, serving)
