@@ -1,0 +1,178 @@
+# Results
+
+**Every number on this page is a validation result** (July 2021 to June 2022), except the hybrid's
+tuning table, which uses an earlier window inside the training data. The test set has not been
+scored. The protocol is described in [METHODOLOGY.md](METHODOLOGY.md).
+
+## Summary
+
+| Model (validation NDCG@5) | T0 | T1 | Rolling |
+|---|---|---|---|
+| Popularity (ratings ≥ 4) | 0.356 | 0.179 | 0.189 |
+| Popularity (all ratings) | 0.301 | 0.153 | 0.150 |
+| Bias baseline | 0.491 | 0.247 | 0.430 |
+| Content-based | 0.315 | 0.348 | 0.325 |
+| Item-based CF | 0.470 | 0.236 | 0.397 |
+| MF, NumPy, SGD | 0.523 | 0.264 | 0.449 |
+| MF, NumPy, ALS | 0.521 | 0.264 | 0.448 |
+| MF, PyTorch, MSE | 0.517 | 0.261 | 0.446 |
+| MF, PyTorch, BPR | 0.509 | 0.254 | 0.473 |
+| **Hybrid, fixed weights** | **0.528** | **0.538** | **0.546** |
+| Hybrid, adaptive weights | 0.518 | 0.532 | 0.541 |
+
+- The fixed hybrid has the highest score in all three scenarios. On T0 the gain over MF (ALS) is
+  small (+0.007 ± 0.003). On T1 (+0.275 ± 0.014) and rolling (+0.098 ± 0.008) it is large and comes
+  from recommending new films.
+- Adapting the weights to the user's history did not help: the adaptive hybrid is below the fixed
+  one in every scenario, although it was better on the tuning window.
+- In the rolling scenario the gain comes from showing a new release at all, not from content
+  knowledge about it (see [Ablation](#ablation-of-the-hybrid)).
+
+## T0: films released before the cutoff (validation, 771 users, 60 films)
+
+| Model | NDCG@5 | NDCG@10 | P@5 | R@5 | Coverage@5 | RMSE | MAE | NDCG@5 vs MF ALS |
+|---|---|---|---|---|---|---|---|---|
+| Popularity (ratings ≥ 4) | 0.3560 | 0.4453 | 0.1969 | 0.4335 | 0.950 | - | - | -0.1651 ± 0.0145 |
+| Popularity (all ratings) | 0.3010 | 0.3572 | 0.1691 | 0.3559 | 0.967 | - | - | -0.2201 ± 0.0166 |
+| Bias baseline | 0.4914 | 0.5612 | 0.2581 | 0.5819 | 0.867 | 0.7903 | 0.5935 | -0.0297 ± 0.0073 |
+| Content-based | 0.3150 | 0.3764 | 0.1696 | 0.3590 | 0.967 | - | - | -0.2060 ± 0.0156 |
+| Item-based CF | 0.4700 | 0.5342 | 0.2431 | 0.5614 | 0.950 | 0.7860 | 0.5863 | -0.0511 ± 0.0098 |
+| MF, NumPy, SGD | 0.5225 | 0.5870 | 0.2641 | 0.6064 | 0.900 | **0.7637** | **0.5705** | +0.0014 ± 0.0040 |
+| MF, NumPy, ALS | 0.5211 | 0.5876 | 0.2638 | 0.6078 | 0.900 | 0.7647 | 0.5709 | reference |
+| MF, PyTorch, MSE | 0.5168 | 0.5805 | 0.2651 | 0.6011 | 0.933 | 0.7653 | 0.5710 | -0.0043 ± 0.0049 |
+| MF, PyTorch, BPR | 0.5093 | 0.5751 | 0.2623 | 0.5892 | **1.000** | - | - | -0.0118 ± 0.0116 |
+| Hybrid, fixed | **0.5276** | **0.5944** | 0.2669 | 0.6100 | 0.900 | - | - | +0.0065 ± 0.0033 |
+| Hybrid, adaptive | 0.5180 | 0.5834 | **0.2682** | **0.6105** | 0.900 | - | - | -0.0031 ± 0.0052 |
+
+RMSE and MAE cover 9,151 validation ratings, 3,715 of them on films with no training rating.
+
+## T1: films released before the window ends (validation, 1,357 users, 67 films)
+
+| Model | NDCG@5 | NDCG@10 | R@5 | Recall@5 on films without ratings |
+|---|---|---|---|---|
+| Popularity (ratings ≥ 4) | 0.1792 | 0.2215 | 0.1983 | 0 |
+| Popularity (all ratings) | 0.1527 | 0.1769 | 0.1645 | 0 |
+| Bias baseline | 0.2474 | 0.2788 | 0.2708 | 0 |
+| Content-based | 0.3479 | 0.4176 | 0.3989 | 0.4495 |
+| Item-based CF | 0.2362 | 0.2647 | 0.2610 | 0 |
+| MF, NumPy, SGD | 0.2640 | 0.2925 | 0.2846 | 0 |
+| MF, NumPy, ALS | 0.2635 | 0.2933 | 0.2851 | 0 |
+| MF, PyTorch, MSE | 0.2608 | 0.2889 | 0.2822 | 0 |
+| MF, PyTorch, BPR | 0.2537 | 0.2837 | 0.2708 | 0 |
+| Hybrid, fixed | **0.5381** | **0.5908** | **0.6060** | **0.8492** |
+| Hybrid, adaptive | 0.5320 | 0.5845 | 0.6036 | 0.8452 |
+
+T1 flatters every model that can rank unreleased films. It measures how well new films are ranked
+against each other, not what a live system would show.
+
+## Rolling evaluation (validation, 2,737 requests, 1,622 users)
+
+| Model | NDCG@5 | NDCG@10 | R@5 | R@5, 0 ratings | R@5, 50-499 | R@5, 500+ | NDCG@5 vs MF ALS |
+|---|---|---|---|---|---|---|---|
+| Popularity (ratings ≥ 4) | 0.1886 | 0.2509 | 0.2553 | 0 | 0.058 | 0.337 | -0.2592 ± 0.0093 |
+| Popularity (all ratings) | 0.1496 | 0.1942 | 0.1963 | 0 | 0.024 | 0.279 | -0.2982 ± 0.0101 |
+| Bias baseline | 0.4303 | 0.4828 | 0.5391 | 0 | 0.688 | 0.526 | -0.0175 ± 0.0038 |
+| Content-based | 0.3246 | 0.3942 | 0.4386 | 0.582 | 0.416 | 0.361 | -0.1233 ± 0.0096 |
+| Item-based CF | 0.3970 | 0.4506 | 0.5135 | 0 | 0.644 | 0.497 | -0.0508 ± 0.0050 |
+| MF, NumPy, SGD | 0.4489 | 0.4990 | 0.5591 | 0 | 0.692 | 0.543 | +0.0010 ± 0.0019 |
+| MF, NumPy, ALS | 0.4478 | 0.4988 | 0.5592 | 0 | 0.686 | **0.544** | reference |
+| MF, PyTorch, MSE | 0.4455 | 0.4964 | 0.5577 | 0 | 0.692 | 0.540 | -0.0023 ± 0.0021 |
+| MF, PyTorch, BPR | 0.4734 | 0.5213 | 0.5760 | 0 | **0.828** | 0.537 | +0.0256 ± 0.0066 |
+| Hybrid, fixed | **0.5455** | **0.5989** | **0.6739** | 0.995 | 0.654 | 0.528 | +0.0977 ± 0.0076 |
+| Hybrid, adaptive | 0.5408 | 0.5923 | 0.6738 | **0.997** | 0.668 | 0.529 | +0.0929 ± 0.0079 |
+
+Liked films by ratings at the last refit: 376 with none, 19 with 1-49 (too few to report), 500 with
+50-499, 3,486 with 500 or more.
+
+- **The gain and its price.** On the 376 requests where the user liked a film with no ratings, the
+  fixed hybrid scores 0.876 and MF 0.034. On the other 2,361 it loses 0.021 ± 0.002, because the
+  new film takes a place in the list.
+- **BPR** beats the other MF variants here, mainly on recent films. It was not moved into the
+  hybrid: that choice would have been made on validation.
+- **Users with no history** (3,645 requests): bias baseline 0.378, adaptive hybrid 0.361,
+  popularity 0.305. The bias baseline alone is the better choice for them.
+
+## Ablation of the hybrid
+
+Change in validation NDCG@5 when one part of the adaptive hybrid is removed or replaced:
+
+| Variant | T0 | T1 | Rolling |
+|---|---|---|---|
+| No content on new films (all score the same) | 0 | **-0.1781 ± 0.0091** | -0.0012 ± 0.0014 |
+| No content at all | -0.0060 ± 0.0033 | **-0.1713 ± 0.0092** | -0.0036 ± 0.0021 |
+| Min-max scaling instead of calibration | -0.0009 ± 0.0070 | **-0.1268 ± 0.0111** | **-0.0647 ± 0.0068** |
+| No separate calibration for new films | 0 | -0.0616 ± 0.0090 | -0.0365 ± 0.0043 |
+| Bias baseline instead of MF | -0.0167 ± 0.0042 | -0.0073 ± 0.0026 | -0.0164 ± 0.0025 |
+| No content on rated films | -0.0060 ± 0.0033 | +0.0055 ± 0.0029 | -0.0026 ± 0.0018 |
+| Gradual trust in new films ($c_i$ = 10) | -0.0032 ± 0.0012 | 0.0000 ± 0.0004 | -0.0027 ± 0.0012 |
+| No user-history weight (= fixed hybrid) | +0.0096 ± 0.0050 | +0.0061 ± 0.0030 | +0.0047 ± 0.0023 |
+
+- **Content matters when several new films compete** (seven on T1). With monthly refits there is
+  almost never more than one film without ratings, so there is nothing for content to rank and an
+  equal score for every new film works as well.
+- **Calibration is essential.** Min-max scaling gives every component the same range whatever its
+  quality.
+- **MF** gives a small, consistent gain over the bias baseline.
+- **User-history weighting** should be dropped; the fixed hybrid is the recommended model.
+
+### Tuning window (2018-07 to 2019-06, inside the training data, 4,043 requests)
+
+| α (weight of CF), fixed hybrid | 0.0 | 0.2 | 0.4 | 0.6 | 0.7 | 0.8 | 0.9 | 1.0 |
+|---|---|---|---|---|---|---|---|---|
+| NDCG@5 | 0.3682 | 0.4914 | 0.5492 | 0.5724 | 0.5739 | **0.5759** | 0.5753 | 0.5732 |
+
+The best adaptive setting reached 0.5838 (+0.0079 ± 0.0020 over fixed). That gain did not carry
+over to validation.
+
+### Calibration on validation (rolling)
+
+| Component | Mean predicted | Observed | Calibration error |
+|---|---|---|---|
+| MF | 0.045 | 0.041 | 0.007 |
+| Bias baseline | 0.046 | 0.041 | 0.012 |
+| Content, films with ratings | 0.049 | 0.041 | 0.008 |
+| Content, new films | 0.220 | 0.367 | **0.147** |
+| Adaptive hybrid | 0.048 | 0.045 | 0.007 |
+
+The curve for new films is too low, so its output should not be shown to users as a probability.
+
+## Matrix factorization search (validation, 3 seeds)
+
+| Solver | k | λ | T0 NDCG@5 (mean ± sd) | T1 NDCG@5 (mean ± sd) | Validation RMSE | Final J |
+|---|---|---|---|---|---|---|
+| ALS | 8 | 0.02 | 0.4220 ± 0.0077 | 0.2101 ± 0.0038 | 0.8186 | 0.1035 |
+| ALS | 8 | 0.1 | 0.5119 ± 0.0041 | 0.2577 ± 0.0020 | 0.7663 | 0.1837 |
+| ALS | 32 | 0.02 | 0.4596 ± 0.0064 | 0.2321 ± 0.0032 | 0.7891 | 0.0612 |
+| ALS | 32 | 0.1 | 0.5209 ± 0.0019 | 0.2633 ± 0.0008 | 0.7644 | 0.1791 |
+| SGD | 8 | 0.02 | 0.4447 ± 0.0030 | 0.2227 ± 0.0010 | 0.8055 | 0.1059 |
+| SGD | 8 | 0.1 | 0.5114 ± 0.0079 | 0.2581 ± 0.0038 | 0.7664 | 0.1849 |
+| SGD | 32 | 0.02 | 0.4612 ± 0.0068 | 0.2326 ± 0.0044 | 0.7902 | 0.0622 |
+| **SGD** | **32** | **0.1** | **0.5222 ± 0.0006** | **0.2638 ± 0.0002** | **0.7644** | 0.1801 |
+
+λ = 0.02 overfits: with k = 32, training RMSE is 0.15 and validation RMSE 0.79. SGD ends 0.6% above
+ALS in J for the chosen setting and ranks the same.
+
+![Training curves: objective, gradient norm and size of the factor term](../reports/figures/mf_training_curves.png)
+
+### PyTorch variants (validation, k = 32)
+
+| Loss | Positives | λ | Seeds | T0 NDCG@5 | T1 NDCG@5 |
+|---|---|---|---|---|---|
+| MSE | - | 0.1 | 42 / 0 / 1 | 0.5168 / 0.5217 / 0.5225 | 0.2608 / 0.2635 / 0.2643 |
+| BPR | any rating | 0.01 | 42 / 0 / 1 | 0.4497 / 0.4420 / 0.4512 | 0.2251 / 0.2206 / 0.2245 |
+| BPR | any rating | 0.1 | 42 / 0 / 1 | 0.4731 / 0.4713 / 0.4702 | 0.2374 / 0.2365 / 0.2359 |
+| BPR | rating ≥ 4 | 0.01 | 42 | **0.5093** | **0.2537** |
+| BPR | rating ≥ 4 | 0.1 | 42 | 0.4801 | 0.2412 |
+
+## Limitations
+
+- These are validation results. Scores of the single models are optimistic after more than 110
+  settings tried.
+- Differences of about two standard errors, such as fixed vs adaptive, are weak evidence each; the
+  direction is the same in all three scenarios.
+- The rolling evaluation over-represents new releases, and its near-perfect cold recall mostly
+  reflects one new film shown to almost everyone.
+- Series are not evaluated: MovieLens has no ratings for them.
+
+See [METHODOLOGY.md](METHODOLOGY.md#7-limitations) for limits of the data and protocol, and
+[Reproducibility](METHODOLOGY.md#8-reproducibility) to regenerate these tables.

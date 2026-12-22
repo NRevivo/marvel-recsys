@@ -1,0 +1,87 @@
+# Architecture
+
+How the code fits together. The reasoning behind the models and the evaluation is in
+[METHODOLOGY.md](METHODOLOGY.md).
+
+## Data flow
+
+```mermaid
+flowchart TD
+  raw["MovieLens-32M, IMDb, TMDB"] --> data["data/: catalog, ratings, release dates"]
+  curated["resources/marvel/: titles, characters, style"] --> data
+  data --> protocol["evaluation/protocol: time split, availability"]
+  curated --> features["features/: content vectors"]
+  protocol --> models["models/: fit, recommend"]
+  features --> models
+  models --> t0t1["evaluation/evaluator: T0, T1"]
+  models --> rolling["evaluation/rolling: monthly refits"]
+  data --> app["frontend/: catalog and artwork"]
+```
+
+The app shows mock recommendations for now. Serving the models through an API is a later stage.
+
+## Main idea: one interface
+
+Every model has `fit(ratings)` and `recommend(user_id, k)`, returning films best first and never a
+film the user already rated. The evaluators know only this interface, so every model is measured
+the same way. `src/recsys/pipeline.py` builds all of them from `configs/`; adding a model is one
+entry in `build_models`.
+
+## Modules (`src/recsys/`)
+
+| Module | Role |
+|---|---|
+| `data/catalog`, `data/imdb` | Curated lists → one table, joined by IMDb id. The build stops if an id does not match IMDb's title list. |
+| `data/ratings`, `data/split` | Marvel ratings out of MovieLens (DuckDB), activity rules, global time split. |
+| `data/release_dates` | Release dates from TMDB, checked against Wikidata. |
+| `data/artwork`, `data/app_catalog` | Posters and the catalog file for the app. |
+| `features/content` | One vector per title: style, genres and characters, each block scaled to unit length. |
+| `models/popularity`, `bias`, `content`, `item_knn` | Baselines. |
+| `models/mf` | Matrix factorization in NumPy, SGD and ALS. |
+| `models/torch_mf` | Matrix factorization in PyTorch, MSE and BPR. |
+| `models/calibration`, `models/hybrid` | Platt scaling and the hybrid. |
+| `evaluation/metrics`, `evaluator`, `protocol` | Metrics, the T0 / T1 evaluation, what each model may see. |
+| `evaluation/rolling` | Monthly refits, daily eligibility, clustered errors. |
+| `evaluation/hybrid_tuning` | Calibration and weight search on the tuning window. |
+| `pipeline` | Shared setup: data, model registry, rolling steps. Refuses a rolling window that reaches the test set. |
+| `compute` | Runs heavy jobs within limits. |
+
+## Hybrid
+
+- `HybridComponents` holds MF (ALS), bias, content and popularity, fitted once on the same table
+  and shared by every hybrid variant.
+- `blend` computes the score as named parts that add up to the total. Tuning and serving use the
+  same function.
+- `HybridRecommender.contributions(user_id)` returns those parts per film: the explanation of a
+  recommendation.
+- `configs/hybrid.yaml` is written by `scripts/tune_hybrid.py`.
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `build_catalog`, `build_ratings`, `build_release_dates` | Prepare the data. |
+| `fetch_artwork`, `export_app_catalog` | Prepare the app's artwork and catalog. |
+| `show_neighbors` | Nearest titles by content, a sanity check. |
+| `run_experiments` | Trains the predefined MF experiments and compares them with `reports/reference/`. |
+| `tune_hybrid` | Fits calibration and weights. |
+| `evaluate` | T0 and T1 tables and the ablation. |
+| `evaluate_rolling` | Rolling table, ablation and calibration check. |
+
+Heavy scripts go through `compute.run_jobs`: one job at a time in its own process, at most 2
+threads, low priority, a time limit, and a guard that stops a job on excess CPU or memory pressure.
+A lock prevents two heavy scripts from running together. Results are written to a temporary file and
+renamed, so an interrupted job is never mistaken for a finished one.
+
+## Frontend (`frontend/`)
+
+React, TypeScript and Tailwind, without a router or state library. `src/data/api.ts` is the only
+file that fetches recommendations. The frontend does no ranking. Artwork is served from
+`data/images/` by a small Vite plugin; when an image is missing, a colored card is shown. See
+[frontend/README.md](../frontend/README.md).
+
+## Tests
+
+`tests/` covers the metrics on hand-computed cases, leakage rules (split, availability, rolling
+eligibility), gradients against finite differences, convergence, the hybrid's formula and fallbacks,
+the resource limits, and agreement between configs and reported results.

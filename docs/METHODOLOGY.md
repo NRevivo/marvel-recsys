@@ -1,0 +1,152 @@
+# Methodology
+
+How the models are trained, tuned and compared. Results are in [RESULTS.md](RESULTS.md), the code
+map in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## 1. Data
+
+- **Ratings:** MovieLens-32M (release of 2023-10-13). Marvel films only: 696,185 ratings from
+  97,617 users on 72 films.
+- **Catalog:** 82 theatrical films and 36 series based on Marvel comics, matched by IMDb id and
+  checked against IMDb's title list. Series have no MovieLens ratings, so they are never part of
+  the reported metrics.
+- **Release dates:** earliest theatrical release from TMDB, checked against Wikidata. Ratings dated
+  before a film's release (513) are dropped.
+- **Content features:** characters with a role per title (lead, major, supporting, cameo), IMDb
+  genres and eight style scores. These files were never edited to improve a metric.
+
+## 2. Split
+
+One global time cutoff:
+
+| Part | Period | Use |
+|---|---|---|
+| Train | before 2021-07-01 | fitting |
+| Validation | 2021-07-01 to 2022-06-30 | model selection and every result reported so far |
+| Test | from 2022-07-01 | one final run, **not done yet** |
+
+A split per user would let a model learn from ratings given after another user's test ratings.
+The activity rules (users with ≥ 5 ratings, films with ≥ 50, repeated until both hold) use the
+training history only. That leaves 483,802 training ratings from 34,934 users on 60 films.
+
+## 3. Evaluation
+
+A film is **relevant** if the user rated it ≥ 4 in the evaluated period. Models rank every
+available film the user has not rated (no sampled negatives). The main metric is NDCG@5; Precision
+and Recall at 5 and 10, coverage, RMSE and MAE are secondary.
+
+$$\mathrm{NDCG@}k = \frac{\sum_{r=1}^{k} \mathrm{rel}_r / \log_2(r+1)}{\sum_{r=1}^{\min(|R|,k)} 1/\log_2(r+1)}$$
+
+### Three scenarios
+
+| | T0 (primary) | T1 | Rolling |
+|---|---|---|---|
+| Question | Who ranks existing films best? | Who can also rank films to be released soon? | What would a live system achieve? |
+| Models fitted | once, at 2021-07-01 | once, at 2021-07-01 | at the start of each of 12 months |
+| Films in the list | released before the cutoff (60) | released before the window ends (67) | released by the day of the request |
+| Unit | user (771) | user (1,357) | user and day (2,737 requests, 1,622 users) |
+| Limitation | no cold-start case | recommends films before they exist | only days on which a user rated something |
+
+In the rolling scenario a model sees only ratings made before its refit. Films the user rated
+earlier in the month are removed from the list. A film's first ratings are kept (no minimum of 50).
+Recall is reported by the number of ratings a film had at the last refit: 0 (cold start), 1-49,
+50-499, 500+.
+
+Users with no usable history are counted apart. T0 and T1 skip them (3,934 users); the rolling
+evaluation scores the models that have an answer for them.
+
+### Comparing models
+
+Differences are paired: same users, same films. The ± value is one standard error of the mean
+difference. In the rolling scenario it is clustered by user, because requests of one user are not
+independent.
+
+## 4. Models
+
+| Model | Score for user u and film i |
+|---|---|
+| Popularity | number of ratings ≥ 4 (or of all ratings) |
+| Bias baseline | $\mu + b_u + b_i$ |
+| Content-based | cosine between the film and the mean vector of the films the user liked |
+| Item-based CF | bias baseline + similarity-weighted residuals of the 30 nearest rated films |
+| Matrix factorization | $\mu + b_u + b_i + p_u^\top q_i$ |
+
+Matrix factorization minimizes, over the N training ratings,
+
+$$J = \frac{1}{N}\sum_{(u,i)} \tfrac12\left[(r_{ui}-\hat r_{ui})^2 + \lambda_f(\lVert p_u\rVert^2+\lVert q_i\rVert^2) + \lambda_b(b_u^2+b_i^2)\right]$$
+
+- **NumPy, SGD:** hand-derived gradients. The learning rate is halved when J stops improving;
+  training ends after the third halving brings no gain.
+- **NumPy, ALS:** the same J, solved exactly one block at a time. It serves as a convergence check
+  and as the collaborative part of the hybrid.
+- **PyTorch, MSE:** the same J with autograd and Adam.
+- **PyTorch, BPR:** learns that a liked film ranks above an unrated one. Negatives are films
+  already released when the positive rating was given.
+
+## 5. Hybrid
+
+1. **Normalize.** Each component's scores become z-scores per user. Mean and deviation come from
+   films that have ratings, so an unreleased film cannot shift them.
+2. **Calibrate.** $P = \sigma(a z + b)$ (Platt scaling) maps z to the probability that the user
+   likes the film. Each component has its own curve; content has a second one for new films.
+3. **Blend.**
+
+$$P_{ui} = t_i\,[\alpha P_{CF} + (1-\alpha) P_{content}] + (1-t_i)\,P_{content}^{new}$$
+
+$$P_{CF} = w_u P_{MF} + (1-w_u) P_{bias}, \qquad t_i = \frac{n_i}{n_i + c_i}, \qquad w_u = \frac{n_u}{n_u + c_u}$$
+
+$n_i$ and $n_u$ are rating counts; $t_i = 0$ for a film with no ratings.
+
+- **Fixed:** α = 0.8, $c_i = c_u = 0$, so the weights do not depend on the counts.
+- **Adaptive:** α = 0.8, $c_u = 20$, $c_i = 0$. The search could choose a gradual hand-over from
+  content to CF ($c_i > 0$) and did not.
+- **Fallbacks:** popularity replaces content for a user with no liked film; the bias baseline
+  replaces CF for a user with no history.
+
+**Tuning window.** Calibration and weights were fitted on July 2018 to June 2019, with monthly
+refits, inside the training data. Validation played no part in it, and the settings were not
+changed after the validation results were seen.
+
+## 6. Selection and test policy
+
+- Search grids were fixed before running. When settings are within one standard error, the simpler
+  one is chosen.
+- More than 110 settings of the single models were scored on validation, so their validation
+  scores are optimistic.
+- The test set will be scored once, after all models are chosen. No test number will change a
+  setting.
+
+## 7. Limitations
+
+- A rating is a proxy for watching: people choose what to rate, often long after release.
+- In the rolling scenario new releases are over-represented, because people rate what they have
+  just watched.
+- The catalog is small and dense (60-67 candidate films). Conclusions may not carry over to large,
+  sparse catalogs.
+- The calibration for new films rests on six releases.
+- The MF regularization λ = 0.1 is at the edge of the range searched.
+
+## 8. Reproducibility
+
+Settings and seeds are in `configs/`; the reported numbers of the MF experiments are in
+`reports/reference/`. After preparing the data (see the [README](../README.md#data)):
+
+```bash
+uv sync
+uv run python scripts/run_experiments.py mf_search         # 24 fits
+uv run python scripts/run_experiments.py torch_mf          # 11 fits
+uv run python scripts/run_experiments.py mf_learning_rate  # 3 fits, training loss only
+uv run python scripts/tune_hybrid.py                       # calibration and weights
+uv run python scripts/evaluate.py                          # T0 and T1
+uv run python scripts/evaluate.py --ablation               # ablation on T0 and T1
+uv run python scripts/evaluate_rolling.py                  # rolling evaluation and ablation
+```
+
+All of these use validation or earlier data. Only `evaluate.py --final` reads the test set.
+
+Repeating all 38 MF runs on the same machine gave the same epochs and the same NDCG@5 for the 35
+search runs, and the same training loss (to the reported digits) for the 3 learning-rate runs.
+Another machine or library version may differ in the last digits.
+
+Heavy scripts run one job at a time on at most 2 cores with a time limit, stop under memory
+pressure, and save every finished job.
