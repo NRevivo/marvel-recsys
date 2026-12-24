@@ -17,7 +17,7 @@ from recsys.serving.page import (
 )
 from recsys.serving.scorer import Scenario
 
-MAX_PICKS = 50
+MAX_PICKS = 118  # every title: the size of the catalog is the only natural limit
 MAX_HIDDEN = 118
 TitleId = Annotated[str, StringConstraints(pattern=r"^tt\d{7,10}$")]
 

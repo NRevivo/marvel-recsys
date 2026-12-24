@@ -88,7 +88,7 @@ def test_the_server_remembers_nothing(client):
         ({}, "picks"),
         ({"picks": "tt0000001"}, "picks"),
         ({"picks": ["59315"]}, "picks.0"),
-        ({"picks": ids(0) * 51}, "picks"),
+        ({"picks": ids(0) * 119}, "picks"),
         ({"picks": [], "shelfSize": 0}, "shelfSize"),
         ({"picks": [], "shelfSize": 11}, "shelfSize"),
         ({"picks": [], "userId": 7}, "userId"),

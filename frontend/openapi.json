@@ -658,7 +658,7 @@
               "pattern": "^tt\\d{7,10}$"
             },
             "type": "array",
-            "maxItems": 50,
+            "maxItems": 118,
             "title": "Picks",
             "description": "Titles the visitor likes. Repeats count once; an empty list is allowed."
           },
