@@ -1,8 +1,8 @@
 # Results
 
-**Every number on this page is a validation result** (July 2021 to June 2022), except the hybrid's
-tuning table, which uses an earlier window inside the training data. The test set has not been
-scored. The protocol is described in [METHODOLOGY.md](METHODOLOGY.md).
+**Every number on this page is a validation result** (July 2021 to June 2022), except the
+tuning numbers of the hybrid and the Two-Tower, which use an earlier window inside the training
+data. The test set has not been scored. The protocol is described in [METHODOLOGY.md](METHODOLOGY.md).
 
 ## Summary
 
@@ -19,6 +19,7 @@ scored. The protocol is described in [METHODOLOGY.md](METHODOLOGY.md).
 | MF, PyTorch, BPR | 0.509 | 0.254 | 0.473 |
 | **Hybrid, fixed weights** | **0.528** | **0.538** | **0.546** |
 | Hybrid, adaptive weights | 0.518 | 0.532 | 0.541 |
+| Two-Tower | 0.514 | 0.440 | 0.506 |
 
 - The fixed hybrid has the highest score in all three scenarios. On T0 the gain over MF (ALS) is
   small (+0.007 ± 0.003). On T1 (+0.275 ± 0.014) and rolling (+0.098 ± 0.008) it is large and comes
@@ -27,6 +28,9 @@ scored. The protocol is described in [METHODOLOGY.md](METHODOLOGY.md).
   one in every scenario, although it was better on the tuning window.
 - In the rolling scenario the gain comes from showing a new release at all, not from content
   knowledge about it (see [Ablation](#ablation-of-the-hybrid)).
+- The Two-Tower is the best single model on T1 and rolling, but stays below the fixed hybrid
+  (rolling -0.040 ± 0.008), and it is weak for users with only a few films
+  (see [Two-Tower](#two-tower)).
 
 ## T0: films released before the cutoff (validation, 771 users, 60 films)
 
@@ -42,7 +46,10 @@ scored. The protocol is described in [METHODOLOGY.md](METHODOLOGY.md).
 | MF, PyTorch, MSE | 0.5168 | 0.5805 | 0.2651 | 0.6011 | 0.933 | 0.7653 | 0.5710 | -0.0043 ± 0.0049 |
 | MF, PyTorch, BPR | 0.5093 | 0.5751 | 0.2623 | 0.5892 | **1.000** | - | - | -0.0118 ± 0.0116 |
 | Hybrid, fixed | **0.5276** | **0.5944** | 0.2669 | 0.6100 | 0.900 | - | - | +0.0065 ± 0.0033 |
-| Hybrid, adaptive | 0.5180 | 0.5834 | **0.2682** | **0.6105** | 0.900 | - | - | -0.0031 ± 0.0052 |
+| Hybrid, adaptive | 0.5180 | 0.5834 | 0.2682 | **0.6105** | 0.900 | - | - | -0.0031 ± 0.0052 |
+| Two-Tower | 0.5138 | 0.5795 | **0.2698** | 0.5994 | 0.950 | - | - | not computed |
+
+Two-Tower minus fixed hybrid on T0: -0.0138 ± 0.0116.
 
 RMSE and MAE cover 9,151 validation ratings, 3,715 of them on films with no training rating.
 
@@ -61,6 +68,7 @@ RMSE and MAE cover 9,151 validation ratings, 3,715 of them on films with no trai
 | MF, PyTorch, BPR | 0.2537 | 0.2837 | 0.2708 | 0 |
 | Hybrid, fixed | **0.5381** | **0.5908** | **0.6060** | **0.8492** |
 | Hybrid, adaptive | 0.5320 | 0.5845 | 0.6036 | 0.8452 |
+| Two-Tower | 0.4403 | 0.5085 | 0.5061 | 0.4229 |
 
 T1 flatters every model that can rank unreleased films. It measures how well new films are ranked
 against each other, not what a live system would show.
@@ -75,11 +83,12 @@ against each other, not what a live system would show.
 | Content-based | 0.3246 | 0.3942 | 0.4386 | 0.582 | 0.416 | 0.361 | -0.1233 ± 0.0096 |
 | Item-based CF | 0.3970 | 0.4506 | 0.5135 | 0 | 0.644 | 0.497 | -0.0508 ± 0.0050 |
 | MF, NumPy, SGD | 0.4489 | 0.4990 | 0.5591 | 0 | 0.692 | 0.543 | +0.0010 ± 0.0019 |
-| MF, NumPy, ALS | 0.4478 | 0.4988 | 0.5592 | 0 | 0.686 | **0.544** | reference |
+| MF, NumPy, ALS | 0.4478 | 0.4988 | 0.5592 | 0 | 0.686 | 0.544 | reference |
 | MF, PyTorch, MSE | 0.4455 | 0.4964 | 0.5577 | 0 | 0.692 | 0.540 | -0.0023 ± 0.0021 |
 | MF, PyTorch, BPR | 0.4734 | 0.5213 | 0.5760 | 0 | **0.828** | 0.537 | +0.0256 ± 0.0066 |
 | Hybrid, fixed | **0.5455** | **0.5989** | **0.6739** | 0.995 | 0.654 | 0.528 | +0.0977 ± 0.0076 |
 | Hybrid, adaptive | 0.5408 | 0.5923 | 0.6738 | **0.997** | 0.668 | 0.529 | +0.0929 ± 0.0079 |
+| Two-Tower | 0.5055 | 0.5596 | 0.6411 | 0.527 | 0.722 | **0.563** | +0.0577 ± 0.0076 |
 
 Liked films by ratings at the last refit: 376 with none, 19 with 1-49 (too few to report), 500 with
 50-499, 3,486 with 500 or more.
@@ -89,8 +98,8 @@ Liked films by ratings at the last refit: 376 with none, 19 with 1-49 (too few t
   new film takes a place in the list.
 - **BPR** beats the other MF variants here, mainly on recent films. It was not moved into the
   hybrid: that choice would have been made on validation.
-- **Users with no history** (3,645 requests): bias baseline 0.378, adaptive hybrid 0.361,
-  popularity 0.305. The bias baseline alone is the better choice for them.
+- **Users with no history** (3,645 requests): bias baseline 0.378, Two-Tower 0.365,
+  adaptive hybrid 0.361, popularity 0.305. The bias baseline alone is the better choice for them.
 
 ## Ablation of the hybrid
 
@@ -163,6 +172,63 @@ ALS in J for the chosen setting and ranks the same.
 | BPR | any rating | 0.1 | 42 / 0 / 1 | 0.4731 / 0.4713 / 0.4702 | 0.2374 / 0.2365 / 0.2359 |
 | BPR | rating ≥ 4 | 0.01 | 42 | **0.5093** | **0.2537** |
 | BPR | rating ≥ 4 | 0.1 | 42 | 0.4801 | 0.2412 |
+
+## Two-Tower
+
+### Building it step by step
+
+Each step adds one part to the one before. The step and the kind of history were chosen on the
+tuning window (2018-07 to 2019-06, inside the training data). The validation columns were computed
+afterwards, with past-ratings history, and changed nothing.
+
+| Step | Tuning NDCG@5, history = other ratings | Tuning NDCG@5, history = past ratings | Validation T0 (3 seeds) | Validation T1 (3 seeds) |
+|---|---|---|---|---|
+| 1. Film embeddings only | 0.4721 | 0.4896 | 0.5151 | 0.2585 |
+| 2. + content features | 0.5135 | 0.5297 | 0.5139 | 0.4428 |
+| **3. + age of the film** | 0.5204 | **0.5368** | 0.5144 | 0.4386 |
+| 4. + MLP in each tower | 0.5163 | 0.5315 | 0.5094 | 0.3417 |
+| 5. + dropout 0.2 | 0.5191 | 0.5231 | 0.5034 | 0.3535 |
+
+- **Content features** let the model rank films nobody rated, the largest step.
+- **The MLP and dropout did not help.** The linear version is ahead of the MLP by 0.005 ± 0.004 on
+  the tuning window and clearly ahead on T1. With about 70 films there is little for a deeper
+  network to learn.
+- **Only past ratings as history** is better in every step on the tuning window. It is also what
+  the model sees in use.
+- On the tuning window the chosen model is 0.039 ± 0.006 below the fixed hybrid, a comparison that
+  favors the hybrid, which was calibrated on that window.
+
+### Against the other models
+
+- **Rolling:** +0.032 ± 0.007 over BPR, the next best single model, and -0.040 ± 0.008 against the
+  fixed hybrid. It recommends liked new films less often (recall 0.527 against 0.995) and is
+  better on films with ratings (0.563 against 0.528 for films with 500 or more).
+- **T0:** level with the MF models.
+- **Speed:** one fit on the T0 training data takes about 15 seconds on two cores.
+
+### A user with only a few picks
+
+Onboarding is simulated with 584 T0 users who liked at least five films: their ratings are removed
+from training and replaced by 1, 3 or 5 random films they had liked.
+
+| Model (validation NDCG@5) | 1 pick | 3 picks | 5 picks |
+|---|---|---|---|
+| Popularity (ratings ≥ 4) | 0.391 | 0.391 | 0.391 |
+| Bias baseline | 0.517 | 0.517 | 0.517 |
+| Content-based | 0.299 | 0.295 | 0.325 |
+| MF, NumPy, ALS | 0.518 | 0.520 | 0.520 |
+| Hybrid, fixed | 0.521 | 0.522 | 0.527 |
+| Hybrid, adaptive | **0.522** | **0.523** | **0.528** |
+| Two-Tower | 0.392 | 0.471 | 0.506 |
+
+**The Two-Tower needs more history than onboarding gives.** With three picks it is 0.051 ± 0.015
+below the fixed hybrid and 0.046 ± 0.016 below the bias baseline. The result does not come from the
+simulated users being in the training data: trained without them and given the picks only at
+prediction time, it scores 0.398 / 0.478 / 0.502. Given the full history of the same unseen users
+it scores 0.553, so building a user vector without retraining works once there is enough history.
+
+Limits: these are experienced users with most of their history hidden, not true newcomers, and the
+picks are random liked films.
 
 ## Limitations
 

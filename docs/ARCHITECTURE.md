@@ -39,6 +39,7 @@ entry in `build_models`.
 | `models/popularity`, `bias`, `content`, `item_knn` | Baselines. |
 | `models/mf` | Matrix factorization in NumPy, SGD and ALS. |
 | `models/torch_mf` | Matrix factorization in PyTorch, MSE and BPR. |
+| `models/two_tower` | Two-Tower model in PyTorch. `scores_from_history` scores a user from a list of liked films, without training. |
 | `models/calibration`, `models/hybrid` | Platt scaling and the hybrid. |
 | `evaluation/metrics`, `evaluator`, `protocol` | Metrics, the T0 / T1 evaluation, what each model may see. |
 | `evaluation/rolling` | Monthly refits, daily eligibility, clustered errors. |
@@ -63,10 +64,12 @@ entry in `build_models`.
 | `build_catalog`, `build_ratings`, `build_release_dates` | Prepare the data. |
 | `fetch_artwork`, `export_app_catalog` | Prepare the app's artwork and catalog. |
 | `show_neighbors` | Nearest titles by content, a sanity check. |
-| `run_experiments` | Trains the predefined MF experiments and compares them with `reports/reference/`. |
+| `run_experiments` | Trains the predefined MF and Two-Tower experiments and compares them with `reports/reference/`. |
 | `tune_hybrid` | Fits calibration and weights. |
 | `evaluate` | T0 and T1 tables and the ablation. |
 | `evaluate_rolling` | Rolling table, ablation and calibration check. |
+| `tune_two_tower` | Chooses the Two-Tower variant on the tuning window, writes `configs/two_tower.yaml`. |
+| `evaluate_picks` | Simulated onboarding: users known only by 1, 3 or 5 picks. |
 
 Heavy scripts go through `compute.run_jobs`: one job at a time in its own process, at most 2
 threads, low priority, a time limit, and a guard that stops a job on excess CPU or memory pressure.

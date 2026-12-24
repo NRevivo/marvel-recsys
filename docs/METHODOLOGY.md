@@ -70,6 +70,7 @@ independent.
 | Content-based | cosine between the film and the mean vector of the films the user liked |
 | Item-based CF | bias baseline + similarity-weighted residuals of the 30 nearest rated films |
 | Matrix factorization | $\mu + b_u + b_i + p_u^\top q_i$ |
+| Two-Tower | $f_U(H_u)^\top f_I(i) + b_i + a_{age(i)}$ |
 
 Matrix factorization minimizes, over the N training ratings,
 
@@ -82,6 +83,25 @@ $$J = \frac{1}{N}\sum_{(u,i)} \tfrac12\left[(r_{ui}-\hat r_{ui})^2 + \lambda_f(\
 - **PyTorch, MSE:** the same J with autograd and Adam.
 - **PyTorch, BPR:** learns that a liked film ranks above an unrated one. Negatives are films
   already released when the positive rating was given.
+
+### Two-Tower
+
+- **User tower.** $H_u$ is the user's history: films marked liked (≥ 4) or not. Each such pair has a
+  learned vector and the user is their mean. There is no parameter per user, so a new user gets a
+  vector without retraining.
+- **Item tower.** $f_I(i) = e_i + W x_i$: a learned vector per film plus a linear map of its content
+  features. A film with no ratings uses only $W x_i$. During training each film loses $e_i$ and
+  $b_i$ in 20% of the batches, so the features learn to work alone.
+- **Age.** $a$ is one learned number per age group of the film (under 30 days, 180 days, 1 year,
+  3 years, older).
+- **Loss.** For each liked rating at time t, softmax cross-entropy over the films the user could
+  have picked:
+
+$$L = -\log \frac{e^{s_{ui}}}{\sum_{k \in C} e^{s_{uk}}}$$
+
+  $C$ holds the liked film and every film released by t that the user never rated. The liked film is
+  removed from the history, and only ratings given before t are used.
+- **Early stopping** watches the loss on 5% of the users, kept out of the updates.
 
 ## 5. Hybrid
 
@@ -103,9 +123,9 @@ $n_i$ and $n_u$ are rating counts; $t_i = 0$ for a film with no ratings.
 - **Fallbacks:** popularity replaces content for a user with no liked film; the bias baseline
   replaces CF for a user with no history.
 
-**Tuning window.** Calibration and weights were fitted on July 2018 to June 2019, with monthly
-refits, inside the training data. Validation played no part in it, and the settings were not
-changed after the validation results were seen.
+**Tuning window** (also used to choose the Two-Tower). Calibration and weights were fitted on July
+2018 to June 2019, with monthly refits, inside the training data. Validation played no part in it,
+and the settings were not changed after the validation results were seen.
 
 ## 6. Selection and test policy
 
@@ -140,9 +160,13 @@ uv run python scripts/tune_hybrid.py                       # calibration and wei
 uv run python scripts/evaluate.py                          # T0 and T1
 uv run python scripts/evaluate.py --ablation               # ablation on T0 and T1
 uv run python scripts/evaluate_rolling.py                  # rolling evaluation and ablation
+uv run python scripts/tune_two_tower.py                    # Two-Tower steps, tuning window
+uv run python scripts/run_experiments.py two_tower         # Two-Tower steps, validation, 3 seeds
+uv run python scripts/evaluate_picks.py                    # users with only 1, 3 or 5 picks
 ```
 
-All of these use validation or earlier data. Only `evaluate.py --final` reads the test set.
+`tune_two_tower.py` also prints the fixed hybrid's score, so it needs `tune_hybrid.py` first. All of
+these use validation or earlier data. Only `evaluate.py --final` reads the test set.
 
 Repeating all 38 MF runs on the same machine gave the same epochs and the same NDCG@5 for the 35
 search runs, and the same training loss (to the reported digits) for the 3 learning-rate runs.

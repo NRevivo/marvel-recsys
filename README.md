@@ -14,14 +14,14 @@ model is measured on the same split with the same metrics:
 | 4 | Matrix factorization from scratch (NumPy SGD, ALS as a reference) | ✅ |
 | 5 | Matrix factorization in PyTorch: explicit (MSE) and implicit (BPR) | ✅ |
 | 6 | Hybrid (content + CF): fixed and adaptive weights | ✅ |
-| 7 | Two-Tower model (PyTorch) | ⏳ |
+| 7 | Two-Tower model (PyTorch) | ✅ |
 
 Models are served through **FastAPI** and a **mobile-first React app** where a new user
 picks a few heroes or films and gets recommendations immediately (cold start via onboarding).
 
-> 🚧 **In progress:** stages 0-6 are built and measured on validation (catalog, evaluation
+> 🚧 **In progress:** stages 0-7 are built and measured on validation (catalog, evaluation
 > framework, popularity, content, bias baseline, item-based CF, matrix factorization in NumPy and
-> PyTorch, hybrid). Next: the Two-Tower model (stage 7). The test set has not been scored yet.
+> PyTorch, hybrid, Two-Tower). Next: the API (stage 8). The test set has not been scored yet.
 
 ## Results (validation set)
 
@@ -67,11 +67,12 @@ reported, with the same fitted models:
 | MF, PyTorch, BPR (pairwise) | 0.509 | 0.575 | 0.589 | 0.254 | 0 | - |
 | **Hybrid, fixed weights** | **0.528** | **0.594** | 0.610 | **0.538** | **0.849** | - |
 | Hybrid, adaptive weights | 0.518 | 0.583 | **0.611** | 0.532 | 0.845 | - |
+| Two-Tower | 0.514 | 0.579 | 0.599 | 0.440 | 0.423 | - |
 
 _Validation set. T0: 771 users, 60 films. T1: 1,357 users, 67 films. Test numbers are filled
 once, at the end. More than 110 settings have touched validation across the models of stages 1-5,
-so validation scores are optimistic. The hybrid's weights and calibration were chosen on an earlier
-window (2018-07 to 2019-07), not on validation._
+so validation scores are optimistic. The hybrid's weights and the Two-Tower's design were chosen
+on an earlier window (2018-07 to 2019-07), not on validation._
 
 **Content-based:** wins on T1 only because it can recommend new films (cold recall 0.45). On
 films with ratings it is the weakest personalized model. Its weights were chosen on validation
@@ -123,6 +124,12 @@ content adds little. On T1 it doubles MF's score because it can recommend new fi
 the user's history helped on the tuning window (+0.008 ± 0.002) but **not** on validation
 (-0.010 ± 0.005 on T0), so the simpler fixed hybrid is the better choice there.
 
+**Two-Tower:** one network turns the films a user rated into a vector, another turns a film's
+embedding and content features into a vector, and their dot product is the score. It is trained to
+pick the liked film out of all the films available at that moment. It is the best single model in
+the rolling evaluation below, but the hybrid is still better. A deeper version (MLP, dropout) did
+not help. For a user with only three picks it is weaker than the hybrid (0.471 against 0.522).
+
 **Rolling evaluation (closest to real use).** Models are refit every month on everything rated so
 far, and a new film can be recommended from its release day. A request is one user on one day they
 rated something: 2,737 requests, July 2021 to June 2022.
@@ -134,11 +141,12 @@ rated something: 2,737 requests, July 2021 to June 2022.
 | Item-based CF | 0.397 | 0 | 0.497 |
 | Bias baseline | 0.430 | 0 | 0.526 |
 | MF, PyTorch, MSE | 0.446 | 0 | 0.540 |
-| MF, NumPy, ALS | 0.448 | 0 | **0.544** |
+| MF, NumPy, ALS | 0.448 | 0 | 0.544 |
 | MF, NumPy, SGD | 0.449 | 0 | 0.543 |
 | MF, PyTorch, BPR | 0.473 | 0 | 0.537 |
 | **Hybrid, fixed weights** | **0.546** | 0.995 | 0.528 |
 | Hybrid, adaptive weights | 0.541 | **0.997** | 0.529 |
+| Two-Tower | 0.506 | 0.527 | **0.563** |
 
 The fixed hybrid beats its MF part by +0.098 ± 0.008, and all of that comes from new films: on the
 14% of requests where the user liked a film with no ratings yet it gains 0.84, on the rest it loses
@@ -170,12 +178,12 @@ notebooks/          EDA only
 src/recsys/
   data/             loading, Marvel filtering, split
   features/         content / style vectors
-  models/           popularity, bias, content, item_knn, mf, torch_mf, calibration, hybrid
+  models/           popularity, bias, content, item_knn, mf, torch_mf, two_tower, calibration, hybrid
   evaluation/       metrics, one evaluator for all models, rolling evaluation, hybrid tuning
   pipeline.py       shared setup: data, models, rolling steps
   compute.py        runs heavy jobs one at a time within CPU, memory and time limits
 frontend/           React + Vite, mobile-first
-scripts/            evaluate.py, evaluate_rolling.py, run_experiments.py, tune_hybrid.py, data builders
+scripts/            evaluate.py, evaluate_rolling.py, run_experiments.py, tune_*.py, evaluate_picks.py, data builders
 reports/            reported numbers of the experiments (reference) and figures
 tests/              pytest
 ```
@@ -194,6 +202,9 @@ After building the data (see [Data](#data)), each command reads its settings and
 | T0 and T1 tables | `uv run python scripts/evaluate.py` | `configs/evaluation.yaml` | every model once |
 | Hybrid ablation on T0 and T1 | `uv run python scripts/evaluate.py --ablation` | `configs/hybrid.yaml` | 1 fit |
 | Rolling table, ablation, calibration | `uv run python scripts/evaluate_rolling.py` | `configs/rolling.yaml` | 12 monthly fits per model |
+| Two-Tower steps, tuning window (after the hybrid row) | `uv run python scripts/tune_two_tower.py` | `configs/experiments/two_tower_tuning.yaml` | 10 variants, 12 monthly fits each |
+| Two-Tower steps, validation | `uv run python scripts/run_experiments.py two_tower` | `configs/experiments/two_tower.yaml` | 15 fits |
+| Users with 1, 3 or 5 picks | `uv run python scripts/evaluate_picks.py` | in the script | 7 models once |
 
 `run_experiments.py` saves every run's training history, draws the training curves and prints
 the difference from the reported numbers (`reports/reference/`). `--only k32_l0.1` runs a
