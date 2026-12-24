@@ -20,8 +20,8 @@ Preview a For you state (the catalog still comes from the API): `?state=loading`
 | Address | Screen |
 |---|---|
 | `/` | For you |
-| `/explore?q=&kind=&genre=` | Explore; search and filters live in the address |
-| `/library/watchlist`, `watched`, `favorites`, `not-interested` | My library. Watched keeps its order and filter: `?sort=rating-high`, `rating-low`, `show=unrated` |
+| `/explore?q=&kind=&genre=&show=unwatched&sort=` | Explore and search; everything chosen lives in the address |
+| `/library/watchlist`, `watched`, `favorites`, `not-interested` | My library: `?q=&kind=&show=unrated&sort=`. Sort: `newest`, `oldest`, `title`, `rating-high`, `rating-low` |
 | `/title/:id` | One title, by IMDb id |
 | `/profile` | Counts, preferences, data credits, clear the library |
 | `/favorites/edit`, `/watched/edit` | Mark many titles at once |
@@ -61,11 +61,15 @@ actions from `data/titleActions.ts`. A screen never defines a library action of 
 | Control | Where | What it shows |
 |---|---|---|
 | `TitleBar` | main recommendation, title page | next step, the other moves, stars, heart |
-| `TitleCard` | every grid and shelf | poster, name, one line, one `TitleButton`; nothing on the artwork |
+| `TitleCard` | every grid and shelf | poster, name, one line (your stars once rated), one `TitleButton` |
+| `HoverActions` | on a poster, only while a mouse is on it | shortcuts: Watchlist, Watched, Favorite, or the stars of a watched title. Everything in it is also in the quick panel, for touch and the keyboard |
+| `TitleGrid`, `ListTools` | My library, Explore | the one grid, with search, filters, order and a line of facts |
 | `TitleButton` | cards and lists | the title's state; opens the quick panel |
 | `LeadButton` | lists, Watchlist banner, top pick | only the next step, e.g. Mark as watched |
 | `QuickPanel` | one for the whole app | stars, the four switches, Details, Undo. Next to the button on a wide screen, a sheet on a phone |
 
+- On touch screens, Watchlist and Not interested cards show their next step as a button, because there is no hover.
+- Order and filters go by the ratings from when they were chosen, so a title does not jump away from the hand that rates it.
 - An answered recommendation stays on screen with its new state. "Next pick" (or "Update my picks" after an answer on a shelf) lets the new page in. Removing a favorite that the page was built on lets it in at once.
 - Icons: bookmark = Watchlist, check = Watched, red heart = Favorite, crossed circle = Not interested.
 
@@ -82,6 +86,7 @@ src/
     CatalogProvider.tsx   loads the catalog once; useCatalog() gives it to the screens
     LibraryProvider.tsx   useLibrary(): marks, actions, Undo; follows other tabs
     library.ts            the rules of the library, without React
+    listing.ts            search, filters and order of a list, without React
     titleActions.ts       what a title offers in each state: words, icons, order, next step
     libraryStorage.ts     saving, loading and moving the old keys
     catalog.ts            films, series and lookup by id
@@ -89,13 +94,14 @@ src/
     reasons.ts            the API's facts as sentences
   hooks/
     useForYouFeed.ts      loading / error / empty / ready + retry; quiet refresh after an action
+    useListing.ts         a list with its search and filters in the address
     useSteady.ts          keeps the page on screen still until the visitor moves on
     usePageTitle.ts, useImageFallback.ts
   components/
     ui/                   building blocks: buttons, chips, posters, lists, messages, UndoNotice
     layout/               TabBar (mobile), TopNav (desktop), MobileHeader, BackButton
-    film/                 Hero, shelves, grid, StarRating
-    title/                every library control: TitleBar, TitleCard, TitleButton, QuickPanel
+    film/                 Hero, shelves, StarRating, Backdrop
+    title/                every library control: TitleBar, TitleCard, TitleGrid, ListTools, QuickPanel
   screens/
     WelcomeScreen         works before the catalog is loaded
     CatalogGate           placeholder or error until the catalog is loaded
