@@ -1,22 +1,7 @@
-/** A film or series as the UI needs it. Same shape as data/processed/app_catalog.json. */
-export interface Film {
-  id: string
-  /** IMDb id, e.g. tt0371746. Joins the UI to the catalog and the artwork files. */
-  imdbId: string
-  kind: 'film' | 'series'
-  title: string
-  year: number
-  /** '2h 6m' for a film, '3 seasons' for a series. */
-  runtime: string
-  genres: string[]
-  /** 0 = light, 1 = dark. Comes from the style features. */
-  tone: number
-  blurb: string
-  /** Card color: shown while artwork loads, and as the fallback when there is none. */
-  color: string
-  posterUrl?: string
-  backdropUrl?: string
-}
+import type { Schemas } from './api/client'
+
+/** A film or series. The shape is the API's; see `Film` in src/recsys/api/schemas.py. */
+export type Film = Schemas['Film']
 
 /** Anything the detail sheet can show: a plain film, or a recommendation with its reason. */
 export interface FilmItem {
@@ -26,10 +11,14 @@ export interface FilmItem {
 }
 
 export interface Recommendation extends FilmItem {
-  /** One line, e.g. "Because you picked Guardians of the Galaxy". */
+  /** One line, e.g. "Because you picked X2". */
   reason: string
-  /** Longer sentence shown on the top pick and in the detail sheet. */
-  explanation?: string
+  /** One or two sentences, shown on the top pick and in the detail sheet. */
+  explanation: string
+  /** Place in the model's own ranking, from 1. Null: the title has no ratings. */
+  rank: number | null
+  /** Shares a character with a pick. */
+  related: boolean
 }
 
 export interface Taste {
@@ -38,11 +27,17 @@ export interface Taste {
   tone: number
 }
 
+export interface Shelf {
+  id: Schemas['SectionId']
+  title: string
+  subtitle?: string
+  items: Recommendation[]
+}
+
 export interface ForYouFeed {
   hero: Recommendation
-  topPick: Recommendation
-  sameStyle: Recommendation[]
-  somethingDifferent: Recommendation[]
+  /** In display order. */
+  shelves: Shelf[]
   taste: Taste
 }
 

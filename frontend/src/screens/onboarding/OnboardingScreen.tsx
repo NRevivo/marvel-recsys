@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { SearchNoResults } from '../../components/film/SearchNoResults'
 import { GlassButton } from '../../components/ui/GlassButton'
 import { SearchField } from '../../components/ui/SearchField'
-import { films } from '../../data/catalog'
+import { Skeleton } from '../../components/ui/Skeleton'
+import { useCatalog } from '../../data/CatalogProvider'
 import { PickCard } from './PickCard'
 
 interface OnboardingScreenProps {
@@ -13,7 +14,26 @@ interface OnboardingScreenProps {
   onDone: () => void
 }
 
+/** Same grid as the loaded screen, shown while the catalog loads. */
+export function OnboardingSkeleton() {
+  return (
+    <main aria-busy="true" className="mx-auto min-h-dvh max-w-[760px] px-5 pt-4 pb-40">
+      <span role="status" className="sr-only">Loading films</span>
+      <Skeleton className="size-11 rounded-full" />
+      <Skeleton className="mt-4 h-9 w-[260px] rounded-[10px]" />
+      <Skeleton className="mt-2 h-4 w-[300px] max-w-full rounded-md" />
+      <Skeleton className="mt-5 h-11 rounded-full" />
+      <div className="mt-5 grid grid-cols-3 gap-x-2.5 gap-y-4 sm:grid-cols-4 md:grid-cols-5">
+        {Array.from({ length: 15 }, (_, i) => (
+          <Skeleton key={i} className="aspect-[2/3] w-full rounded-(--radius-poster)" />
+        ))}
+      </div>
+    </main>
+  )
+}
+
 export function OnboardingScreen({ picks, minPicks, onChange, onBack, onDone }: OnboardingScreenProps) {
+  const { films } = useCatalog()
   const [query, setQuery] = useState('')
   const q = query.trim().toLowerCase()
   const results = q ? films.filter((f) => f.title.toLowerCase().includes(q)) : films

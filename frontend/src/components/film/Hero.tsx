@@ -22,7 +22,7 @@ export function Hero({ rec, ...actions }: HeroProps) {
           {film.year} · <span className="hidden md:inline">{film.runtime} · </span>
           {film.genres.join(', ')}
         </p>
-        <p className="m-0 mt-1 hidden text-[17px] leading-normal text-white/80 md:line-clamp-3">{film.blurb}</p>
+        {film.blurb && <p className="m-0 mt-1 hidden text-[17px] leading-normal text-white/80 md:line-clamp-3">{film.blurb}</p>}
         <div className="mt-3.5 md:mt-4">
           <FilmActions title={film.title} {...actions} />
         </div>

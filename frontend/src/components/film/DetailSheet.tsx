@@ -11,7 +11,8 @@ interface DetailSheetProps {
   item: FilmItem | null
   /** Shown on the tone meter next to the film. Missing before the first feed loads. */
   taste?: Taste
-  moreLikeThis: Film[]
+  /** Other titles from the visitor's page; not chosen by likeness to this film. */
+  moreForYou: Film[]
   isLiked: (film: Film) => boolean
   onClose: () => void
   onLike: (film: Film) => void
@@ -19,9 +20,10 @@ interface DetailSheetProps {
   onOpen: (film: Film) => void
 }
 
-/** Film details: artwork, actions, why it was recommended, about, more like this. */
-export function DetailSheet({ item, taste, moreLikeThis, isLiked, onClose, onLike, onDismiss, onOpen }: DetailSheetProps) {
+/** Film details: artwork, actions, why it was recommended, about, more for you. */
+export function DetailSheet({ item, taste, moreForYou, isLiked, onClose, onLike, onDismiss, onOpen }: DetailSheetProps) {
   const film = item?.film
+  const others = moreForYou.filter((f) => f.id !== film?.id)
 
   return (
     <Sheet open={!!film} onClose={onClose} label={film?.title ?? 'Film details'}>
@@ -64,25 +66,27 @@ export function DetailSheet({ item, taste, moreLikeThis, isLiked, onClose, onLik
             </section>
           )}
 
-          <section className="mt-8 flex flex-col gap-2 px-5">
-            <h3 className="m-0 text-xl font-bold tracking-[-0.015em]">About</h3>
-            <p className="m-0 text-[15px] leading-relaxed text-white/70">{film.blurb}</p>
-          </section>
+          {film.blurb && (
+            <section className="mt-8 flex flex-col gap-2 px-5">
+              <h3 className="m-0 text-xl font-bold tracking-[-0.015em]">About</h3>
+              <p className="m-0 text-[15px] leading-relaxed text-white/70">{film.blurb}</p>
+            </section>
+          )}
 
-          <section className="mt-8 flex flex-col gap-3">
-            <h3 className="m-0 px-5 text-xl font-bold tracking-[-0.015em]">More like this</h3>
-            <ul className="no-scrollbar m-0 flex list-none gap-3 overflow-x-auto p-0 px-5">
-              {moreLikeThis
-                .filter((f) => f.id !== film.id)
-                .map((f) => (
+          {others.length > 0 && (
+            <section className="mt-8 flex flex-col gap-3">
+              <h3 className="m-0 px-5 text-xl font-bold tracking-[-0.015em]">More for you</h3>
+              <ul className="no-scrollbar m-0 flex list-none gap-3 overflow-x-auto p-0 px-5">
+                {others.map((f) => (
                   <li key={f.id} className="shrink-0">
                     <button type="button" aria-label={f.title} onClick={() => onOpen(f)}>
                       <Poster film={f} className="h-[177px] w-[118px]" />
                     </button>
                   </li>
                 ))}
-            </ul>
-          </section>
+              </ul>
+            </section>
+          )}
         </div>
       )}
     </Sheet>

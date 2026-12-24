@@ -5,13 +5,14 @@ import { TasteCard } from '../../components/film/TasteCard'
 import { TopPickCard } from '../../components/film/TopPickCard'
 import { MobileHeader } from '../../components/layout/MobileHeader'
 import { SectionHeader } from '../../components/ui/SectionHeader'
-import type { FeedState, Film, ForYouFeed, Recommendation } from '../../types'
+import { withoutAnswered } from '../../data/feed'
+import type { FeedState, Film, Recommendation } from '../../types'
 import { ForYouEmpty, ForYouError, ForYouSkeleton } from './ForYouStates'
 
 interface ForYouScreenProps {
   state: FeedState
   picks: Film[]
-  /** Films the user already answered; they leave the rows right away. */
+  /** Films the user already answered; they leave the page right away. */
   answered: Set<string>
   onRetry: () => void
   onLike: (film: Film) => void
@@ -27,6 +28,8 @@ export function ForYouScreen(props: ForYouScreenProps) {
   const { state, picks, answered, onRetry, onLike, onDismiss, onOpen, onEditPicks, onShowSkipped, onBrowse, onProfile } = props
   const feed = state.status === 'ready' ? state.feed : null
   const visible = useMemo(() => (feed ? withoutAnswered(feed, answered) : null), [feed, answered])
+  const personal = visible?.shelves.find((s) => s.id === 'because_you_liked')
+  const others = visible?.shelves.filter((s) => s !== personal) ?? []
 
   const handlers = (rec: Recommendation) => ({
     onLike: () => onLike(rec.film),
@@ -48,15 +51,15 @@ export function ForYouScreen(props: ForYouScreenProps) {
           <Hero rec={visible.hero} {...handlers(visible.hero)} />
 
           <div className="relative flex flex-col gap-10 md:-mt-10 md:gap-14">
-            {visible.sameStyle.length > 0 && (
+            {personal && (
               <PosterShelf
-                title="Same style"
+                title={personal.title}
                 action={
-                  <button type="button" onClick={onBrowse} className="text-[15px] text-white/60 hover:text-white">
+                  <button type="button" onClick={onBrowse} className="text-[15px] whitespace-nowrap text-white/60 hover:text-white">
                     See all
                   </button>
                 }
-                items={visible.sameStyle}
+                items={personal.items}
                 onOpen={onOpen}
               />
             )}
@@ -75,35 +78,12 @@ export function ForYouScreen(props: ForYouScreenProps) {
               </div>
             </section>
 
-            {visible.somethingDifferent.length > 0 && (
-              <PosterShelf
-                title="Something different"
-                subtitle="Darker, still a lot of action"
-                items={visible.somethingDifferent}
-                onOpen={onOpen}
-              />
-            )}
+            {others.map((shelf) => (
+              <PosterShelf key={shelf.id} title={shelf.title} subtitle={shelf.subtitle} items={shelf.items} onOpen={onOpen} />
+            ))}
           </div>
         </main>
       )}
     </>
   )
-}
-
-/**
- * Drops answered films. If the hero or top pick was answered, the next
- * "Same style" film moves up so the page never shows a hole.
- */
-function withoutAnswered(feed: ForYouFeed, answered: Set<string>) {
-  const keep = (r: Recommendation) => !answered.has(r.film.id)
-  const queue = [feed.hero, feed.topPick, ...feed.sameStyle].filter(keep)
-  const hero = queue[0]
-  const topPick = queue.find((r) => r.film.id !== hero?.film.id)
-  const used = new Set([hero?.film.id, topPick?.film.id])
-  return {
-    hero,
-    topPick,
-    sameStyle: feed.sameStyle.filter((r) => keep(r) && !used.has(r.film.id)),
-    somethingDifferent: feed.somethingDifferent.filter(keep),
-  }
 }

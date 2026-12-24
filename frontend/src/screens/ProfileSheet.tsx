@@ -4,7 +4,7 @@ import { ListGroup, ListRow } from '../components/ui/ListGroup'
 import { PosterStack } from '../components/ui/PosterStack'
 import { Sheet, SheetGrabber } from '../components/ui/Sheet'
 import { ToneMeter } from '../components/ui/ToneMeter'
-import { catalog, films } from '../data/catalog'
+import { useCatalog } from '../data/CatalogProvider'
 import type { Film, Taste } from '../types'
 
 interface ProfileSheetProps {
@@ -26,6 +26,7 @@ const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 /** Profile: what the app knows about your taste, and the controls that change it. */
 export function ProfileSheet(props: ProfileSheetProps) {
   const { open, onClose, picks, likedCount, skippedCount, taste, onEditPicks, onOpenMyPicks, onBringBackSkipped, onReset } = props
+  const { titles, films, usesTmdb } = useCatalog()
   const [confirmReset, setConfirmReset] = useState(false)
 
   const close = () => {
@@ -59,7 +60,7 @@ export function ProfileSheet(props: ProfileSheetProps) {
           {taste && <ToneMeter markers={[{ value: taste.tone, label: 'You' }]} />}
         </section>
 
-        <ListGroup title="Your films" footer="Your starting picks shape everything on For you. Answers fine-tune it.">
+        <ListGroup title="Your films" footer="Your starting picks shape everything on For you. Films you answer don't come back.">
           <ListRow label="Starting picks" value={String(picks.length)} onClick={then(onEditPicks)} />
           <ListRow label="You're in" value={String(likedCount)} onClick={then(onOpenMyPicks)} />
           <ListRow
@@ -72,12 +73,17 @@ export function ProfileSheet(props: ProfileSheetProps) {
 
         <ListGroup
           title="Data"
-          footer="Everything you pick and answer is saved on this device only. This product uses the TMDB API but is not endorsed or certified by TMDB."
+          footer={[
+            'Everything you pick and answer is saved on this device only.',
+            usesTmdb && 'This product uses the TMDB API but is not endorsed or certified by TMDB.',
+            'Information courtesy of IMDb (https://www.imdb.com). Used with permission.',
+          ].filter(Boolean).join(' ')}
         >
           <ListRow label="Ratings" value="MovieLens 32M" />
-          <ListRow label="Posters and backdrops" value="TMDB" />
+          {usesTmdb && <ListRow label="Posters and backdrops" value="TMDB" />}
+          <ListRow label="Genres" value="IMDb" />
           <ListRow label="Films in catalog" value={String(films.length)} />
-          <ListRow label="Series in catalog" value={String(catalog.length - films.length)} />
+          <ListRow label="Series in catalog" value={String(titles.length - films.length)} />
         </ListGroup>
 
         {confirmReset ? (

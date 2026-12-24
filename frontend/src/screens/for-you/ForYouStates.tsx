@@ -4,7 +4,7 @@ import { Poster } from '../../components/ui/Poster'
 import { Icon } from '../../components/ui/Icon'
 import { Skeleton } from '../../components/ui/Skeleton'
 import { StateMessage } from '../../components/ui/StateMessage'
-import { filmsById } from '../../data/catalog'
+import { useCatalog } from '../../data/CatalogProvider'
 
 /** Same layout as the loaded page, so nothing jumps when content arrives. */
 export function ForYouSkeleton() {
@@ -61,7 +61,8 @@ export function ForYouError({ onRetry }: { onRetry: () => void }) {
 }
 
 export function ForYouEmpty({ onAddPicks, onShowSkipped }: { onAddPicks: () => void; onShowSkipped: () => void }) {
-  const fan = [filmsById['tt2015381'], filmsById['tt3480822'], filmsById['tt1431045']]
+  const { byId, titles } = useCatalog()
+  const fan = ['tt2015381', 'tt3480822', 'tt1431045'].map((id, i) => byId.get(id) ?? titles[i])
   return (
     <CenteredState>
       <StateMessage

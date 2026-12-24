@@ -43,7 +43,7 @@ export function Poster({ film, className = '', showTitle = true, titleSize = 'md
         showTitle && (
           <span
             aria-hidden="true"
-            className={`absolute leading-[1.05] font-extrabold tracking-[-0.02em] text-white/90 ${titleClass[titleSize]}`}
+            className={`absolute text-left leading-[1.05] font-extrabold tracking-[-0.02em] text-white/90 ${titleClass[titleSize]}`}
           >
             {film.title}
           </span>

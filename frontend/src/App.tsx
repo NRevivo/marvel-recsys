@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { useStoredState } from './hooks/useStoredState'
+import { CatalogGate } from './screens/CatalogGate'
+import { ForYouSkeleton } from './screens/for-you/ForYouStates'
 import { IntroScreen } from './screens/IntroScreen'
 import { MainScreen } from './screens/MainScreen'
-import { OnboardingScreen } from './screens/onboarding/OnboardingScreen'
+import { OnboardingScreen, OnboardingSkeleton } from './screens/onboarding/OnboardingScreen'
 import type { Film } from './types'
 
 type Screen = 'intro' | 'onboarding' | 'app'
@@ -10,7 +12,7 @@ type Screen = 'intro' | 'onboarding' | 'app'
 const MIN_PICKS = 3
 /** Previewing a state (?state=...) skips straight to For you with demo picks. */
 const isPreview = new URLSearchParams(window.location.search).has('state')
-const DEMO_PICKS = ['gotg', 'ant-man', 'deadpool']
+const DEMO_PICKS = ['tt2015381', 'tt0478970', 'tt1431045'] // Guardians, Ant-Man, Deadpool
 
 export default function App() {
   const [storedPicks, setPicks] = useStoredState<string[]>('picks', [])
@@ -30,31 +32,35 @@ export default function App() {
 
   if (screen === 'onboarding') {
     return (
-      <OnboardingScreen
-        picks={picks}
-        minPicks={MIN_PICKS}
-        onChange={setPicks}
-        onBack={() => go(picks.length >= MIN_PICKS ? 'app' : 'intro')}
-        onDone={() => go('app')}
-      />
+      <CatalogGate loading={<OnboardingSkeleton />}>
+        <OnboardingScreen
+          picks={picks}
+          minPicks={MIN_PICKS}
+          onChange={setPicks}
+          onBack={() => go(picks.length >= MIN_PICKS ? 'app' : 'intro')}
+          onDone={() => go('app')}
+        />
+      </CatalogGate>
     )
   }
 
   return (
-    <MainScreen
-      picks={picks}
-      liked={liked}
-      dismissed={dismissed}
-      onLike={addTo(setLiked)}
-      onDismiss={addTo(setDismissed)}
-      onClearDismissed={() => setDismissed([])}
-      onEditPicks={() => go('onboarding')}
-      onStartOver={() => {
-        setPicks([])
-        setLiked([])
-        setDismissed([])
-        go('intro')
-      }}
-    />
+    <CatalogGate loading={<ForYouSkeleton />}>
+      <MainScreen
+        picks={picks}
+        liked={liked}
+        dismissed={dismissed}
+        onLike={addTo(setLiked)}
+        onDismiss={addTo(setDismissed)}
+        onClearDismissed={() => setDismissed([])}
+        onEditPicks={() => go('onboarding')}
+        onStartOver={() => {
+          setPicks([])
+          setLiked([])
+          setDismissed([])
+          go('intro')
+        }}
+      />
+    </CatalogGate>
   )
 }

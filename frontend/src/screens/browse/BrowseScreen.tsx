@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { FilmGrid } from '../../components/film/FilmGrid'
 import { SearchNoResults } from '../../components/film/SearchNoResults'
 import { MobileHeader } from '../../components/layout/MobileHeader'
 import { Chip } from '../../components/ui/Chip'
 import { PageTitle } from '../../components/ui/PageTitle'
 import { SearchField } from '../../components/ui/SearchField'
-import { catalog } from '../../data/catalog'
+import { useCatalog } from '../../data/CatalogProvider'
 import type { Film } from '../../types'
 
 const ALL = 'All'
@@ -14,10 +14,6 @@ const KINDS = [
   { value: 'film', label: 'Films' },
   { value: 'series', label: 'Series' },
 ] as const
-/** Genres in the order they appear most, so the common ones come first. */
-const GENRES = countGenres(catalog)
-const FILM_COUNT = catalog.filter((f) => f.kind === 'film').length
-const SERIES_COUNT = catalog.length - FILM_COUNT
 
 interface BrowseScreenProps {
   /** Changes every time the search button is pressed, to focus the field. */
@@ -28,6 +24,9 @@ interface BrowseScreenProps {
 
 /** The whole catalog, films and series: search by title, filter by kind and genre. */
 export function BrowseScreen({ focusSearchKey, onOpen, onProfile }: BrowseScreenProps) {
+  const catalog = useCatalog()
+  /** In the order they appear most, so the common ones come first. */
+  const genres = useMemo(() => countGenres(catalog.titles), [catalog])
   const [query, setQuery] = useState('')
   const [kind, setKind] = useState<string>(ALL)
   const [genre, setGenre] = useState<string | null>(null)
@@ -38,7 +37,7 @@ export function BrowseScreen({ focusSearchKey, onOpen, onProfile }: BrowseScreen
   }, [focusSearchKey])
 
   const q = query.trim().toLowerCase()
-  const films = catalog.filter(
+  const found = catalog.titles.filter(
     (f) =>
       (kind === ALL || f.kind === kind) &&
       (!genre || f.genres.includes(genre)) &&
@@ -50,7 +49,7 @@ export function BrowseScreen({ focusSearchKey, onOpen, onProfile }: BrowseScreen
     <>
       <MobileHeader title="Browse" variant="page" onProfile={onProfile} />
       <main className="mx-auto max-w-[1440px] px-5 pt-[76px] pb-32 md:px-14 md:pt-32 md:pb-20">
-        <PageTitle title="Browse" subtitle={`${FILM_COUNT} films · ${SERIES_COUNT} series`} />
+        <PageTitle title="Browse" subtitle={`${catalog.films.length} films · ${catalog.titles.length - catalog.films.length} series`} />
 
         <div ref={searchRef} className="mt-5 md:max-w-[480px]">
           <SearchField label="Search films and series" placeholder="Search films and series" value={query} onChange={setQuery} />
@@ -61,14 +60,14 @@ export function BrowseScreen({ focusSearchKey, onOpen, onProfile }: BrowseScreen
             <Chip key={k.value} selected={k.value === kind} onClick={() => setKind(k.value)}>{k.label}</Chip>
           ))}
           <span aria-hidden="true" className="mx-1 w-px shrink-0 self-stretch bg-white/15" />
-          {GENRES.map((g) => (
+          {genres.map((g) => (
             <Chip key={g} selected={g === genre} onClick={() => setGenre(g === genre ? null : g)}>{g}</Chip>
           ))}
         </div>
 
         <div className="mt-6">
-          {films.length > 0 ? (
-            <FilmGrid films={films} onOpen={onOpen} />
+          {found.length > 0 ? (
+            <FilmGrid films={found} onOpen={onOpen} />
           ) : q ? (
             <SearchNoResults query={query} onSuggest={(s) => { setKind(ALL); setGenre(null); setQuery(s) }} />
           ) : (
