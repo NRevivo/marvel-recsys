@@ -17,6 +17,7 @@ from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -50,14 +51,26 @@ class Settings:
     characters_path: Path = REPO_ROOT / "resources" / "marvel" / "characters.json"
     images_dir: Path = REPO_ROOT / "data" / "images"
 
+    # The server refuses to start with any other model. None: any valid model.
+    model_version: str | None = None
+    # Web addresses that may call the API from a browser, when the app is on another address.
+    cors_origins: tuple[str, ...] = ()
+
     @classmethod
     def from_environment(cls) -> "Settings":
-        """RECSYS_ARTIFACT_DIR, RECSYS_CATALOG_PATH, ... override the defaults."""
-        given = {
-            name: Path(os.environ[f"RECSYS_{name.upper()}"])
-            for name in cls.__dataclass_fields__
-            if f"RECSYS_{name.upper()}" in os.environ
-        }
+        """RECSYS_ARTIFACT_DIR, RECSYS_CATALOG_PATH, ... override the defaults.
+
+        An empty variable counts as not set. RECSYS_CORS_ORIGINS is separated by commas.
+        """
+        given = {}
+        for name in cls.__dataclass_fields__:
+            value = os.environ.get(f"RECSYS_{name.upper()}", "").strip()
+            if not value:
+                continue
+            if name == "cors_origins":
+                given[name] = tuple(o.strip().rstrip("/") for o in value.split(",") if o.strip())
+            else:
+                given[name] = value if name == "model_version" else Path(value)
         return cls(**given)
 
 
@@ -71,7 +84,10 @@ class Service:
 
 
 def load_service(settings: Settings) -> Service:
-    artifact = load_artifact(settings.artifact_dir)
+    artifact = load_artifact(settings.artifact_dir)  # checks the file against its own hashes
+    version = artifact.manifest["model_version"]
+    if settings.model_version not in (None, version):
+        raise RuntimeError(f"Expected model {settings.model_version}, found {version}")
     catalog = load_catalog(settings.catalog_path, settings.characters_path, artifact.title_ids)
     return Service(PageBuilder(HybridScorer(artifact)), catalog, artifact.manifest)
 
@@ -92,6 +108,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
         responses={422: {"model": schemas.ErrorResponse, "description": "Invalid request"}},
     )
+    if settings.cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=settings.cors_origins,
+            allow_methods=["GET", "POST"],
+            allow_headers=["Content-Type"],
+        )
     _add_error_handlers(app)
     _add_routes(app, settings)
     return app
