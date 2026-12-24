@@ -1,0 +1,4096 @@
+{
+ "note": "Simulated visitors, ratings before 2017-07. Validation and test were not used.",
+ "config_sha256": "f68488558d5247a0fb0c0e6495985468f096acf613f60a02708f8c6a83ba38ee",
+ "reach": {
+  "2012-07-01": {
+   "films": 28,
+   "visitors": 510,
+   "kept": 461,
+   "median_unseen": 18.0,
+   "reach_1": 510,
+   "reach_3": 510,
+   "reach_5": 510,
+   "reach_10": 281,
+   "reach_15": 128,
+   "reach_20": 31,
+   "kept_1": 461,
+   "kept_3": 461,
+   "kept_5": 461,
+   "kept_10": 232,
+   "kept_15": 79,
+   "kept_20": 0
+  },
+  "2013-07-01": {
+   "films": 30,
+   "visitors": 350,
+   "kept": 312,
+   "median_unseen": 19.0,
+   "reach_1": 350,
+   "reach_3": 350,
+   "reach_5": 350,
+   "reach_10": 238,
+   "reach_15": 126,
+   "reach_20": 59,
+   "kept_1": 312,
+   "kept_3": 312,
+   "kept_5": 312,
+   "kept_10": 200,
+   "kept_15": 88,
+   "kept_20": 21
+  },
+  "2014-07-01": {
+   "films": 35,
+   "visitors": 506,
+   "kept": 486,
+   "median_unseen": 22.0,
+   "reach_1": 506,
+   "reach_3": 506,
+   "reach_5": 506,
+   "reach_10": 376,
+   "reach_15": 219,
+   "reach_20": 120,
+   "kept_1": 486,
+   "kept_3": 486,
+   "kept_5": 486,
+   "kept_10": 356,
+   "kept_15": 199,
+   "kept_20": 100
+  },
+  "2015-07-01": {
+   "films": 38,
+   "visitors": 589,
+   "kept": 566,
+   "median_unseen": 25.0,
+   "reach_1": 589,
+   "reach_3": 589,
+   "reach_5": 589,
+   "reach_10": 406,
+   "reach_15": 254,
+   "reach_20": 151,
+   "kept_1": 566,
+   "kept_3": 566,
+   "kept_5": 566,
+   "kept_10": 383,
+   "kept_15": 231,
+   "kept_20": 128
+  },
+  "2016-07-01": {
+   "films": 43,
+   "visitors": 927,
+   "kept": 900,
+   "median_unseen": 28.0,
+   "reach_1": 927,
+   "reach_3": 927,
+   "reach_5": 927,
+   "reach_10": 702,
+   "reach_15": 512,
+   "reach_20": 331,
+   "kept_1": 900,
+   "kept_3": 900,
+   "kept_5": 900,
+   "kept_10": 675,
+   "kept_15": 485,
+   "kept_20": 304
+  }
+ },
+ "arms": {
+  "bias": {
+   "1": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.685232005742661,
+    "recall_at_5": 0.825184419314791,
+    "personalization": 0.1289341986249764,
+    "coverage": 0.16860543721154816,
+    "diversity": 0.8706580942438576,
+    "same_first_title": 0.9591192660550457,
+    "shared_with_bias": 1.0,
+    "disliked_share": 0.034832873524388644
+   },
+   "3": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.685232005742661,
+    "recall_at_5": 0.825184419314791,
+    "personalization": 0.3073893393634942,
+    "coverage": 0.22480724961539758,
+    "diversity": 0.8760469524276147,
+    "same_first_title": 0.8751559633027522,
+    "shared_with_bias": 1.0,
+    "disliked_share": 0.03540615810076538
+   },
+   "5": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.685232005742661,
+    "recall_at_5": 0.825184419314791,
+    "personalization": 0.43196922779052493,
+    "coverage": 0.28100906201924697,
+    "diversity": 0.875235773428581,
+    "same_first_title": 0.7886972477064219,
+    "shared_with_bias": 1.0,
+    "disliked_share": 0.03662973375227385
+   },
+   "10": {
+    "visitors": 1846,
+    "ndcg_at_5": 0.7203666101363726,
+    "recall_at_5": 0.8587940228785299,
+    "personalization": 0.5938449786757396,
+    "coverage": 0.406797578617359,
+    "diversity": 0.8804987662534629,
+    "same_first_title": 0.5902491874322859,
+    "shared_with_bias": 1.0,
+    "disliked_share": 0.03730415319572246
+   },
+   "15": {
+    "visitors": 1082,
+    "ndcg_at_5": 0.7354837867482135,
+    "recall_at_5": 0.8790772459210539,
+    "personalization": 0.66230404286381,
+    "coverage": 0.48724874328405837,
+    "diversity": 0.8898999278378875,
+    "same_first_title": 0.4139890710382514,
+    "shared_with_bias": 1.0,
+    "disliked_share": 0.03794739111686072
+   },
+   "20": {
+    "visitors": 553,
+    "ndcg_at_5": 0.7531519399654588,
+    "recall_at_5": 0.9087441190515332,
+    "personalization": 0.7233616779582485,
+    "coverage": 0.6082142758539995,
+    "diversity": 0.8955200881370118,
+    "same_first_title": 0.350375939849624,
+    "shared_with_bias": 1.0,
+    "disliked_share": 0.04343186426208515
+   }
+  },
+  "favorites": {
+   "1": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.6965850600243111,
+    "recall_at_5": 0.8257275265643205,
+    "personalization": 0.23735454534363984,
+    "coverage": 0.27931618506475275,
+    "diversity": 0.8764837752002925,
+    "same_first_title": 0.805211009174312,
+    "shared_with_bias": 0.9357211009174312,
+    "disliked_share": 0.03449116621028546
+   },
+   "3": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7074193885967588,
+    "recall_at_5": 0.830173370628513,
+    "personalization": 0.3814853149567576,
+    "coverage": 0.3814209919935319,
+    "diversity": 0.8847676748142969,
+    "same_first_title": 0.6740550458715597,
+    "shared_with_bias": 0.90771376146789,
+    "disliked_share": 0.034334347918807316
+   },
+   "5": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7102770385590214,
+    "recall_at_5": 0.8324601450162049,
+    "personalization": 0.477716593874707,
+    "coverage": 0.45131710008967374,
+    "diversity": 0.8827730277232367,
+    "same_first_title": 0.6392660550458715,
+    "shared_with_bias": 0.9003889908256879,
+    "disliked_share": 0.03601102336294835
+   },
+   "10": {
+    "visitors": 1846,
+    "ndcg_at_5": 0.7460497994741838,
+    "recall_at_5": 0.8654146323160409,
+    "personalization": 0.6099004346195545,
+    "coverage": 0.5428723071252421,
+    "diversity": 0.8857141423275511,
+    "same_first_title": 0.5191765980498374,
+    "shared_with_bias": 0.8994582881906825,
+    "disliked_share": 0.03641750509227826
+   },
+   "15": {
+    "visitors": 1082,
+    "ndcg_at_5": 0.7650890228403693,
+    "recall_at_5": 0.8883559585823911,
+    "personalization": 0.6683821494608263,
+    "coverage": 0.5773161382296764,
+    "diversity": 0.8944831069532138,
+    "same_first_title": 0.4542076502732241,
+    "shared_with_bias": 0.912902033271719,
+    "disliked_share": 0.03793066552535845
+   },
+   "20": {
+    "visitors": 553,
+    "ndcg_at_5": 0.787518697327063,
+    "recall_at_5": 0.9312727507573799,
+    "personalization": 0.7279709315462727,
+    "coverage": 0.6619867556634197,
+    "diversity": 0.8949203604770469,
+    "same_first_title": 0.49210526315789466,
+    "shared_with_bias": 0.9087884267631102,
+    "disliked_share": 0.04457179242279529
+   }
+  },
+  "ratings": {
+   "1": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7145841247569095,
+    "recall_at_5": 0.826687564487661,
+    "personalization": 0.20757939499102243,
+    "coverage": 0.27108904841579096,
+    "diversity": 0.8833869193543369,
+    "same_first_title": 0.8547522935779818,
+    "shared_with_bias": 0.9066862385321102,
+    "disliked_share": 0.03419107326658557
+   },
+   "3": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7035874522181184,
+    "recall_at_5": 0.8234178971519387,
+    "personalization": 0.4729337840496798,
+    "coverage": 0.6028583575431004,
+    "diversity": 0.8748770871009611,
+    "same_first_title": 0.5837064220183485,
+    "shared_with_bias": 0.8346862385321101,
+    "disliked_share": 0.03281225816437084
+   },
+   "5": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7065863666219202,
+    "recall_at_5": 0.8253058669802755,
+    "personalization": 0.5699673339660225,
+    "coverage": 0.6409486132656154,
+    "diversity": 0.870056688878801,
+    "same_first_title": 0.5097981651376147,
+    "shared_with_bias": 0.8143706422018349,
+    "disliked_share": 0.03290957555874513
+   },
+   "10": {
+    "visitors": 1846,
+    "ndcg_at_5": 0.7416566856746054,
+    "recall_at_5": 0.8635341419144235,
+    "personalization": 0.666598283575391,
+    "coverage": 0.646010826911063,
+    "diversity": 0.8773953515138835,
+    "same_first_title": 0.4232936078006501,
+    "shared_with_bias": 0.8243336944745395,
+    "disliked_share": 0.033733755261298355
+   },
+   "15": {
+    "visitors": 1082,
+    "ndcg_at_5": 0.7632459149684503,
+    "recall_at_5": 0.8906215241936131,
+    "personalization": 0.7075077269548062,
+    "coverage": 0.6670045491158318,
+    "diversity": 0.8890520392501038,
+    "same_first_title": 0.36065573770491804,
+    "shared_with_bias": 0.8486876155268023,
+    "disliked_share": 0.033924564590234005
+   },
+   "20": {
+    "visitors": 553,
+    "ndcg_at_5": 0.7822886271613684,
+    "recall_at_5": 0.9304439382197067,
+    "personalization": 0.7479056658096189,
+    "coverage": 0.681552456065851,
+    "diversity": 0.8945812523596642,
+    "same_first_title": 0.3819548872180451,
+    "shared_with_bias": 0.8669077757685352,
+    "disliked_share": 0.03809218950064021
+   }
+  },
+  "hard_10": {
+   "1": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.6965850600243111,
+    "recall_at_5": 0.8257275265643205,
+    "personalization": 0.23735454534363984,
+    "coverage": 0.27931618506475275,
+    "diversity": 0.8764837752002925,
+    "same_first_title": 0.805211009174312,
+    "shared_with_bias": 0.9357211009174312,
+    "disliked_share": 0.03449116621028546
+   },
+   "3": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7074193885967588,
+    "recall_at_5": 0.830173370628513,
+    "personalization": 0.3814853149567576,
+    "coverage": 0.3814209919935319,
+    "diversity": 0.8847676748142969,
+    "same_first_title": 0.6740550458715597,
+    "shared_with_bias": 0.90771376146789,
+    "disliked_share": 0.034334347918807316
+   },
+   "5": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7102770385590214,
+    "recall_at_5": 0.8324601450162049,
+    "personalization": 0.477716593874707,
+    "coverage": 0.45131710008967374,
+    "diversity": 0.8827730277232367,
+    "same_first_title": 0.6392660550458715,
+    "shared_with_bias": 0.9003889908256879,
+    "disliked_share": 0.03601102336294835
+   },
+   "10": {
+    "visitors": 1846,
+    "ndcg_at_5": 0.7416566856746054,
+    "recall_at_5": 0.8635341419144235,
+    "personalization": 0.666598283575391,
+    "coverage": 0.646010826911063,
+    "diversity": 0.8773953515138835,
+    "same_first_title": 0.4232936078006501,
+    "shared_with_bias": 0.8243336944745395,
+    "disliked_share": 0.033733755261298355
+   },
+   "15": {
+    "visitors": 1082,
+    "ndcg_at_5": 0.7632459149684503,
+    "recall_at_5": 0.8906215241936131,
+    "personalization": 0.7075077269548062,
+    "coverage": 0.6670045491158318,
+    "diversity": 0.8890520392501038,
+    "same_first_title": 0.36065573770491804,
+    "shared_with_bias": 0.8486876155268023,
+    "disliked_share": 0.033924564590234005
+   },
+   "20": {
+    "visitors": 553,
+    "ndcg_at_5": 0.7822886271613684,
+    "recall_at_5": 0.9304439382197067,
+    "personalization": 0.7479056658096189,
+    "coverage": 0.681552456065851,
+    "diversity": 0.8945812523596642,
+    "same_first_title": 0.3819548872180451,
+    "shared_with_bias": 0.8669077757685352,
+    "disliked_share": 0.03809218950064021
+   }
+  },
+  "hard_20": {
+   "1": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.6965850600243111,
+    "recall_at_5": 0.8257275265643205,
+    "personalization": 0.23735454534363984,
+    "coverage": 0.27931618506475275,
+    "diversity": 0.8764837752002925,
+    "same_first_title": 0.805211009174312,
+    "shared_with_bias": 0.9357211009174312,
+    "disliked_share": 0.03449116621028546
+   },
+   "3": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7074193885967588,
+    "recall_at_5": 0.830173370628513,
+    "personalization": 0.3814853149567576,
+    "coverage": 0.3814209919935319,
+    "diversity": 0.8847676748142969,
+    "same_first_title": 0.6740550458715597,
+    "shared_with_bias": 0.90771376146789,
+    "disliked_share": 0.034334347918807316
+   },
+   "5": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7102770385590214,
+    "recall_at_5": 0.8324601450162049,
+    "personalization": 0.477716593874707,
+    "coverage": 0.45131710008967374,
+    "diversity": 0.8827730277232367,
+    "same_first_title": 0.6392660550458715,
+    "shared_with_bias": 0.9003889908256879,
+    "disliked_share": 0.03601102336294835
+   },
+   "10": {
+    "visitors": 1846,
+    "ndcg_at_5": 0.7460497994741838,
+    "recall_at_5": 0.8654146323160409,
+    "personalization": 0.6099004346195545,
+    "coverage": 0.5428723071252421,
+    "diversity": 0.8857141423275511,
+    "same_first_title": 0.5191765980498374,
+    "shared_with_bias": 0.8994582881906825,
+    "disliked_share": 0.03641750509227826
+   },
+   "15": {
+    "visitors": 1082,
+    "ndcg_at_5": 0.7650890228403693,
+    "recall_at_5": 0.8883559585823911,
+    "personalization": 0.6683821494608263,
+    "coverage": 0.5773161382296764,
+    "diversity": 0.8944831069532138,
+    "same_first_title": 0.4542076502732241,
+    "shared_with_bias": 0.912902033271719,
+    "disliked_share": 0.03793066552535845
+   },
+   "20": {
+    "visitors": 553,
+    "ndcg_at_5": 0.7822886271613684,
+    "recall_at_5": 0.9304439382197067,
+    "personalization": 0.7479056658096189,
+    "coverage": 0.681552456065851,
+    "diversity": 0.8945812523596642,
+    "same_first_title": 0.3819548872180451,
+    "shared_with_bias": 0.8669077757685352,
+    "disliked_share": 0.03809218950064021
+   }
+  },
+  "soft_20": {
+   "1": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7015979479895318,
+    "recall_at_5": 0.8255108380540539,
+    "personalization": 0.23730990381717587,
+    "coverage": 0.2772779150778589,
+    "diversity": 0.8764159982288567,
+    "same_first_title": 0.8067522935779817,
+    "shared_with_bias": 0.9346348623853211,
+    "disliked_share": 0.03456878118317891
+   },
+   "3": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7093299505641748,
+    "recall_at_5": 0.8300763267956894,
+    "personalization": 0.3877807467313864,
+    "coverage": 0.41080790732966405,
+    "diversity": 0.8851005061523122,
+    "same_first_title": 0.6619449541284402,
+    "shared_with_bias": 0.8964844036697248,
+    "disliked_share": 0.03400728174142072
+   },
+   "5": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7130204062320038,
+    "recall_at_5": 0.8315510435162777,
+    "personalization": 0.48906970324192406,
+    "coverage": 0.4870659084237156,
+    "diversity": 0.8823693492611852,
+    "same_first_title": 0.6104220183486238,
+    "shared_with_bias": 0.8849467889908257,
+    "disliked_share": 0.03525286083425619
+   },
+   "10": {
+    "visitors": 1846,
+    "ndcg_at_5": 0.7509780561314437,
+    "recall_at_5": 0.8683578667029371,
+    "personalization": 0.6264582394473431,
+    "coverage": 0.5917373335831453,
+    "diversity": 0.8844476596875405,
+    "same_first_title": 0.4703141928494041,
+    "shared_with_bias": 0.874409534127844,
+    "disliked_share": 0.03477700359127046
+   },
+   "15": {
+    "visitors": 1082,
+    "ndcg_at_5": 0.7666325697601164,
+    "recall_at_5": 0.893695417336822,
+    "personalization": 0.6917741541798719,
+    "coverage": 0.650499409025805,
+    "diversity": 0.8917623733898794,
+    "same_first_title": 0.3825136612021858,
+    "shared_with_bias": 0.8723105360443623,
+    "disliked_share": 0.03361972357116175
+   },
+   "20": {
+    "visitors": 553,
+    "ndcg_at_5": 0.7822886271613684,
+    "recall_at_5": 0.9304439382197067,
+    "personalization": 0.7479056658096189,
+    "coverage": 0.681552456065851,
+    "diversity": 0.8945812523596642,
+    "same_first_title": 0.3819548872180451,
+    "shared_with_bias": 0.8669077757685352,
+    "disliked_share": 0.03809218950064021
+   }
+  },
+  "ratings/shuffled": {
+   "1": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.7145841247569095,
+    "recall_at_5": 0.826687564487661,
+    "personalization": 0.20757939499102243,
+    "coverage": 0.27108904841579096,
+    "diversity": 0.8833869193543369,
+    "same_first_title": 0.8547522935779818,
+    "shared_with_bias": 0.9066862385321102,
+    "disliked_share": 0.03419107326658557
+   },
+   "3": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.6738705116719313,
+    "recall_at_5": 0.7963100480184014,
+    "personalization": 0.5150246939352977,
+    "coverage": 0.7778146586864002,
+    "diversity": 0.8687734748561852,
+    "same_first_title": 0.5374678899082569,
+    "shared_with_bias": 0.8053577981651375,
+    "disliked_share": 0.04125659396897882
+   },
+   "5": {
+    "visitors": 2725,
+    "ndcg_at_5": 0.6551462228462419,
+    "recall_at_5": 0.7832540770780269,
+    "personalization": 0.6145299384523382,
+    "coverage": 0.8071595483267588,
+    "diversity": 0.858781468764915,
+    "same_first_title": 0.44888073394495415,
+    "shared_with_bias": 0.7738862385321101,
+    "disliked_share": 0.04567778925402078
+   },
+   "10": {
+    "visitors": 1846,
+    "ndcg_at_5": 0.6733590674611849,
+    "recall_at_5": 0.802845073549299,
+    "personalization": 0.7093426088645072,
+    "coverage": 0.7893346236916841,
+    "diversity": 0.8672355448264767,
+    "same_first_title": 0.3994582881906825,
+    "shared_with_bias": 0.7619068255687974,
+    "disliked_share": 0.049616122840690974
+   },
+   "15": {
+    "visitors": 1082,
+    "ndcg_at_5": 0.6874884391723216,
+    "recall_at_5": 0.8331954813516737,
+    "personalization": 0.7561679833187784,
+    "coverage": 0.7757803276777534,
+    "diversity": 0.8794657268533587,
+    "same_first_title": 0.3801092896174864,
+    "shared_with_bias": 0.7708687615526801,
+    "disliked_share": 0.05301178039564348
+   },
+   "20": {
+    "visitors": 553,
+    "ndcg_at_5": 0.706919444139697,
+    "recall_at_5": 0.8737247442129902,
+    "personalization": 0.7870281248302194,
+    "coverage": 0.7887921412203354,
+    "diversity": 0.8888925725538168,
+    "same_first_title": 0.4146616541353384,
+    "shared_with_bias": 0.7771428571428571,
+    "disliked_share": 0.0591024368728636
+   }
+  }
+ },
+ "judged_cell": {
+  "bias": {
+   "visitors": 1846,
+   "ndcg_at_5": 0.7203666101363726,
+   "recall_at_5": 0.8587940228785299,
+   "personalization": 0.6337912063557819,
+   "coverage": 0.4616917476425405,
+   "diversity": 0.8855377599041754,
+   "same_first_title": 0.5025204980261161,
+   "shared_with_bias": 1.0,
+   "disliked_share": 0.039566656231832205
+  },
+  "favorites": {
+   "visitors": 1846,
+   "ndcg_at_5": 0.7476152206330877,
+   "recall_at_5": 0.8671475042953917,
+   "personalization": 0.6452251456565352,
+   "coverage": 0.571686455950893,
+   "diversity": 0.8896380143858608,
+   "same_first_title": 0.4967506832675372,
+   "shared_with_bias": 0.9051751534850127,
+   "disliked_share": 0.0391479753623429
+  },
+  "ratings": {
+   "visitors": 1846,
+   "ndcg_at_5": 0.7429002922578248,
+   "recall_at_5": 0.8657932990327356,
+   "personalization": 0.6911010676752314,
+   "coverage": 0.6575861085775406,
+   "diversity": 0.8834107686194398,
+   "same_first_title": 0.3992104464014576,
+   "shared_with_bias": 0.8390104730949802,
+   "disliked_share": 0.03604923798358734
+  },
+  "hard_10": {
+   "visitors": 1846,
+   "ndcg_at_5": 0.7429002922578248,
+   "recall_at_5": 0.8657932990327356,
+   "personalization": 0.6911010676752314,
+   "coverage": 0.6575861085775406,
+   "diversity": 0.8834107686194398,
+   "same_first_title": 0.3992104464014576,
+   "shared_with_bias": 0.8390104730949802,
+   "disliked_share": 0.03604923798358734
+  },
+  "hard_20": {
+   "visitors": 1846,
+   "ndcg_at_5": 0.7470929691340575,
+   "recall_at_5": 0.867064742768968,
+   "personalization": 0.6484456979274432,
+   "coverage": 0.5748473890253215,
+   "diversity": 0.8895832298372885,
+   "same_first_title": 0.4789553598542362,
+   "shared_with_bias": 0.9009931383170818,
+   "disliked_share": 0.038472399873752054
+  },
+  "soft_20": {
+   "visitors": 1846,
+   "ndcg_at_5": 0.7509882600340901,
+   "recall_at_5": 0.8699669501077951,
+   "personalization": 0.6642274750395067,
+   "coverage": 0.6225751544731645,
+   "diversity": 0.8881172723019376,
+   "same_first_title": 0.43164287883389,
+   "shared_with_bias": 0.876056338028169,
+   "disliked_share": 0.03657769934928863
+  },
+  "hard_10/shuffled": {
+   "visitors": 1846,
+   "ndcg_at_5": 0.6735468166610576,
+   "recall_at_5": 0.8053566386664978,
+   "personalization": 0.7349040762557665,
+   "coverage": 0.7854807574519319,
+   "diversity": 0.8741326463465319,
+   "same_first_title": 0.3965381111448527,
+   "shared_with_bias": 0.7722499097146984,
+   "disliked_share": 0.051825779380656786
+  },
+  "soft_20/shuffled": {
+   "visitors": 1846,
+   "ndcg_at_5": 0.7154464418561245,
+   "recall_at_5": 0.8455283292607235,
+   "personalization": 0.6860393588005015,
+   "coverage": 0.6851079354117325,
+   "diversity": 0.8833657696700931,
+   "same_first_title": 0.4348010932280595,
+   "shared_with_bias": 0.8432972192127121,
+   "disliked_share": 0.04455517935681263
+  }
+ },
+ "against_favorites": {
+  "hard_10": {
+   "ndcg": {
+    "visitors": 1846,
+    "difference": -0.004714928375262795,
+    "interval": [
+     -0.011079469750109568,
+     0.0014656027173404935
+    ],
+    "p": 0.143
+   },
+   "recall": {
+    "visitors": 1846,
+    "difference": -0.0013542052626559682,
+    "interval": [
+     -0.007137115520358244,
+     0.0044832602843288
+    ],
+    "p": 0.6542
+   },
+   "shared": {
+    "visitors": 1846,
+    "difference": -0.06616468039003248,
+    "interval": [
+     -0.0707297018429909,
+     -0.06177551253151275
+    ],
+    "p": 0.0002
+   },
+   "disliked": {
+    "difference": -0.003098737378755559,
+    "interval": [
+     -0.005135845547540422,
+     -0.0012197701890155686
+    ]
+   },
+   "personalization": {
+    "difference": 0.04587592201869617,
+    "interval": [
+     0.04252297295760301,
+     0.04927588950185348
+    ]
+   },
+   "against_shuffled": {
+    "visitors": 1846,
+    "difference": 0.0693534755967673,
+    "interval": [
+     0.061636257471113905,
+     0.07715768536581356
+    ],
+    "p": 0.0002
+   }
+  },
+  "soft_20": {
+   "ndcg": {
+    "visitors": 1846,
+    "difference": 0.0033730394010023897,
+    "interval": [
+     -0.0008726928097217793,
+     0.0077338333164808796
+    ],
+    "p": 0.1288
+   },
+   "recall": {
+    "visitors": 1846,
+    "difference": 0.002819445812403559,
+    "interval": [
+     -0.0013175145854085555,
+     0.006958356152520364
+    ],
+    "p": 0.188
+   },
+   "shared": {
+    "visitors": 1846,
+    "difference": -0.029118815456843614,
+    "interval": [
+     -0.03211156278070551,
+     -0.02622040280722355
+    ],
+    "p": 0.0002
+   },
+   "disliked": {
+    "difference": -0.0025702760130542693,
+    "interval": [
+     -0.003972264525008676,
+     -0.0012765978092623372
+    ]
+   },
+   "personalization": {
+    "difference": 0.019002329382971528,
+    "interval": [
+     0.01687694218200896,
+     0.021232446362743834
+    ]
+   },
+   "against_shuffled": {
+    "visitors": 1846,
+    "difference": 0.03554181817796559,
+    "interval": [
+     0.030357316380761883,
+     0.04065608471098441
+    ],
+    "p": 0.0002
+   }
+  },
+  "hard_20": {
+   "ndcg": {
+    "visitors": 553,
+    "difference": -0.005230070165694541,
+    "interval": [
+     -0.017154883636317612,
+     0.006389442397053554
+    ],
+    "p": 0.3798
+   },
+   "recall": {
+    "visitors": 553,
+    "difference": -0.0008288125376732979,
+    "interval": [
+     -0.011253225245293768,
+     0.009484311709331677
+    ],
+    "p": 0.875
+   },
+   "shared": {
+    "visitors": 553,
+    "difference": -0.041880650994575025,
+    "interval": [
+     -0.04943663888959893,
+     -0.034711359404096837
+    ],
+    "p": 0.0002
+   },
+   "disliked": {
+    "difference": -0.0064796029221550824,
+    "interval": [
+     -0.01051176633090823,
+     -0.0027855426479099273
+    ]
+   },
+   "personalization": {
+    "difference": 0.019934734263346243,
+    "interval": [
+     0.015388145284461124,
+     0.02477092803700974
+    ]
+   },
+   "against_shuffled": {
+    "visitors": 553,
+    "difference": 0.07536918302167149,
+    "interval": [
+     0.06052244068020921,
+     0.09041900312371404
+    ],
+    "p": 0.0002
+   }
+  }
+ },
+ "against_favorites_by_length": {
+  "ratings": {
+   "1": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": 0.017999064732598335,
+     "interval": [
+      0.014425024441951843,
+      0.02163402240312423
+     ],
+     "p": 0.0002
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": 0.0009600379233406756,
+     "interval": [
+      -0.0020298023626488288,
+      0.003978999488443104
+     ],
+     "p": 0.541
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": -0.029034862385321093,
+     "interval": [
+      -0.031238975878597836,
+      -0.026775226847160875
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.00030009294369989087,
+     "interval": [
+      -0.0011190266455458721,
+      0.0005095537451253955
+     ]
+    },
+    "personalization": {
+     "difference": -0.029775150352617408,
+     "interval": [
+      -0.032253959918240885,
+      -0.027249497168654695
+     ]
+    }
+   },
+   "3": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": -0.0038319363786403983,
+     "interval": [
+      -0.007537730208888631,
+      -0.00018397389789122126
+     ],
+     "p": 0.0418
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": -0.006755473476574394,
+     "interval": [
+      -0.010725593105860695,
+      -0.002991384738485519
+     ],
+     "p": 0.0004
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": -0.0730275229357798,
+     "interval": [
+      -0.0763476411156092,
+      -0.06975206305592356
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.0015220897544364759,
+     "interval": [
+      -0.002819409295182624,
+      -0.0002974682160647617
+     ]
+    },
+    "personalization": {
+     "difference": 0.0914484690929222,
+     "interval": [
+      0.08695515791866758,
+      0.09604183163774123
+     ]
+    }
+   },
+   "5": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": -0.0036906719371011766,
+     "interval": [
+      -0.008178741019265674,
+      0.0007895239553457746
+     ],
+     "p": 0.106
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": -0.007154278035929412,
+     "interval": [
+      -0.012074445322887805,
+      -0.0024179594638017027
+     ],
+     "p": 0.0042
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": -0.0860183486238532,
+     "interval": [
+      -0.08991676385192968,
+      -0.08217752692771951
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.003101447804203218,
+     "interval": [
+      -0.0047918555721233515,
+      -0.0014870693849683284
+     ]
+    },
+    "personalization": {
+     "difference": 0.09225074009131551,
+     "interval": [
+      0.0880532257447549,
+      0.09655845208999214
+     ]
+    }
+   },
+   "10": {
+    "ndcg": {
+     "visitors": 1846,
+     "difference": -0.004393113799578302,
+     "interval": [
+      -0.010453405904684462,
+      0.001599613476153939
+     ],
+     "p": 0.1654
+    },
+    "recall": {
+     "visitors": 1846,
+     "difference": -0.001880490401617162,
+     "interval": [
+      -0.007559906238271803,
+      0.003865151116584841
+     ],
+     "p": 0.5274
+    },
+    "shared": {
+     "visitors": 1846,
+     "difference": -0.07512459371614298,
+     "interval": [
+      -0.08011270978206755,
+      -0.07026880566776612
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.002683749830979902,
+     "interval": [
+      -0.004846200626476427,
+      -0.0006511450099205156
+     ]
+    },
+    "personalization": {
+     "difference": 0.056697848955836516,
+     "interval": [
+      0.052921922640513756,
+      0.060466575231867256
+     ]
+    }
+   },
+   "15": {
+    "ndcg": {
+     "visitors": 1082,
+     "difference": -0.001843107871919171,
+     "interval": [
+      -0.009580528153764874,
+      0.0058706214506696625
+     ],
+     "p": 0.6302
+    },
+    "recall": {
+     "visitors": 1082,
+     "difference": 0.002265565611221804,
+     "interval": [
+      -0.005040222628997248,
+      0.00958524669669076
+     ],
+     "p": 0.5424
+    },
+    "shared": {
+     "visitors": 1082,
+     "difference": -0.0642144177449168,
+     "interval": [
+      -0.06987826248766886,
+      -0.05864632246239855
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.004006100935124442,
+     "interval": [
+      -0.006570372368263652,
+      -0.0015661925310184518
+     ]
+    },
+    "personalization": {
+     "difference": 0.039125577493979935,
+     "interval": [
+      0.034610305089768166,
+      0.04373841586660166
+     ]
+    }
+   },
+   "20": {
+    "ndcg": {
+     "visitors": 553,
+     "difference": -0.005230070165694541,
+     "interval": [
+      -0.017154883636317612,
+      0.006389442397053554
+     ],
+     "p": 0.3798
+    },
+    "recall": {
+     "visitors": 553,
+     "difference": -0.0008288125376732979,
+     "interval": [
+      -0.011253225245293768,
+      0.009484311709331677
+     ],
+     "p": 0.875
+    },
+    "shared": {
+     "visitors": 553,
+     "difference": -0.041880650994575025,
+     "interval": [
+      -0.04943663888959893,
+      -0.034711359404096837
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.0064796029221550824,
+     "interval": [
+      -0.01051176633090823,
+      -0.0027855426479099273
+     ]
+    },
+    "personalization": {
+     "difference": 0.019934734263346243,
+     "interval": [
+      0.015388145284461124,
+      0.02477092803700974
+     ]
+    }
+   }
+  },
+  "hard_10": {
+   "1": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "disliked": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "personalization": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "3": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "disliked": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "personalization": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "5": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "disliked": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "personalization": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "10": {
+    "ndcg": {
+     "visitors": 1846,
+     "difference": -0.004393113799578302,
+     "interval": [
+      -0.010453405904684462,
+      0.001599613476153939
+     ],
+     "p": 0.1654
+    },
+    "recall": {
+     "visitors": 1846,
+     "difference": -0.001880490401617162,
+     "interval": [
+      -0.007559906238271803,
+      0.003865151116584841
+     ],
+     "p": 0.5274
+    },
+    "shared": {
+     "visitors": 1846,
+     "difference": -0.07512459371614298,
+     "interval": [
+      -0.08011270978206755,
+      -0.07026880566776612
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.002683749830979902,
+     "interval": [
+      -0.004846200626476427,
+      -0.0006511450099205156
+     ]
+    },
+    "personalization": {
+     "difference": 0.056697848955836516,
+     "interval": [
+      0.052921922640513756,
+      0.060466575231867256
+     ]
+    }
+   },
+   "15": {
+    "ndcg": {
+     "visitors": 1082,
+     "difference": -0.001843107871919171,
+     "interval": [
+      -0.009580528153764874,
+      0.0058706214506696625
+     ],
+     "p": 0.6302
+    },
+    "recall": {
+     "visitors": 1082,
+     "difference": 0.002265565611221804,
+     "interval": [
+      -0.005040222628997248,
+      0.00958524669669076
+     ],
+     "p": 0.5424
+    },
+    "shared": {
+     "visitors": 1082,
+     "difference": -0.0642144177449168,
+     "interval": [
+      -0.06987826248766886,
+      -0.05864632246239855
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.004006100935124442,
+     "interval": [
+      -0.006570372368263652,
+      -0.0015661925310184518
+     ]
+    },
+    "personalization": {
+     "difference": 0.039125577493979935,
+     "interval": [
+      0.034610305089768166,
+      0.04373841586660166
+     ]
+    }
+   },
+   "20": {
+    "ndcg": {
+     "visitors": 553,
+     "difference": -0.005230070165694541,
+     "interval": [
+      -0.017154883636317612,
+      0.006389442397053554
+     ],
+     "p": 0.3798
+    },
+    "recall": {
+     "visitors": 553,
+     "difference": -0.0008288125376732979,
+     "interval": [
+      -0.011253225245293768,
+      0.009484311709331677
+     ],
+     "p": 0.875
+    },
+    "shared": {
+     "visitors": 553,
+     "difference": -0.041880650994575025,
+     "interval": [
+      -0.04943663888959893,
+      -0.034711359404096837
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.0064796029221550824,
+     "interval": [
+      -0.01051176633090823,
+      -0.0027855426479099273
+     ]
+    },
+    "personalization": {
+     "difference": 0.019934734263346243,
+     "interval": [
+      0.015388145284461124,
+      0.02477092803700974
+     ]
+    }
+   }
+  },
+  "hard_20": {
+   "1": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "disliked": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "personalization": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "3": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "disliked": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "personalization": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "5": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "disliked": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "personalization": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "10": {
+    "ndcg": {
+     "visitors": 1846,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "recall": {
+     "visitors": 1846,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "shared": {
+     "visitors": 1846,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "disliked": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "personalization": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "15": {
+    "ndcg": {
+     "visitors": 1082,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "recall": {
+     "visitors": 1082,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "shared": {
+     "visitors": 1082,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "disliked": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "personalization": {
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "20": {
+    "ndcg": {
+     "visitors": 553,
+     "difference": -0.005230070165694541,
+     "interval": [
+      -0.017154883636317612,
+      0.006389442397053554
+     ],
+     "p": 0.3798
+    },
+    "recall": {
+     "visitors": 553,
+     "difference": -0.0008288125376732979,
+     "interval": [
+      -0.011253225245293768,
+      0.009484311709331677
+     ],
+     "p": 0.875
+    },
+    "shared": {
+     "visitors": 553,
+     "difference": -0.041880650994575025,
+     "interval": [
+      -0.04943663888959893,
+      -0.034711359404096837
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.0064796029221550824,
+     "interval": [
+      -0.01051176633090823,
+      -0.0027855426479099273
+     ]
+    },
+    "personalization": {
+     "difference": 0.019934734263346243,
+     "interval": [
+      0.015388145284461124,
+      0.02477092803700974
+     ]
+    }
+   }
+  },
+  "soft_20": {
+   "1": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": 0.005012887965220631,
+     "interval": [
+      0.0030469175932708505,
+      0.007011168150284182
+     ],
+     "p": 0.0002
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": -0.00021668851026649197,
+     "interval": [
+      -0.0005420126241243271,
+      8.903206770916644e-05
+     ],
+     "p": 0.1668
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": -0.001086238532110092,
+     "interval": [
+      -0.0013838310269482887,
+      -0.000797959390871257
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": 7.761497289344998e-05,
+     "interval": [
+      -6.083312674643599e-07,
+      0.0002136986328168685
+     ]
+    },
+    "personalization": {
+     "difference": -4.4641526463967685e-05,
+     "interval": [
+      -0.0003219289018541848,
+      0.00021855741470983814
+     ]
+    }
+   },
+   "3": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": 0.0019105619674160935,
+     "interval": [
+      0.0002583248774395875,
+      0.0035672120797835497
+     ],
+     "p": 0.0232
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": -9.70438328236492e-05,
+     "interval": [
+      -0.0016236857175348058,
+      0.001351814657070266
+     ],
+     "p": 0.8952
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": -0.011229357798165134,
+     "interval": [
+      -0.012347506029935526,
+      -0.01012166902765946
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.0003270661773865993,
+     "interval": [
+      -0.0006888605451528188,
+      1.0247786075754841e-05
+     ]
+    },
+    "personalization": {
+     "difference": 0.0062954317746288235,
+     "interval": [
+      0.004986756831134131,
+      0.007600936936675955
+     ]
+    }
+   },
+   "5": {
+    "ndcg": {
+     "visitors": 2725,
+     "difference": 0.0027433676729824324,
+     "interval": [
+      0.0008301186153867513,
+      0.004716498792597057
+     ],
+     "p": 0.0068
+    },
+    "recall": {
+     "visitors": 2725,
+     "difference": -0.0009091014999271882,
+     "interval": [
+      -0.002782635567620073,
+      0.000976917963856503
+     ],
+     "p": 0.3322
+    },
+    "shared": {
+     "visitors": 2725,
+     "difference": -0.01544220183486238,
+     "interval": [
+      -0.017011330469219165,
+      -0.013907817001183565
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.0007581625286921592,
+     "interval": [
+      -0.0013626191292989858,
+      -0.00016359173445376518
+     ]
+    },
+    "personalization": {
+     "difference": 0.011353109367217062,
+     "interval": [
+      0.009778933250029152,
+      0.012986726873511567
+     ]
+    }
+   },
+   "10": {
+    "ndcg": {
+     "visitors": 1846,
+     "difference": 0.004928256657260025,
+     "interval": [
+      0.0010767390744015634,
+      0.0088478680280361
+     ],
+     "p": 0.0102
+    },
+    "recall": {
+     "visitors": 1846,
+     "difference": 0.002943234386896359,
+     "interval": [
+      -0.0007903824110295426,
+      0.0067093394188462155
+     ],
+     "p": 0.1288
+    },
+    "shared": {
+     "visitors": 1846,
+     "difference": -0.02504875406283856,
+     "interval": [
+      -0.028045096455727576,
+      -0.022200288484570754
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.0016405015010078003,
+     "interval": [
+      -0.0029303649854308636,
+      -0.0004027421940819878
+     ]
+    },
+    "personalization": {
+     "difference": 0.01655780482778868,
+     "interval": [
+      0.014589013458347656,
+      0.0185696487667146
+     ]
+    }
+   },
+   "15": {
+    "ndcg": {
+     "visitors": 1082,
+     "difference": 0.0015435469197470212,
+     "interval": [
+      -0.004539719533228609,
+      0.007726649882111864
+     ],
+     "p": 0.6322
+    },
+    "recall": {
+     "visitors": 1082,
+     "difference": 0.005339458754431028,
+     "interval": [
+      -0.0006616624711705499,
+      0.011541103124627953
+     ],
+     "p": 0.0818
+    },
+    "shared": {
+     "visitors": 1082,
+     "difference": -0.040591497227356735,
+     "interval": [
+      -0.04511292813491874,
+      -0.03599625548419857
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.0043109419541966995,
+     "interval": [
+      -0.0065974860615559,
+      -0.002234016290875751
+     ]
+    },
+    "personalization": {
+     "difference": 0.023392004719045567,
+     "interval": [
+      0.01986709370639155,
+      0.02700778204560931
+     ]
+    }
+   },
+   "20": {
+    "ndcg": {
+     "visitors": 553,
+     "difference": -0.005230070165694541,
+     "interval": [
+      -0.017154883636317612,
+      0.006389442397053554
+     ],
+     "p": 0.3798
+    },
+    "recall": {
+     "visitors": 553,
+     "difference": -0.0008288125376732979,
+     "interval": [
+      -0.011253225245293768,
+      0.009484311709331677
+     ],
+     "p": 0.875
+    },
+    "shared": {
+     "visitors": 553,
+     "difference": -0.041880650994575025,
+     "interval": [
+      -0.04943663888959893,
+      -0.034711359404096837
+     ],
+     "p": 0.0002
+    },
+    "disliked": {
+     "difference": -0.0064796029221550824,
+     "interval": [
+      -0.01051176633090823,
+      -0.0027855426479099273
+     ]
+    },
+    "personalization": {
+     "difference": 0.019934734263346243,
+     "interval": [
+      0.015388145284461124,
+      0.02477092803700974
+     ]
+    }
+   }
+  }
+ },
+ "soft_against_ratings": {
+  "ndcg": {
+   "visitors": 1846,
+   "difference": 0.008087967776265186,
+   "interval": [
+    0.00475564115581956,
+    0.011651873385608448
+   ],
+   "p": 0.0002
+  },
+  "recall": {
+   "visitors": 1846,
+   "difference": 0.004173651075059526,
+   "interval": [
+    0.0005886832131324401,
+    0.007793910923278857
+   ],
+   "p": 0.022
+  },
+  "shared": {
+   "visitors": 1846,
+   "difference": 0.03704586493318887,
+   "interval": [
+    0.03429270410896013,
+    0.03984385232695048
+   ],
+   "p": 0.0002
+  },
+  "disliked": {
+   "difference": 0.0005284613657012896,
+   "interval": [
+    -0.0007585753024154658,
+    0.0018134132635870992
+   ]
+  },
+  "personalization": {
+   "difference": -0.02687359263572464,
+   "interval": [
+    -0.02869164942971052,
+    -0.02502648650133751
+   ]
+  }
+ },
+ "by_window": {
+  "hard_10": {
+   "2012-07-01": {
+    "visitors": 232,
+    "difference": -0.005520396381755048,
+    "interval": [
+     -0.013196934066075729,
+     0.0017185848382298195
+    ],
+    "p": 0.138
+   },
+   "2013-07-01": {
+    "visitors": 200,
+    "difference": -0.005584482757779949,
+    "interval": [
+     -0.020103077672015017,
+     0.008801813109787228
+    ],
+    "p": 0.4356
+   },
+   "2014-07-01": {
+    "visitors": 356,
+    "difference": 0.0013168847825326695,
+    "interval": [
+     -0.011042584713183623,
+     0.013808523520876987
+    ],
+    "p": 0.8318
+   },
+   "2015-07-01": {
+    "visitors": 383,
+    "difference": 0.004936608985373381,
+    "interval": [
+     -0.011015231115338227,
+     0.020788777552350875
+    ],
+    "p": 0.5344
+   },
+   "2016-07-01": {
+    "visitors": 675,
+    "difference": -0.012838017026061618,
+    "interval": [
+     -0.024658580605994237,
+     -0.0014116021847798733
+    ],
+    "p": 0.0272
+   }
+  },
+  "soft_20": {
+   "2012-07-01": {
+    "visitors": 232,
+    "difference": 0.0015964725054254316,
+    "interval": [
+     -0.0031670170072752067,
+     0.00675180234925576
+    ],
+    "p": 0.5198
+   },
+   "2013-07-01": {
+    "visitors": 200,
+    "difference": 0.002981149337134805,
+    "interval": [
+     -0.00377520981114598,
+     0.009767457422489035
+    ],
+    "p": 0.3932
+   },
+   "2014-07-01": {
+    "visitors": 356,
+    "difference": 0.003670491390468625,
+    "interval": [
+     -0.005103541940957091,
+     0.012675398835495637
+    ],
+    "p": 0.4146
+   },
+   "2015-07-01": {
+    "visitors": 383,
+    "difference": 0.010531068741384653,
+    "interval": [
+     0.000261656155785515,
+     0.020936926819246936
+    ],
+    "p": 0.0452
+   },
+   "2016-07-01": {
+    "visitors": 675,
+    "difference": -0.00011862965539614959,
+    "interval": [
+     -0.008598292205166098,
+     0.008154253183472257
+    ],
+    "p": 0.9646
+   }
+  },
+  "hard_20": {
+   "2012-07-01": {
+    "visitors": 0
+   },
+   "2013-07-01": {
+    "visitors": 21,
+    "difference": -0.016097511778105287,
+    "interval": [
+     -0.05943727067005705,
+     0.014547750396828615
+    ],
+    "p": 0.5218
+   },
+   "2014-07-01": {
+    "visitors": 100,
+    "difference": -0.006806405050579775,
+    "interval": [
+     -0.021567422527016142,
+     0.006885007939636678
+    ],
+    "p": 0.3468
+   },
+   "2015-07-01": {
+    "visitors": 128,
+    "difference": 0.004384701619204399,
+    "interval": [
+     -0.023748791390916252,
+     0.031775026737911445
+    ],
+    "p": 0.7536
+   },
+   "2016-07-01": {
+    "visitors": 304,
+    "difference": -0.00800915248845084,
+    "interval": [
+     -0.0243309624938859,
+     0.008682503964728078
+    ],
+    "p": 0.3454
+   }
+  }
+ },
+ "verdicts": {
+  "hard_10": {
+   "holm_p": 0.38639999999999997,
+   "both_routes": {
+    "short_histories": true,
+    "disliked": true,
+    "stable_at_threshold": true,
+    "enough_windows": true,
+    "no_window_worse": false,
+    "windows_agree": false
+   },
+   "more_accurate": {
+    "gain": false,
+    "significant": false
+   },
+   "more_personal": {
+    "no_loss": false,
+    "personalization": true,
+    "less_like_bias_list": true,
+    "better_than_shuffled": true
+   },
+   "passes_more_accurate": false,
+   "passes_more_personal": false,
+   "replaced_at_threshold": 0.6862405200433368,
+   "short": {
+    "1": 0.0,
+    "3": 0.0,
+    "5": 0.0
+   }
+  },
+  "soft_20": {
+   "holm_p": 0.38639999999999997,
+   "both_routes": {
+    "short_histories": true,
+    "disliked": true,
+    "stable_at_threshold": true,
+    "enough_windows": true,
+    "no_window_worse": true,
+    "windows_agree": true
+   },
+   "more_accurate": {
+    "gain": false,
+    "significant": false
+   },
+   "more_personal": {
+    "no_loss": true,
+    "personalization": false,
+    "less_like_bias_list": true,
+    "better_than_shuffled": true
+   },
+   "passes_more_accurate": false,
+   "passes_more_personal": false,
+   "replaced_at_threshold": 0.28396330275229353,
+   "short": {
+    "1": 0.005012887965220631,
+    "3": 0.0019105619674160935,
+    "5": 0.0027433676729824324
+   }
+  },
+  "hard_20": {
+   "holm_p": 0.38639999999999997,
+   "both_routes": {
+    "short_histories": true,
+    "disliked": true,
+    "stable_at_threshold": true,
+    "enough_windows": true,
+    "no_window_worse": true,
+    "windows_agree": false
+   },
+   "more_accurate": {
+    "gain": false,
+    "significant": false
+   },
+   "more_personal": {
+    "no_loss": false,
+    "personalization": false,
+    "less_like_bias_list": true,
+    "better_than_shuffled": true
+   },
+   "passes_more_accurate": false,
+   "passes_more_personal": false,
+   "replaced_at_threshold": 0.5081374321880651,
+   "short": {
+    "1": 0.0,
+    "3": 0.0,
+    "5": 0.0
+   }
+  }
+ },
+ "stability": {
+  "favorites": {
+   "2": {
+    "visitors": 2725,
+    "replaced": 0.24653211009174306,
+    "interval": [
+     0.2369769170607449,
+     0.2559204207537834
+    ],
+    "share_unchanged": 0.7635229357798166,
+    "share_3_or_more": 7.339449541284403e-05
+   },
+   "3": {
+    "visitors": 2725,
+    "replaced": 0.19097247706422013,
+    "interval": [
+     0.18282754277524127,
+     0.19890476960000952
+    ],
+    "share_unchanged": 0.8182018348623853,
+    "share_3_or_more": 0.0
+   },
+   "4": {
+    "visitors": 2725,
+    "replaced": 0.16044036697247704,
+    "interval": [
+     0.15346810904059943,
+     0.16736497793913105
+    ],
+    "share_unchanged": 0.8453577981651376,
+    "share_3_or_more": 7.339449541284403e-05
+   },
+   "5": {
+    "visitors": 2725,
+    "replaced": 0.1370275229357798,
+    "interval": [
+     0.13008068963379799,
+     0.14392735680504465
+    ],
+    "share_unchanged": 0.8670091743119266,
+    "share_3_or_more": 0.0
+   },
+   "6": {
+    "visitors": 2548,
+    "replaced": 0.12323390894819462,
+    "interval": [
+     0.11669894992689944,
+     0.12977351910082047
+    ],
+    "share_unchanged": 0.8804552590266876,
+    "share_3_or_more": 0.0
+   },
+   "7": {
+    "visitors": 2370,
+    "replaced": 0.10810126582278479,
+    "interval": [
+     0.10165419928679754,
+     0.11468126645994392
+    ],
+    "share_unchanged": 0.8951054852320676,
+    "share_3_or_more": 0.0
+   },
+   "8": {
+    "visitors": 2204,
+    "replaced": 0.10626134301270415,
+    "interval": [
+     0.09986525602607453,
+     0.11261543103044466
+    ],
+    "share_unchanged": 0.8960980036297641,
+    "share_3_or_more": 0.0
+   },
+   "9": {
+    "visitors": 2003,
+    "replaced": 0.09895157264103842,
+    "interval": [
+     0.09216957605985035,
+     0.10572030247980006
+    ],
+    "share_unchanged": 0.9031452820768847,
+    "share_3_or_more": 0.0
+   },
+   "10": {
+    "visitors": 1846,
+    "replaced": 0.0921993499458288,
+    "interval": [
+     0.08558589975939337,
+     0.0988344273836083
+    ],
+    "share_unchanged": 0.909534127843987,
+    "share_3_or_more": 0.0
+   },
+   "11": {
+    "visitors": 1676,
+    "replaced": 0.08341288782816227,
+    "interval": [
+     0.07686610881088533,
+     0.08998256310671376
+    ],
+    "share_unchanged": 0.9175417661097852,
+    "share_3_or_more": 0.0
+   },
+   "12": {
+    "visitors": 1511,
+    "replaced": 0.07822634017207147,
+    "interval": [
+     0.07174164997656281,
+     0.08486894936205462
+    ],
+    "share_unchanged": 0.9224354731965586,
+    "share_3_or_more": 0.0
+   },
+   "13": {
+    "visitors": 1375,
+    "replaced": 0.07185454545454545,
+    "interval": [
+     0.06555220357324731,
+     0.07817932298851545
+    ],
+    "share_unchanged": 0.928290909090909,
+    "share_3_or_more": 0.0
+   },
+   "14": {
+    "visitors": 1219,
+    "replaced": 0.06644790812141098,
+    "interval": [
+     0.059737969441667836,
+     0.07327231030734607
+    ],
+    "share_unchanged": 0.9345365053322395,
+    "share_3_or_more": 0.0
+   },
+   "15": {
+    "visitors": 1082,
+    "replaced": 0.06857670979667282,
+    "interval": [
+     0.06138609352738552,
+     0.0761290322580645
+    ],
+    "share_unchanged": 0.9317929759704251,
+    "share_3_or_more": 0.0
+   },
+   "16": {
+    "visitors": 951,
+    "replaced": 0.06309148264984225,
+    "interval": [
+     0.05584281282316441,
+     0.07055047703105953
+    ],
+    "share_unchanged": 0.9371188222923239,
+    "share_3_or_more": 0.0
+   },
+   "17": {
+    "visitors": 837,
+    "replaced": 0.05997610513739544,
+    "interval": [
+     0.052152079273601715,
+     0.06808989430471694
+    ],
+    "share_unchanged": 0.94026284348865,
+    "share_3_or_more": 0.0
+   },
+   "18": {
+    "visitors": 749,
+    "replaced": 0.06568758344459277,
+    "interval": [
+     0.05750956408848418,
+     0.07426376440460945
+    ],
+    "share_unchanged": 0.9348464619492657,
+    "share_3_or_more": 0.0
+   },
+   "19": {
+    "visitors": 642,
+    "replaced": 0.05919003115264796,
+    "interval": [
+     0.05032247791247174,
+     0.06827699694966212
+    ],
+    "share_unchanged": 0.940809968847352,
+    "share_3_or_more": 0.0
+   },
+   "20": {
+    "visitors": 553,
+    "replaced": 0.05207956600361662,
+    "interval": [
+     0.04326218193259133,
+     0.06137619631185806
+    ],
+    "share_unchanged": 0.9482820976491863,
+    "share_3_or_more": 0.0
+   },
+   "21": {
+    "visitors": 466,
+    "replaced": 0.058798283261802566,
+    "interval": [
+     0.04892703862660944,
+     0.06982001397949672
+    ],
+    "share_unchanged": 0.9420600858369099,
+    "share_3_or_more": 0.0
+   }
+  },
+  "ratings": {
+   "2": {
+    "visitors": 2725,
+    "replaced": 0.4788256880733944,
+    "interval": [
+     0.46524429173497805,
+     0.4921596359943533
+    ],
+    "share_unchanged": 0.5950825688073395,
+    "share_3_or_more": 0.0077798165137614676
+   },
+   "3": {
+    "visitors": 2725,
+    "replaced": 0.449394495412844,
+    "interval": [
+     0.4368843601753437,
+     0.46214260983537603
+    ],
+    "share_unchanged": 0.616,
+    "share_3_or_more": 0.006385321100917431
+   },
+   "4": {
+    "visitors": 2725,
+    "replaced": 0.41159633027522935,
+    "interval": [
+     0.3995563612088942,
+     0.42361273874128563
+    ],
+    "share_unchanged": 0.6391192660550459,
+    "share_3_or_more": 0.004990825688073394
+   },
+   "5": {
+    "visitors": 2725,
+    "replaced": 0.36667889908256873,
+    "interval": [
+     0.3552337715859014,
+     0.3781470570564718
+    ],
+    "share_unchanged": 0.6717798165137615,
+    "share_3_or_more": 0.003669724770642202
+   },
+   "6": {
+    "visitors": 2548,
+    "replaced": 0.32715855572998426,
+    "interval": [
+     0.3161465429506062,
+     0.3387395514863851
+    ],
+    "share_unchanged": 0.7040816326530612,
+    "share_3_or_more": 0.002354788069073783
+   },
+   "7": {
+    "visitors": 2370,
+    "replaced": 0.2998312236286919,
+    "interval": [
+     0.28941654411764706,
+     0.3105195390026344
+    ],
+    "share_unchanged": 0.7237974683544304,
+    "share_3_or_more": 0.0012658227848101266
+   },
+   "8": {
+    "visitors": 2204,
+    "replaced": 0.2743194192377495,
+    "interval": [
+     0.2634209615753415,
+     0.28516561019332715
+    ],
+    "share_unchanged": 0.7438294010889293,
+    "share_3_or_more": 0.0012704174228675136
+   },
+   "9": {
+    "visitors": 2003,
+    "replaced": 0.256515227159261,
+    "interval": [
+     0.24556679286792352,
+     0.2679602194815355
+    ],
+    "share_unchanged": 0.7585621567648527,
+    "share_3_or_more": 0.0010983524712930605
+   },
+   "10": {
+    "visitors": 1846,
+    "replaced": 0.22286023835319604,
+    "interval": [
+     0.21249292354730143,
+     0.23359120213778273
+    ],
+    "share_unchanged": 0.7867822318526544,
+    "share_3_or_more": 0.0003250270855904659
+   },
+   "11": {
+    "visitors": 1676,
+    "replaced": 0.21658711217183765,
+    "interval": [
+     0.20588235294117643,
+     0.227338258348545
+    ],
+    "share_unchanged": 0.7923627684964201,
+    "share_3_or_more": 0.00035799522673031026
+   },
+   "12": {
+    "visitors": 1511,
+    "replaced": 0.19179351422898738,
+    "interval": [
+     0.1817593469790492,
+     0.20216960206337503
+    ],
+    "share_unchanged": 0.8164129715420252,
+    "share_3_or_more": 0.00026472534745201854
+   },
+   "13": {
+    "visitors": 1375,
+    "replaced": 0.17018181818181813,
+    "interval": [
+     0.16073693623689606,
+     0.18004562813177158
+    ],
+    "share_unchanged": 0.8341818181818181,
+    "share_3_or_more": 0.0002909090909090909
+   },
+   "14": {
+    "visitors": 1219,
+    "replaced": 0.17407711238720258,
+    "interval": [
+     0.16299905819646676,
+     0.18537783628421073
+    ],
+    "share_unchanged": 0.8310090237899918,
+    "share_3_or_more": 0.0
+   },
+   "15": {
+    "visitors": 1082,
+    "replaced": 0.14658040665434377,
+    "interval": [
+     0.13627165650300951,
+     0.15712938426555212
+    ],
+    "share_unchanged": 0.855452865064695,
+    "share_3_or_more": 0.0
+   },
+   "16": {
+    "visitors": 951,
+    "replaced": 0.1419558359621451,
+    "interval": [
+     0.13013055556802214,
+     0.15389226220456279
+    ],
+    "share_unchanged": 0.861198738170347,
+    "share_3_or_more": 0.0
+   },
+   "17": {
+    "visitors": 837,
+    "replaced": 0.1316606929510155,
+    "interval": [
+     0.11981731093108625,
+     0.14392321071816616
+    ],
+    "share_unchanged": 0.8716845878136201,
+    "share_3_or_more": 0.00023894862604540023
+   },
+   "18": {
+    "visitors": 749,
+    "replaced": 0.13137516688918555,
+    "interval": [
+     0.11894824951449096,
+     0.1441393073053625
+    ],
+    "share_unchanged": 0.8702269692923899,
+    "share_3_or_more": 0.0
+   },
+   "19": {
+    "visitors": 642,
+    "replaced": 0.1289719626168224,
+    "interval": [
+     0.11573748018829985,
+     0.14237804878048776
+    ],
+    "share_unchanged": 0.8741433021806854,
+    "share_3_or_more": 0.00031152647975077883
+   },
+   "20": {
+    "visitors": 553,
+    "replaced": 0.11464737793851713,
+    "interval": [
+     0.10190628068348806,
+     0.12782764811490124
+    ],
+    "share_unchanged": 0.8860759493670886,
+    "share_3_or_more": 0.0
+   },
+   "21": {
+    "visitors": 466,
+    "replaced": 0.10686695278969957,
+    "interval": [
+     0.09297520661157023,
+     0.12150818311077524
+    ],
+    "share_unchanged": 0.8939914163090129,
+    "share_3_or_more": 0.0
+   }
+  },
+  "hard_10": {
+   "2": {
+    "visitors": 2725,
+    "replaced": 0.24653211009174306,
+    "interval": [
+     0.2369769170607449,
+     0.2559204207537834
+    ],
+    "share_unchanged": 0.7635229357798166,
+    "share_3_or_more": 7.339449541284403e-05
+   },
+   "3": {
+    "visitors": 2725,
+    "replaced": 0.19097247706422013,
+    "interval": [
+     0.18282754277524127,
+     0.19890476960000952
+    ],
+    "share_unchanged": 0.8182018348623853,
+    "share_3_or_more": 0.0
+   },
+   "4": {
+    "visitors": 2725,
+    "replaced": 0.16044036697247704,
+    "interval": [
+     0.15346810904059943,
+     0.16736497793913105
+    ],
+    "share_unchanged": 0.8453577981651376,
+    "share_3_or_more": 7.339449541284403e-05
+   },
+   "5": {
+    "visitors": 2725,
+    "replaced": 0.1370275229357798,
+    "interval": [
+     0.13008068963379799,
+     0.14392735680504465
+    ],
+    "share_unchanged": 0.8670091743119266,
+    "share_3_or_more": 0.0
+   },
+   "6": {
+    "visitors": 2548,
+    "replaced": 0.12323390894819462,
+    "interval": [
+     0.11669894992689944,
+     0.12977351910082047
+    ],
+    "share_unchanged": 0.8804552590266876,
+    "share_3_or_more": 0.0
+   },
+   "7": {
+    "visitors": 2370,
+    "replaced": 0.10810126582278479,
+    "interval": [
+     0.10165419928679754,
+     0.11468126645994392
+    ],
+    "share_unchanged": 0.8951054852320676,
+    "share_3_or_more": 0.0
+   },
+   "8": {
+    "visitors": 2204,
+    "replaced": 0.10626134301270415,
+    "interval": [
+     0.09986525602607453,
+     0.11261543103044466
+    ],
+    "share_unchanged": 0.8960980036297641,
+    "share_3_or_more": 0.0
+   },
+   "9": {
+    "visitors": 2003,
+    "replaced": 0.09895157264103842,
+    "interval": [
+     0.09216957605985035,
+     0.10572030247980006
+    ],
+    "share_unchanged": 0.9031452820768847,
+    "share_3_or_more": 0.0
+   },
+   "10": {
+    "visitors": 1846,
+    "replaced": 0.6862405200433368,
+    "interval": [
+     0.6636560113251264,
+     0.7092892702934107
+    ],
+    "share_unchanged": 0.4255687973997833,
+    "share_3_or_more": 0.011159263271939328
+   },
+   "11": {
+    "visitors": 1676,
+    "replaced": 0.21658711217183765,
+    "interval": [
+     0.20588235294117643,
+     0.227338258348545
+    ],
+    "share_unchanged": 0.7923627684964201,
+    "share_3_or_more": 0.00035799522673031026
+   },
+   "12": {
+    "visitors": 1511,
+    "replaced": 0.19179351422898738,
+    "interval": [
+     0.1817593469790492,
+     0.20216960206337503
+    ],
+    "share_unchanged": 0.8164129715420252,
+    "share_3_or_more": 0.00026472534745201854
+   },
+   "13": {
+    "visitors": 1375,
+    "replaced": 0.17018181818181813,
+    "interval": [
+     0.16073693623689606,
+     0.18004562813177158
+    ],
+    "share_unchanged": 0.8341818181818181,
+    "share_3_or_more": 0.0002909090909090909
+   },
+   "14": {
+    "visitors": 1219,
+    "replaced": 0.17407711238720258,
+    "interval": [
+     0.16299905819646676,
+     0.18537783628421073
+    ],
+    "share_unchanged": 0.8310090237899918,
+    "share_3_or_more": 0.0
+   },
+   "15": {
+    "visitors": 1082,
+    "replaced": 0.14658040665434377,
+    "interval": [
+     0.13627165650300951,
+     0.15712938426555212
+    ],
+    "share_unchanged": 0.855452865064695,
+    "share_3_or_more": 0.0
+   },
+   "16": {
+    "visitors": 951,
+    "replaced": 0.1419558359621451,
+    "interval": [
+     0.13013055556802214,
+     0.15389226220456279
+    ],
+    "share_unchanged": 0.861198738170347,
+    "share_3_or_more": 0.0
+   },
+   "17": {
+    "visitors": 837,
+    "replaced": 0.1316606929510155,
+    "interval": [
+     0.11981731093108625,
+     0.14392321071816616
+    ],
+    "share_unchanged": 0.8716845878136201,
+    "share_3_or_more": 0.00023894862604540023
+   },
+   "18": {
+    "visitors": 749,
+    "replaced": 0.13137516688918555,
+    "interval": [
+     0.11894824951449096,
+     0.1441393073053625
+    ],
+    "share_unchanged": 0.8702269692923899,
+    "share_3_or_more": 0.0
+   },
+   "19": {
+    "visitors": 642,
+    "replaced": 0.1289719626168224,
+    "interval": [
+     0.11573748018829985,
+     0.14237804878048776
+    ],
+    "share_unchanged": 0.8741433021806854,
+    "share_3_or_more": 0.00031152647975077883
+   },
+   "20": {
+    "visitors": 553,
+    "replaced": 0.11464737793851713,
+    "interval": [
+     0.10190628068348806,
+     0.12782764811490124
+    ],
+    "share_unchanged": 0.8860759493670886,
+    "share_3_or_more": 0.0
+   },
+   "21": {
+    "visitors": 466,
+    "replaced": 0.10686695278969957,
+    "interval": [
+     0.09297520661157023,
+     0.12150818311077524
+    ],
+    "share_unchanged": 0.8939914163090129,
+    "share_3_or_more": 0.0
+   }
+  },
+  "hard_20": {
+   "2": {
+    "visitors": 2725,
+    "replaced": 0.24653211009174306,
+    "interval": [
+     0.2369769170607449,
+     0.2559204207537834
+    ],
+    "share_unchanged": 0.7635229357798166,
+    "share_3_or_more": 7.339449541284403e-05
+   },
+   "3": {
+    "visitors": 2725,
+    "replaced": 0.19097247706422013,
+    "interval": [
+     0.18282754277524127,
+     0.19890476960000952
+    ],
+    "share_unchanged": 0.8182018348623853,
+    "share_3_or_more": 0.0
+   },
+   "4": {
+    "visitors": 2725,
+    "replaced": 0.16044036697247704,
+    "interval": [
+     0.15346810904059943,
+     0.16736497793913105
+    ],
+    "share_unchanged": 0.8453577981651376,
+    "share_3_or_more": 7.339449541284403e-05
+   },
+   "5": {
+    "visitors": 2725,
+    "replaced": 0.1370275229357798,
+    "interval": [
+     0.13008068963379799,
+     0.14392735680504465
+    ],
+    "share_unchanged": 0.8670091743119266,
+    "share_3_or_more": 0.0
+   },
+   "6": {
+    "visitors": 2548,
+    "replaced": 0.12323390894819462,
+    "interval": [
+     0.11669894992689944,
+     0.12977351910082047
+    ],
+    "share_unchanged": 0.8804552590266876,
+    "share_3_or_more": 0.0
+   },
+   "7": {
+    "visitors": 2370,
+    "replaced": 0.10810126582278479,
+    "interval": [
+     0.10165419928679754,
+     0.11468126645994392
+    ],
+    "share_unchanged": 0.8951054852320676,
+    "share_3_or_more": 0.0
+   },
+   "8": {
+    "visitors": 2204,
+    "replaced": 0.10626134301270415,
+    "interval": [
+     0.09986525602607453,
+     0.11261543103044466
+    ],
+    "share_unchanged": 0.8960980036297641,
+    "share_3_or_more": 0.0
+   },
+   "9": {
+    "visitors": 2003,
+    "replaced": 0.09895157264103842,
+    "interval": [
+     0.09216957605985035,
+     0.10572030247980006
+    ],
+    "share_unchanged": 0.9031452820768847,
+    "share_3_or_more": 0.0
+   },
+   "10": {
+    "visitors": 1846,
+    "replaced": 0.0921993499458288,
+    "interval": [
+     0.08558589975939337,
+     0.0988344273836083
+    ],
+    "share_unchanged": 0.909534127843987,
+    "share_3_or_more": 0.0
+   },
+   "11": {
+    "visitors": 1676,
+    "replaced": 0.08341288782816227,
+    "interval": [
+     0.07686610881088533,
+     0.08998256310671376
+    ],
+    "share_unchanged": 0.9175417661097852,
+    "share_3_or_more": 0.0
+   },
+   "12": {
+    "visitors": 1511,
+    "replaced": 0.07822634017207147,
+    "interval": [
+     0.07174164997656281,
+     0.08486894936205462
+    ],
+    "share_unchanged": 0.9224354731965586,
+    "share_3_or_more": 0.0
+   },
+   "13": {
+    "visitors": 1375,
+    "replaced": 0.07185454545454545,
+    "interval": [
+     0.06555220357324731,
+     0.07817932298851545
+    ],
+    "share_unchanged": 0.928290909090909,
+    "share_3_or_more": 0.0
+   },
+   "14": {
+    "visitors": 1219,
+    "replaced": 0.06644790812141098,
+    "interval": [
+     0.059737969441667836,
+     0.07327231030734607
+    ],
+    "share_unchanged": 0.9345365053322395,
+    "share_3_or_more": 0.0
+   },
+   "15": {
+    "visitors": 1082,
+    "replaced": 0.06857670979667282,
+    "interval": [
+     0.06138609352738552,
+     0.0761290322580645
+    ],
+    "share_unchanged": 0.9317929759704251,
+    "share_3_or_more": 0.0
+   },
+   "16": {
+    "visitors": 951,
+    "replaced": 0.06309148264984225,
+    "interval": [
+     0.05584281282316441,
+     0.07055047703105953
+    ],
+    "share_unchanged": 0.9371188222923239,
+    "share_3_or_more": 0.0
+   },
+   "17": {
+    "visitors": 837,
+    "replaced": 0.05997610513739544,
+    "interval": [
+     0.052152079273601715,
+     0.06808989430471694
+    ],
+    "share_unchanged": 0.94026284348865,
+    "share_3_or_more": 0.0
+   },
+   "18": {
+    "visitors": 749,
+    "replaced": 0.06568758344459277,
+    "interval": [
+     0.05750956408848418,
+     0.07426376440460945
+    ],
+    "share_unchanged": 0.9348464619492657,
+    "share_3_or_more": 0.0
+   },
+   "19": {
+    "visitors": 642,
+    "replaced": 0.05919003115264796,
+    "interval": [
+     0.05032247791247174,
+     0.06827699694966212
+    ],
+    "share_unchanged": 0.940809968847352,
+    "share_3_or_more": 0.0
+   },
+   "20": {
+    "visitors": 553,
+    "replaced": 0.5081374321880651,
+    "interval": [
+     0.47236348854397625,
+     0.5451204440504658
+    ],
+    "share_unchanged": 0.5396021699819168,
+    "share_3_or_more": 0.003978300180831827
+   },
+   "21": {
+    "visitors": 466,
+    "replaced": 0.10686695278969957,
+    "interval": [
+     0.09297520661157023,
+     0.12150818311077524
+    ],
+    "share_unchanged": 0.8939914163090129,
+    "share_3_or_more": 0.0
+   }
+  },
+  "soft_20": {
+   "2": {
+    "visitors": 2725,
+    "replaced": 0.28396330275229353,
+    "interval": [
+     0.274500862908008,
+     0.2932990225291747
+    ],
+    "share_unchanged": 0.7273394495412844,
+    "share_3_or_more": 7.339449541284403e-05
+   },
+   "3": {
+    "visitors": 2725,
+    "replaced": 0.233394495412844,
+    "interval": [
+     0.2247897623400365,
+     0.2417009208762811
+    ],
+    "share_unchanged": 0.7779816513761468,
+    "share_3_or_more": 7.339449541284403e-05
+   },
+   "4": {
+    "visitors": 2725,
+    "replaced": 0.20425688073394493,
+    "interval": [
+     0.19655292538428148,
+     0.21210113973998457
+    ],
+    "share_unchanged": 0.8033761467889908,
+    "share_3_or_more": 0.00022018348623853212
+   },
+   "5": {
+    "visitors": 2725,
+    "replaced": 0.18495412844036693,
+    "interval": [
+     0.17743589743589738,
+     0.19254223552460184
+    ],
+    "share_unchanged": 0.8212844036697248,
+    "share_3_or_more": 0.0
+   },
+   "6": {
+    "visitors": 2548,
+    "replaced": 0.1765306122448979,
+    "interval": [
+     0.1689959830528798,
+     0.18420247097411047
+    ],
+    "share_unchanged": 0.8285714285714286,
+    "share_3_or_more": 0.00023547880690737833
+   },
+   "7": {
+    "visitors": 2370,
+    "replaced": 0.1621940928270042,
+    "interval": [
+     0.15433185403544078,
+     0.1701299114546887
+    ],
+    "share_unchanged": 0.8418565400843881,
+    "share_3_or_more": 0.0
+   },
+   "8": {
+    "visitors": 2204,
+    "replaced": 0.16660617059891103,
+    "interval": [
+     0.15868352052579876,
+     0.17474082961801987
+    ],
+    "share_unchanged": 0.8366606170598911,
+    "share_3_or_more": 0.0
+   },
+   "9": {
+    "visitors": 2003,
+    "replaced": 0.15856215676485266,
+    "interval": [
+     0.1505406995235317,
+     0.1666168410563029
+    ],
+    "share_unchanged": 0.8458312531203195,
+    "share_3_or_more": 0.0
+   },
+   "10": {
+    "visitors": 1846,
+    "replaced": 0.14994582881906823,
+    "interval": [
+     0.14201791486152546,
+     0.15805383147307292
+    ],
+    "share_unchanged": 0.8528710725893824,
+    "share_3_or_more": 0.00010834236186348862
+   },
+   "11": {
+    "visitors": 1676,
+    "replaced": 0.14176610978520285,
+    "interval": [
+     0.1334117543799263,
+     0.15024544727217307
+    ],
+    "share_unchanged": 0.8609785202863962,
+    "share_3_or_more": 0.0
+   },
+   "12": {
+    "visitors": 1511,
+    "replaced": 0.13686300463269355,
+    "interval": [
+     0.1281104261886949,
+     0.145631067961165
+    ],
+    "share_unchanged": 0.8649900727994706,
+    "share_3_or_more": 0.0
+   },
+   "13": {
+    "visitors": 1375,
+    "replaced": 0.13890909090909087,
+    "interval": [
+     0.12931658636723106,
+     0.14871804236669098
+    ],
+    "share_unchanged": 0.864,
+    "share_3_or_more": 0.0
+   },
+   "14": {
+    "visitors": 1219,
+    "replaced": 0.12502050861361771,
+    "interval": [
+     0.11572984673148587,
+     0.1343310908287635
+    ],
+    "share_unchanged": 0.8771123872026251,
+    "share_3_or_more": 0.0
+   },
+   "15": {
+    "visitors": 1082,
+    "replaced": 0.13123844731977816,
+    "interval": [
+     0.12098503826801782,
+     0.14146806482364155
+    ],
+    "share_unchanged": 0.8696857670979667,
+    "share_3_or_more": 0.0
+   },
+   "16": {
+    "visitors": 951,
+    "replaced": 0.11987381703470029,
+    "interval": [
+     0.1095827968394086,
+     0.1301456073908303
+    ],
+    "share_unchanged": 0.8830704521556256,
+    "share_3_or_more": 0.0
+   },
+   "17": {
+    "visitors": 837,
+    "replaced": 0.12473118279569889,
+    "interval": [
+     0.1131904049021323,
+     0.136854482239348
+    ],
+    "share_unchanged": 0.877658303464755,
+    "share_3_or_more": 0.0
+   },
+   "18": {
+    "visitors": 749,
+    "replaced": 0.1241655540720961,
+    "interval": [
+     0.11238971467142915,
+     0.13631131729184723
+    ],
+    "share_unchanged": 0.8766355140186916,
+    "share_3_or_more": 0.0
+   },
+   "19": {
+    "visitors": 642,
+    "replaced": 0.12211838006230528,
+    "interval": [
+     0.10906070396467185,
+     0.1353235320403968
+    ],
+    "share_unchanged": 0.8800623052959502,
+    "share_3_or_more": 0.00031152647975077883
+   },
+   "20": {
+    "visitors": 553,
+    "replaced": 0.11609403254972873,
+    "interval": [
+     0.10234234234234232,
+     0.1306931625365926
+    ],
+    "share_unchanged": 0.884629294755877,
+    "share_3_or_more": 0.0
+   },
+   "21": {
+    "visitors": 466,
+    "replaced": 0.10686695278969957,
+    "interval": [
+     0.09297520661157023,
+     0.12150818311077524
+    ],
+    "share_unchanged": 0.8939914163090129,
+    "share_3_or_more": 0.0
+   }
+  }
+ },
+ "by_number_of_favorites": {
+  "ratings": {
+   "3": {
+    "0": {
+     "share": 0.20227522935779815,
+     "visitors": 1163,
+     "difference": 0.02533594437623319,
+     "interval": [
+      0.014435762465451099,
+      0.03668787907339585
+     ]
+    },
+    "1-2": {
+     "share": 0.5765137614678899,
+     "visitors": 2370,
+     "difference": -0.014260029719633667,
+     "interval": [
+      -0.018830559121845915,
+      -0.009821022229051712
+     ]
+    },
+    "more": {
+     "share": 0.22121100917431194,
+     "visitors": 1254,
+     "difference": -0.0033256345096720785,
+     "interval": [
+      -0.007872063658802771,
+      0.001051062502630686
+     ]
+    }
+   },
+   "5": {
+    "0": {
+     "share": 0.11295412844036697,
+     "visitors": 656,
+     "difference": 0.019274833808629092,
+     "interval": [
+      0.001711129034347517,
+      0.03738854738901479
+     ]
+    },
+    "1-2": {
+     "share": 0.3731376146788991,
+     "visitors": 1688,
+     "difference": -0.013176840679548243,
+     "interval": [
+      -0.019954522508549608,
+      -0.006451515170626756
+     ]
+    },
+    "more": {
+     "share": 0.5139082568807339,
+     "visitors": 1920,
+     "difference": -0.0018506592915824734,
+     "interval": [
+      -0.007423818649070468,
+      0.0035563404501502763
+     ]
+    }
+   },
+   "10": {
+    "0": {
+     "share": 0.0429035752979415,
+     "visitors": 142,
+     "difference": 0.011089691087421194,
+     "interval": [
+      -0.03671862229153424,
+      0.060257138023366866
+     ]
+    },
+    "1-2": {
+     "share": 0.17280606717226435,
+     "visitors": 547,
+     "difference": -0.013810401642087718,
+     "interval": [
+      -0.027963467881985973,
+      -0.0004926948261196468
+     ]
+    },
+    "more": {
+     "share": 0.7842903575297941,
+     "visitors": 1598,
+     "difference": -0.0031651288053041312,
+     "interval": [
+      -0.009668443842280638,
+      0.003297411617038401
+     ]
+    }
+   },
+   "20": {
+    "1-2": {
+     "share": 0.0538878842676311,
+     "visitors": 49,
+     "difference": -0.03953257622863344,
+     "interval": [
+      -0.08424443460181472,
+      0.00226308450699328
+     ]
+    },
+    "more": {
+     "share": 0.9352622061482821,
+     "visitors": 525,
+     "difference": -0.0016824836172299094,
+     "interval": [
+      -0.014023105203460414,
+      0.010209474211091696
+     ]
+    }
+   }
+  },
+  "soft_20": {
+   "3": {
+    "0": {
+     "share": 0.20227522935779815,
+     "visitors": 1163,
+     "difference": 0.012150736058332183,
+     "interval": [
+      0.005481204702797911,
+      0.018854061884189845
+     ]
+    },
+    "1-2": {
+     "share": 0.5765137614678899,
+     "visitors": 2370,
+     "difference": -0.0008731192873287865,
+     "interval": [
+      -0.002390946549808756,
+      0.000596270736920331
+     ]
+    },
+    "more": {
+     "share": 0.22121100917431194,
+     "visitors": 1254,
+     "difference": -0.0001982978662082285,
+     "interval": [
+      -0.0017597382617357414,
+      0.001348535691588333
+     ]
+    }
+   },
+   "5": {
+    "0": {
+     "share": 0.11295412844036697,
+     "visitors": 656,
+     "difference": 0.013532028895191735,
+     "interval": [
+      0.0038485863170290525,
+      0.023588053369699345
+     ]
+    },
+    "1-2": {
+     "share": 0.3731376146788991,
+     "visitors": 1688,
+     "difference": -0.0010798370515027965,
+     "interval": [
+      -0.003649944604027695,
+      0.0015508326767677866
+     ]
+    },
+    "more": {
+     "share": 0.5139082568807339,
+     "visitors": 1920,
+     "difference": 0.003148026798704053,
+     "interval": [
+      0.000868319800366857,
+      0.005464248308630295
+     ]
+    }
+   },
+   "10": {
+    "0": {
+     "share": 0.0429035752979415,
+     "visitors": 142,
+     "difference": 0.020704514106477074,
+     "interval": [
+      -0.013904175666554396,
+      0.056578996961501773
+     ]
+    },
+    "1-2": {
+     "share": 0.17280606717226435,
+     "visitors": 547,
+     "difference": -0.002373467086940797,
+     "interval": [
+      -0.010760447485829305,
+      0.0057144848446578
+     ]
+    },
+    "more": {
+     "share": 0.7842903575297941,
+     "visitors": 1598,
+     "difference": 0.005674057378645626,
+     "interval": [
+      0.001578985848741675,
+      0.009745839200599956
+     ]
+    }
+   },
+   "20": {
+    "1-2": {
+     "share": 0.0538878842676311,
+     "visitors": 49,
+     "difference": -0.03953257622863344,
+     "interval": [
+      -0.08424443460181472,
+      0.00226308450699328
+     ]
+    },
+    "more": {
+     "share": 0.9352622061482821,
+     "visitors": 525,
+     "difference": -0.0016824836172299094,
+     "interval": [
+      -0.014023105203460414,
+      0.010209474211091696
+     ]
+    }
+   }
+  }
+ },
+ "few_marked": {
+  "none": {
+   "ratings": {
+    "3": {
+     "ndcg": {
+      "visitors": 2725,
+      "difference": 0.018355446475457383,
+      "interval": [
+       0.012631850930153808,
+       0.02411044363445015
+      ],
+      "p": 0.0002
+     },
+     "recall": {
+      "visitors": 2725,
+      "difference": -0.0017665221628524392,
+      "interval": [
+       -0.007256283528353606,
+       0.0036388539234139994
+      ],
+      "p": 0.5108
+     },
+     "shared": {
+      "visitors": 2725,
+      "difference": -0.1653137614678899,
+      "interval": [
+       -0.16872757990878745,
+       -0.1619100738615892
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.002593899936394542,
+      "interval": [
+       -0.004084820936965225,
+       -0.0011508446171793326
+      ]
+     },
+     "personalization": {
+      "difference": 0.16554444468618557,
+      "interval": [
+       0.1607464932432962,
+       0.17051450575382338
+      ]
+     }
+    },
+    "5": {
+     "ndcg": {
+      "visitors": 2725,
+      "difference": 0.021354360879259154,
+      "interval": [
+       0.014909351611828318,
+       0.027834612700786632
+      ],
+      "p": 0.0002
+     },
+     "recall": {
+      "visitors": 2725,
+      "difference": 0.00012144766548436175,
+      "interval": [
+       -0.006448308073348631,
+       0.0066380244984045765
+      ],
+      "p": 0.9734
+     },
+     "shared": {
+      "visitors": 2725,
+      "difference": -0.1856293577981651,
+      "interval": [
+       -0.1898124536444532,
+       -0.18152817606101954
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.003720158193528722,
+      "interval": [
+       -0.005499028223858991,
+       -0.001936809019700793
+      ]
+     },
+     "personalization": {
+      "difference": 0.13799810617549757,
+      "interval": [
+       0.13336044234529548,
+       0.14286111609432678
+      ]
+     }
+    },
+    "10": {
+     "ndcg": {
+      "visitors": 1846,
+      "difference": 0.021290075538232898,
+      "interval": [
+       0.01290540253806271,
+       0.029934002410470555
+      ],
+      "p": 0.0002
+     },
+     "recall": {
+      "visitors": 1846,
+      "difference": 0.004740119035893683,
+      "interval": [
+       -0.0026951173192776615,
+       0.012277133555794295
+      ],
+      "p": 0.2232
+     },
+     "shared": {
+      "visitors": 1846,
+      "difference": -0.17566630552546045,
+      "interval": [
+       -0.1809607711584676,
+       -0.1706090665365397
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.0035703979344241035,
+      "interval": [
+       -0.0058317909415971925,
+       -0.0014170002722459904
+      ]
+     },
+     "personalization": {
+      "difference": 0.07275330489965137,
+      "interval": [
+       0.06852051366447498,
+       0.07701274018375483
+      ]
+     }
+    },
+    "20": {
+     "ndcg": {
+      "visitors": 553,
+      "difference": 0.029136687195909665,
+      "interval": [
+       0.012475288071154207,
+       0.0458260315214105
+      ],
+      "p": 0.0012
+     },
+     "recall": {
+      "visitors": 553,
+      "difference": 0.0216998191681736,
+      "interval": [
+       0.007230767094793812,
+       0.037133116555757205
+      ],
+      "p": 0.0022
+     },
+     "shared": {
+      "visitors": 553,
+      "difference": -0.13309222423146472,
+      "interval": [
+       -0.1416500883755572,
+       -0.12512802768166087
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.005339674761444944,
+      "interval": [
+       -0.010470418449198644,
+       -0.000414271777806907
+      ]
+     },
+     "personalization": {
+      "difference": 0.024543987851370463,
+      "interval": [
+       0.01965830355490509,
+       0.02975479728801357
+      ]
+     }
+    }
+   },
+   "soft_20": {
+    "3": {
+     "ndcg": {
+      "visitors": 2725,
+      "difference": 0.01388564448949308,
+      "interval": [
+       0.01075440062396844,
+       0.017051328387799124
+      ],
+      "p": 0.0002
+     },
+     "recall": {
+      "visitors": 2725,
+      "difference": 0.0019626831883712615,
+      "interval": [
+       -0.00024003637859784508,
+       0.004096351334247817
+      ],
+      "p": 0.077
+     },
+     "shared": {
+      "visitors": 2725,
+      "difference": -0.03914862385321102,
+      "interval": [
+       -0.04092504702178035,
+       -0.03735752524380351
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.0004194872829179075,
+      "interval": [
+       -0.0008509797448420979,
+       2.2784306810430452e-06
+      ]
+     },
+     "personalization": {
+      "difference": 0.018857512166580825,
+      "interval": [
+       0.017606426659800594,
+       0.020123103279312816
+      ]
+     }
+    },
+    "5": {
+     "ndcg": {
+      "visitors": 2725,
+      "difference": 0.017765122577180603,
+      "interval": [
+       0.014223469240844182,
+       0.021331756774914237
+      ],
+      "p": 0.0002
+     },
+     "recall": {
+      "visitors": 2725,
+      "difference": 0.0039105709784608865,
+      "interval": [
+       0.0008861944810016799,
+       0.00700872696086774
+      ],
+      "p": 0.0154
+     },
+     "shared": {
+      "visitors": 2725,
+      "difference": -0.05304954128440368,
+      "interval": [
+       -0.055286395665867155,
+       -0.05084572759195235
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.001162159775575225,
+      "interval": [
+       -0.0018667894273335125,
+       -0.00048216660504945766
+      ]
+     },
+     "personalization": {
+      "difference": 0.01651826518212607,
+      "interval": [
+       0.015165358429655024,
+       0.017882025035149463
+      ]
+     }
+    },
+    "10": {
+     "ndcg": {
+      "visitors": 1846,
+      "difference": 0.026535489455526765,
+      "interval": [
+       0.020560985035529538,
+       0.03247133080735592
+      ],
+      "p": 0.0002
+     },
+     "recall": {
+      "visitors": 1846,
+      "difference": 0.00819438777185256,
+      "interval": [
+       0.0030780153758823447,
+       0.013412150293861499
+      ],
+      "p": 0.0024
+     },
+     "shared": {
+      "visitors": 1846,
+      "difference": -0.08444203683640303,
+      "interval": [
+       -0.08781125119538753,
+       -0.08122631811443376
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.002154171711955019,
+      "interval": [
+       -0.0036777695979317545,
+       -0.0006661431011335422
+      ]
+     },
+     "personalization": {
+      "difference": 0.016298524197684627,
+      "interval": [
+       0.014243763685226441,
+       0.018356894457133593
+      ]
+     }
+    },
+    "20": {
+     "ndcg": {
+      "visitors": 553,
+      "difference": 0.029136687195909665,
+      "interval": [
+       0.012475288071154207,
+       0.0458260315214105
+      ],
+      "p": 0.0012
+     },
+     "recall": {
+      "visitors": 553,
+      "difference": 0.0216998191681736,
+      "interval": [
+       0.007230767094793812,
+       0.037133116555757205
+      ],
+      "p": 0.0022
+     },
+     "shared": {
+      "visitors": 553,
+      "difference": -0.13309222423146472,
+      "interval": [
+       -0.1416500883755572,
+       -0.12512802768166087
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.005339674761444944,
+      "interval": [
+       -0.010470418449198644,
+       -0.000414271777806907
+      ]
+     },
+     "personalization": {
+      "difference": 0.024543987851370463,
+      "interval": [
+       0.01965830355490509,
+       0.02975479728801357
+      ]
+     }
+    }
+   }
+  },
+  "few": {
+   "ratings": {
+    "3": {
+     "ndcg": {
+      "visitors": 2725,
+      "difference": -0.003718881612321919,
+      "interval": [
+       -0.007418418343926839,
+       -0.00011894099260175294
+      ],
+      "p": 0.0452
+     },
+     "recall": {
+      "visitors": 2725,
+      "difference": -0.007268104372691529,
+      "interval": [
+       -0.011223030022800718,
+       -0.003510805173466912
+      ],
+      "p": 0.0002
+     },
+     "shared": {
+      "visitors": 2725,
+      "difference": -0.07205871559633024,
+      "interval": [
+       -0.07533885803825875,
+       -0.06882554098972625
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.0014966186999258169,
+      "interval": [
+       -0.0027925095340651136,
+       -0.0002776386893477652
+      ]
+     },
+     "personalization": {
+      "difference": 0.0907221363954605,
+      "interval": [
+       0.08629148901493178,
+       0.09532705543238089
+      ]
+     }
+    },
+    "5": {
+     "ndcg": {
+      "visitors": 2725,
+      "difference": -0.004949430669279932,
+      "interval": [
+       -0.009413212221781462,
+       -0.0003932974794656316
+      ],
+      "p": 0.0294
+     },
+     "recall": {
+      "visitors": 2725,
+      "difference": -0.006122991687211869,
+      "interval": [
+       -0.01124067419878492,
+       -0.0012489471266809078
+      ],
+      "p": 0.0154
+     },
+     "shared": {
+      "visitors": 2725,
+      "difference": -0.08462385321100915,
+      "interval": [
+       -0.08859191260941796,
+       -0.08082353704394306
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.0028590697989413286,
+      "interval": [
+       -0.004527591941101833,
+       -0.0012697392379456235
+      ]
+     },
+     "personalization": {
+      "difference": 0.09119850234291182,
+      "interval": [
+       0.08703458772011853,
+       0.095525234047426
+      ]
+     }
+    },
+    "10": {
+     "ndcg": {
+      "visitors": 1846,
+      "difference": -0.004430336554082127,
+      "interval": [
+       -0.010610480865827535,
+       0.0018818375485823132
+      ],
+      "p": 0.1712
+     },
+     "recall": {
+      "visitors": 1846,
+      "difference": 0.0005728934602174049,
+      "interval": [
+       -0.005309868062271694,
+       0.0066304202062160335
+      ],
+      "p": 0.8594
+     },
+     "shared": {
+      "visitors": 1846,
+      "difference": -0.07659804983748644,
+      "interval": [
+       -0.08139302792771705,
+       -0.0719333912237383
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.003185227223073746,
+      "interval": [
+       -0.00535188676651726,
+       -0.0011446988567722929
+      ]
+     },
+     "personalization": {
+      "difference": 0.05691560078090285,
+      "interval": [
+       0.05324547870058409,
+       0.06061769006117968
+      ]
+     }
+    },
+    "20": {
+     "ndcg": {
+      "visitors": 553,
+      "difference": 0.005055691034580502,
+      "interval": [
+       -0.007550040677317436,
+       0.01755691995472999
+      ],
+      "p": 0.4302
+     },
+     "recall": {
+      "visitors": 553,
+      "difference": 0.018300180831826402,
+      "interval": [
+       0.005146846502091973,
+       0.03227887829470108
+      ],
+      "p": 0.0046
+     },
+     "shared": {
+      "visitors": 553,
+      "difference": -0.05164556962025315,
+      "interval": [
+       -0.05995902435279892,
+       -0.04366892691454312
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.0067830380885211955,
+      "interval": [
+       -0.011055887312488561,
+       -0.0028117136821233426
+      ]
+     },
+     "personalization": {
+      "difference": 0.020360037924134988,
+      "interval": [
+       0.015851189320227763,
+       0.025172716838524754
+      ]
+     }
+    }
+   },
+   "soft_20": {
+    "3": {
+     "ndcg": {
+      "visitors": 2725,
+      "difference": 0.002188920555604522,
+      "interval": [
+       0.0005255005573154233,
+       0.0038665832869507174
+      ],
+      "p": 0.0084
+     },
+     "recall": {
+      "visitors": 2725,
+      "difference": -0.0002701325178389399,
+      "interval": [
+       -0.0018177733146538032,
+       0.0011992865459445109
+      ],
+      "p": 0.7174
+     },
+     "shared": {
+      "visitors": 2725,
+      "difference": -0.011067889908256877,
+      "interval": [
+       -0.012193694596015561,
+       -0.009931014221130343
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.00031701166964238914,
+      "interval": [
+       -0.0006815082448005475,
+       2.4564281456945167e-05
+      ]
+     },
+     "personalization": {
+      "difference": 0.006445077180594783,
+      "interval": [
+       0.005110856341659476,
+       0.007787117751366502
+      ]
+     }
+    },
+    "5": {
+     "ndcg": {
+      "visitors": 2725,
+      "difference": 0.002423170825676407,
+      "interval": [
+       0.0004183701029193358,
+       0.0044189340587928025
+      ],
+      "p": 0.0204
+     },
+     "recall": {
+      "visitors": 2725,
+      "difference": 0.0005555529078464856,
+      "interval": [
+       -0.0016269944270317974,
+       0.002733181201984139
+      ],
+      "p": 0.6224
+     },
+     "shared": {
+      "visitors": 2725,
+      "difference": -0.015163302752293573,
+      "interval": [
+       -0.01678733617799451,
+       -0.013572717865312195
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.000588129950834862,
+      "interval": [
+       -0.001237541566844679,
+       3.08319897522046e-05
+      ]
+     },
+     "personalization": {
+      "difference": 0.011441450397262465,
+      "interval": [
+       0.009879917623799875,
+       0.013062810302874364
+      ]
+     }
+    },
+    "10": {
+     "ndcg": {
+      "visitors": 1846,
+      "difference": 0.005475668659814752,
+      "interval": [
+       0.0015463692650058212,
+       0.009390593065653033
+      ],
+      "p": 0.0048
+     },
+     "recall": {
+      "visitors": 1846,
+      "difference": 0.0040555375766643375,
+      "interval": [
+       -0.00015183358726051665,
+       0.008384104930568783
+      ],
+      "p": 0.0574
+     },
+     "shared": {
+      "visitors": 1846,
+      "difference": -0.02578548212351028,
+      "interval": [
+       -0.028810588090323764,
+       -0.022903652907682506
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.002294009414906713,
+      "interval": [
+       -0.0036611343812059383,
+       -0.0010194463087999988
+      ]
+     },
+     "personalization": {
+      "difference": 0.015748432280240365,
+      "interval": [
+       0.013756131928894398,
+       0.01779053505280036
+      ]
+     }
+    },
+    "20": {
+     "ndcg": {
+      "visitors": 553,
+      "difference": 0.005055691034580502,
+      "interval": [
+       -0.007550040677317436,
+       0.01755691995472999
+      ],
+      "p": 0.4302
+     },
+     "recall": {
+      "visitors": 553,
+      "difference": 0.018300180831826402,
+      "interval": [
+       0.005146846502091973,
+       0.03227887829470108
+      ],
+      "p": 0.0046
+     },
+     "shared": {
+      "visitors": 553,
+      "difference": -0.05164556962025315,
+      "interval": [
+       -0.05995902435279892,
+       -0.04366892691454312
+      ],
+      "p": 0.0002
+     },
+     "disliked": {
+      "difference": -0.0067830380885211955,
+      "interval": [
+       -0.011055887312488561,
+       -0.0028117136821233426
+      ]
+     },
+     "personalization": {
+      "difference": 0.020360037924134988,
+      "interval": [
+       0.015851189320227763,
+       0.025172716838524754
+      ]
+     }
+    }
+   }
+  }
+ },
+ "visitors_not_in_first_experiment": {
+  "hard_10": {
+   "visitors": 844,
+   "difference": -0.006924495035342951,
+   "interval": [
+    -0.016248364559788658,
+    0.0021104452908773897
+   ],
+   "p": 0.1398
+  },
+  "soft_20": {
+   "visitors": 844,
+   "difference": 0.0013743218440855577,
+   "interval": [
+    -0.005058500744566747,
+    0.007725853305191462
+   ],
+   "p": 0.6874
+  },
+  "hard_20": {
+   "visitors": 187,
+   "difference": -0.014135616740731181,
+   "interval": [
+    -0.03540613888070379,
+    0.007204033217709625
+   ],
+   "p": 0.1898
+  }
+ }
+}
