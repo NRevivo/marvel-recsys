@@ -46,6 +46,7 @@ entry in `build_models`.
 | `models/gated_hybrid` | Rejected experiment: fixed hybrid and Two-Tower mixed by a gate. Not in `build_models`. |
 | `evaluation/metrics`, `evaluator`, `protocol` | Metrics, the T0 / T1 evaluation, what each model may see. |
 | `evaluation/rolling` | Monthly refits, daily eligibility, clustered errors. |
+| `evaluation/beyond_accuracy` | Personalization, diversity, coverage, novelty and exposure of a set of lists. |
 | `evaluation/hybrid_tuning` | Calibration and weight search on the tuning window. |
 | `export` | Fitted hybrid → model file. Refuses a training cutoff inside the test set. |
 | `serving/artifact`, `serving/scorer` | Model file format and inference for picks. NumPy only, imports nothing else from the project. |
@@ -80,6 +81,7 @@ entry in `build_models`.
 | `plot_gate` | Its figures, from the saved numbers. |
 | `export_model` | Trains the fixed hybrid and writes the model file. |
 | `check_serving_parity` | Inference against the offline hybrid, and fold-in against retraining. |
+| `evaluate_personalization`, `plot_personalization` | Why lists look alike, and the proposed shelves ([PERSONALIZATION.md](PERSONALIZATION.md)). |
 | `benchmark_serving` | Latency, size, loading time and memory of the inference. |
 
 Heavy scripts go through `compute.run_jobs`: one job at a time in its own process, at most 2

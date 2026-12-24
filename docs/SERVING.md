@@ -116,7 +116,8 @@ Not very, with a few picks. The served top 5 shares 78-79% of its titles with th
 without picking anything: about one title in five changes. The gain over that list is
 +0.006 ± 0.006 (1 pick), +0.008 ± 0.006 (3) and +0.014 ± 0.006 (5) NDCG@5. Only the last is more than
 two standard errors from zero. The app should not promise more, and its visible personalization will
-come mostly from the shelf and the explanations.
+come mostly from the shelf and the explanations. [PERSONALIZATION.md](PERSONALIZATION.md) looks at the
+causes.
 
 ## Speed and size
 
