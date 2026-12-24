@@ -1,0 +1,73 @@
+# Beyond-accuracy analysis of the served recommendations (scripts/evaluate_personalization.py).
+# Nothing here is tuned. The personas were written before any of their lists was seen.
+k: 5
+picks: [1, 3, 5]
+bootstrap_resamples: 2000
+seed: 42
+
+# Picks are IMDb ids in the order picked: 1 pick = the first, 3 picks = the first three.
+personas:
+  cosmic_comedy:
+    description: Likes space adventures and jokes
+    picks:
+      - tt2015381  # Guardians of the Galaxy (2014)
+      - tt3501632  # Thor: Ragnarok (2017)
+      - tt3896198  # Guardians of the Galaxy Vol. 2 (2017)
+      - tt0478970  # Ant-Man (2015)
+      - tt4154664  # Captain Marvel (2019)
+  dark_and_violent:
+    description: Likes grounded, bloody antiheroes
+    picks:
+      - tt3315342  # Logan (2017)
+      - tt0330793  # The Punisher (2004)
+      - tt0120611  # Blade (1998)
+      - tt1431045  # Deadpool (2016)
+      - tt0187738  # Blade II (2002)
+  spider_man_fan:
+    description: Watches everything with Spider-Man
+    picks:
+      - tt0316654  # Spider-Man 2 (2004)
+      - tt2250912  # Spider-Man: Homecoming (2017)
+      - tt0145487  # Spider-Man (2002)
+      - tt0948470  # The Amazing Spider-Man (2012)
+      - tt6320628  # Spider-Man: Far From Home (2019)
+  x_men_fan:
+    description: Grew up on the X-Men films
+    picks:
+      - tt0290334  # X2 (2003)
+      - tt1877832  # X-Men: Days of Future Past (2014)
+      - tt1270798  # X-Men: First Class (2011)
+      - tt0120903  # X-Men (2000)
+      - tt1430132  # The Wolverine (2013)
+  spy_thriller:
+    description: Likes the political side of Captain America
+    picks:
+      - tt1843866  # Captain America: The Winter Soldier (2014)
+      - tt3498820  # Captain America: Civil War (2016)
+      - tt3480822  # Black Widow (2021)
+      - tt0458339  # Captain America: The First Avenger (2011)
+      - tt1825683  # Black Panther (2018)
+  family_animation:
+    description: Picks films to watch with children
+    picks:
+      - tt2245084  # Big Hero 6 (2014)
+      - tt4633694  # Spider-Man: Into the Spider-Verse (2018)
+      - tt5095030  # Ant-Man and the Wasp (2018)
+      - tt0486576  # Fantastic Four: Rise of the Silver Surfer (2007)
+      - tt2250912  # Spider-Man: Homecoming (2017)
+  magic_mixed:
+    description: Likes magic; mixes films and series
+    picks:
+      - tt1211837  # Doctor Strange (2016)
+      - tt9140560  # WandaVision (2021)
+      - tt9140554  # Loki (2021)
+      - tt9419884  # Doctor Strange in the Multiverse of Madness (2022)
+      - tt15571732  # Agatha All Along (2024)
+  street_series_only:
+    description: Picks only street-level series
+    picks:
+      - tt3322312  # Daredevil (2015)
+      - tt2357547  # Jessica Jones (2015)
+      - tt5675620  # The Punisher (2017)
+      - tt3322314  # Luke Cage (2016)
+      - tt4230076  # The Defenders (2017)
