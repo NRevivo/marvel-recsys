@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useParams } from 'react-router'
 import { HeroArt } from '../../components/film/HeroArt'
 import { PosterShelf } from '../../components/film/PosterShelf'
-import { LibraryControls } from '../../components/film/TitleActions'
+import { LibraryControls, RatingControl } from '../../components/film/TitleActions'
 import { BackButton } from '../../components/layout/BackButton'
 import { useCatalog } from '../../data/CatalogProvider'
 import { usePageTitle } from '../../hooks/usePageTitle'
@@ -41,6 +41,7 @@ function TitlePage({ film }: { film: Film }) {
             {[film.year, film.runtime, film.genres.join(', ')].filter(Boolean).join(' · ')}
           </p>
           <div className="mt-2 w-full"><LibraryControls film={film} /></div>
+          <RatingControl film={film} />
         </div>
       </section>
 

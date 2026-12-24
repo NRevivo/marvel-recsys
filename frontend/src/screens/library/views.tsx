@@ -1,10 +1,13 @@
-import type { ReactNode } from 'react'
-import { Link } from 'react-router'
+import { useState, type ReactNode } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import { HeroArt } from '../../components/film/HeroArt'
+import { StarRating, StarShape } from '../../components/film/StarRating'
+import { Chip } from '../../components/ui/Chip'
 import { GlassButton } from '../../components/ui/GlassButton'
 import { Icon } from '../../components/ui/Icon'
 import { Poster } from '../../components/ui/Poster'
 import { useCatalog } from '../../data/CatalogProvider'
+import { SORTS, watchedIds, type Library, type Sort, type Stars } from '../../data/library'
 import { useLibrary } from '../../data/LibraryProvider'
 import type { Film } from '../../types'
 import { useShell } from '../Shell'
@@ -33,7 +36,7 @@ export function WatchlistView({ films: [latest, ...rest] }: ViewProps) {
           </h2>
           <p className="m-0 text-[15px] text-white/70">{facts(latest)} · {latest.genres.join(', ')}</p>
           <div className="mt-3 flex flex-wrap gap-2.5">
-            <GlassButton variant="primary" icon="eye" onClick={() => change(latest, 'markWatched')}>Mark as watched</GlassButton>
+            <GlassButton variant="primary" icon="eye" onClick={() => change(latest, 'markWatched', { askRating: true })}>Mark as watched</GlassButton>
             <GlassButton icon="close" aria-label={`Remove ${latest.title} from Watchlist`} onClick={() => change(latest, 'removeFromWatchlist')} />
           </div>
         </div>
@@ -43,7 +46,7 @@ export function WatchlistView({ films: [latest, ...rest] }: ViewProps) {
         <ul className="m-0 grid list-none gap-x-12 p-0 md:grid-cols-2">
           {rest.map((film) => (
             <Row key={film.id} film={film}>
-              <GlassButton variant="quiet" size="sm" className="h-11!" aria-label={`Mark ${film.title} as watched`} onClick={() => change(film, 'markWatched')}>
+              <GlassButton variant="quiet" size="sm" className="h-11!" aria-label={`Mark ${film.title} as watched`} onClick={() => change(film, 'markWatched', { askRating: true })}>
                 Watched
               </GlassButton>
               <RowRemove label={`Remove ${film.title} from Watchlist`} onClick={() => change(film, 'removeFromWatchlist')} />
@@ -55,19 +58,57 @@ export function WatchlistView({ films: [latest, ...rest] }: ViewProps) {
   )
 }
 
-/** How far through Marvel, then the history. The heart is where a watched title becomes a favorite. */
+const SORT_LABEL: Record<Sort, string> = { recent: 'Recently added', 'rating-high': 'Highest rated', 'rating-low': 'Lowest rated' }
+
+/** How far through Marvel, then the history with its stars. The heart makes a watched title a favorite. */
 export function WatchedView({ films }: ViewProps) {
-  const { titles, films: allFilms } = useCatalog()
+  const { byId, titles, films: allFilms } = useCatalog()
+  const { library } = useLibrary()
+  const [params, setParams] = useSearchParams()
+  const sort = SORTS.find((name) => name === params.get('sort')) ?? 'recent'
+  const onlyUnrated = params.get('show') === 'unrated'
+
+  // The order and the filter go by the ratings from when they were chosen. Otherwise a title would
+  // jump away from under the finger that rates it.
+  const [ratings, setRatings] = useState<Library>(library)
+  const choose = (name: 'sort' | 'show', value: string | null) => {
+    setRatings(library)
+    setParams((current) => {
+      const next = new URLSearchParams(current)
+      if (value) next.set(name, value)
+      else next.delete(name)
+      return next
+    }, { replace: true, preventScrollReset: true })
+  }
+
   const seenFilms = films.filter((f) => f.kind === 'film').length
+  const unrated = films.filter((f) => !library[f.id].rating).length
+  const shown = watchedIds(library, sort, ratings)
+    .filter((id) => !onlyUnrated || !(ratings[id] ?? library[id]).rating)
+    .flatMap((id) => byId.get(id) ?? [])
+
   return (
-    <div className="flex flex-col gap-9 md:gap-12">
+    <div className="flex flex-col gap-8 md:gap-11">
       <dl className="m-0 flex flex-wrap gap-x-6 md:gap-x-14">
         <Progress label="Films" seen={seenFilms} total={allFilms.length} />
         <Progress label="Series" seen={films.length - seenFilms} total={titles.length - allFilms.length} />
       </dl>
-      <ul className="m-0 grid list-none grid-cols-3 gap-x-2.5 gap-y-4 p-0 sm:grid-cols-4 md:grid-cols-5 md:gap-x-5 md:gap-y-6 lg:grid-cols-6">
-        {films.map((film) => <WatchedPoster key={film.id} film={film} />)}
-      </ul>
+      <div>
+        <div role="group" aria-label="Sort and filter" className="no-scrollbar -mx-5 mb-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:mb-7 md:flex-wrap md:px-0">
+          {SORTS.map((name) => (
+            <Chip key={name} selected={name === sort} onClick={() => choose('sort', name === 'recent' ? null : name)}>{SORT_LABEL[name]}</Chip>
+          ))}
+          <span aria-hidden="true" className="mx-1 w-px shrink-0 self-stretch bg-white/15" />
+          <Chip selected={onlyUnrated} onClick={() => choose('show', onlyUnrated ? null : 'unrated')}>Not rated yet ({unrated})</Chip>
+        </div>
+        {shown.length > 0 ? (
+          <ul className="m-0 grid list-none grid-cols-3 gap-x-2.5 gap-y-5 p-0 sm:grid-cols-4 md:grid-cols-5 md:gap-x-5 md:gap-y-7 lg:grid-cols-6">
+            {shown.map((film) => <WatchedPoster key={film.id} film={film} />)}
+          </ul>
+        ) : (
+          <p className="mt-12 text-center text-[17px] text-white/70">You have rated everything you've watched.</p>
+        )}
+      </div>
     </div>
   )
 }
@@ -85,14 +126,14 @@ function Progress({ label, seen, total }: { label: string; seen: number; total: 
 }
 
 function WatchedPoster({ film }: { film: Film }) {
-  const { markOf, change } = useLibrary()
+  const { markOf, starsOf, change } = useLibrary()
   const isFavorite = markOf(film.id) === 'favorite'
   return (
     <li className="relative">
-      <Link to={`/title/${film.id}`} aria-label={`${film.title}, ${film.year}`} className="group flex flex-col gap-1.5">
+      <Link to={`/title/${film.id}`} aria-label={`${film.title}, ${film.year}`} className="group block">
         <Poster film={film} className="aspect-[2/3] w-full transition-transform duration-250 ease-apple group-hover:scale-[1.03]" />
-        <span className="truncate text-xs text-white/60 md:text-sm">{film.year} · {film.kind === 'series' ? 'Series' : 'Film'}</span>
       </Link>
+      <QuickRating film={film} stars={starsOf(film.id)} />
       <button
         type="button"
         aria-pressed={isFavorite}
@@ -108,10 +149,45 @@ function WatchedPoster({ film }: { film: Film }) {
   )
 }
 
+/**
+ * Rate without leaving the list. With a mouse, on the stars under the poster. On a touch screen half
+ * a star there would be 10 px wide, so a button opens the large stars at the bottom of the screen.
+ */
+function QuickRating({ film, stars }: { film: Film; stars?: Stars }) {
+  const { rate, openRating } = useLibrary()
+  return (
+    <>
+      <div className="mt-1 hidden h-9 items-center justify-between lg:pointer-fine:flex">
+        <StarRating size="sm" title={film.title} value={stars} onRate={(next) => rate(film, next)} />
+        {stars && (
+          <button
+            type="button"
+            aria-label={`Clear your rating of ${film.title}`}
+            title="Clear rating"
+            onClick={() => rate(film, null)}
+            className="flex h-9 w-6 items-center justify-center rounded-full text-white/60 hover:bg-white/12 hover:text-white"
+          >
+            <Icon name="close" size={13} strokeWidth={2.6} />
+          </button>
+        )}
+      </div>
+      <button
+        type="button"
+        aria-label={stars ? `${film.title}: ${stars} stars. Change` : `Rate ${film.title}`}
+        onClick={() => openRating(film)}
+        className="flex h-11 w-full items-center gap-1.5 rounded-lg px-0.5 text-[15px] font-semibold active:bg-white/10 lg:pointer-fine:hidden"
+      >
+        <StarShape className={`size-[18px] ${stars ? 'text-star' : 'text-white/45'}`} />
+        <span className={stars ? 'tabular-nums' : 'font-medium text-white/70'}>{stars ? stars.toFixed(1) : 'Rate'}</span>
+      </button>
+    </>
+  )
+}
+
 /** Few and large: these are the titles that everything else on the site starts from. */
 export function FavoritesView({ films }: ViewProps) {
   const { neededFavorites } = useShell()
-  const { change } = useLibrary()
+  const { change, starsOf } = useLibrary()
   const left = neededFavorites - films.length
   return (
     <div className="flex flex-col gap-7">
@@ -127,7 +203,17 @@ export function FavoritesView({ films }: ViewProps) {
             <div className="flex items-start justify-between gap-1">
               <div className="flex min-w-0 flex-col">
                 <h2 className="m-0 text-[17px] leading-tight font-semibold tracking-[-0.01em] md:text-xl">{film.title}</h2>
-                <span className="mt-0.5 text-[13px] text-white/60 md:text-[15px]">{film.year}</span>
+                <span className="mt-0.5 flex items-center gap-1 text-[13px] text-white/60 md:text-[15px]">
+                  {film.year}
+                  {starsOf(film.id) && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <StarShape className="size-3.5 text-star" />
+                      <span className="sr-only">Your rating:</span>
+                      <span className="font-semibold text-white tabular-nums">{starsOf(film.id)!.toFixed(1)}</span>
+                    </>
+                  )}
+                </span>
               </div>
               <button
                 type="button"

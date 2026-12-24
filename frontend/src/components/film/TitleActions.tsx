@@ -1,6 +1,7 @@
 import { useLibrary } from '../../data/LibraryProvider'
 import { isWatched, type Action } from '../../data/library'
 import type { Film } from '../../types'
+import { StarRating } from './StarRating'
 import { GlassButton } from '../ui/GlassButton'
 import { Icon, type IconName } from '../ui/Icon'
 
@@ -29,7 +30,7 @@ export function RecommendationActions({ film, align = 'left', size = 'md' }: Tit
       >
         Add to Watchlist
       </GlassButton>
-      <button type="button" className={quiet} onClick={() => change(film, 'markWatched')}>
+      <button type="button" className={quiet} onClick={() => change(film, 'markWatched', { askRating: true })}>
         <Icon name="eye" size={18} /> Mark as watched
       </button>
       <button type="button" className={quiet} onClick={() => change(film, 'markNotInterested')}>
@@ -72,6 +73,28 @@ export function LibraryControls({ film }: { film: Film }) {
         </button>
       )}
     </div>
+  )
+}
+
+/** The visitor's own stars. Apart from the favorite heart: neither changes the other. */
+export function RatingControl({ film }: { film: Film }) {
+  const { markOf, starsOf, rate } = useLibrary()
+  const stars = starsOf(film.id)
+  return (
+    <section className="w-full max-w-[320px]">
+      <div className="flex h-11 items-center justify-between">
+        <h2 className="m-0 text-[17px] font-semibold tracking-[-0.01em]">Your rating</h2>
+        {stars && (
+          <button type="button" onClick={() => rate(film, null)} className="-mr-3 h-11 rounded-full px-3 text-[15px] font-medium text-white/70 hover:bg-white/10 hover:text-white">
+            Clear rating
+          </button>
+        )}
+      </div>
+      <StarRating title={film.title} value={stars} onRate={(next) => rate(film, next)} />
+      <p className="m-0 mt-1.5 text-[13px] leading-snug text-white/70">
+        {isWatched(markOf(film.id)) ? '' : 'Rating it also marks it as watched. '}Ratings don't change your recommendations yet.
+      </p>
+    </section>
   )
 }
 
