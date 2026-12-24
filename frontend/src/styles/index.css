@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
-/* Design tokens. Mirrors the design canvas: near-black, one red accent, liquid glass. */
+/* Design tokens: near-black, ivory for the main action, red only for what you love, liquid glass. */
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
 
   --color-accent: #e62429;
   --color-accent-soft: #ff6b6f; /* accent for small text on black, passes 4.5:1 */
+  --color-ivory: #f6f0e6; /* the main action on a screen */
+  --color-ink: #15110f; /* text on ivory */
+  --color-panel: #242124; /* quick panel and messages, above the page */
   --color-star: #f5ead0; /* ratings: warm white, never the red of the favorite heart */
   --color-surface: #1c1c1e; /* grouped cards on black */
   --color-sheet: #0e0e10;
@@ -34,6 +37,9 @@
   button:disabled {
     cursor: default;
   }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
   :focus-visible {
     outline: 2px solid #fff;
     outline-offset: 2px;
@@ -49,18 +55,6 @@
     inset 0 1px 0 rgb(255 255 255 / 0.38),
     inset 0 -1px 0 rgb(255 255 255 / 0.06),
     inset 0 0 0 0.5px rgb(255 255 255 / 0.2),
-    0 10px 30px rgb(0 0 0 / 0.35);
-}
-
-/* Red-tinted glass for the one primary action on a screen. */
-@utility glass-tint {
-  background: color-mix(in srgb, var(--color-accent) 80%, transparent);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    inset 0 -1px 0 rgb(0 0 0 / 0.1),
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.25),
     0 10px 30px rgb(0 0 0 / 0.35);
 }
 
@@ -104,6 +98,12 @@
   from {
     transform: translateY(16px);
     opacity: 0;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
   }
 }
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router'
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, type RouteObject } from 'react-router'
+import { QuickPanelProvider } from './components/title/QuickPanel'
 import { UndoNotice } from './components/ui/UndoNotice'
 import { CatalogGate } from './screens/CatalogGate'
 import { ExploreScreen } from './screens/explore/ExploreScreen'
@@ -17,11 +18,11 @@ const picker = (screen: ReactNode) => <CatalogGate loading={<PickerSkeleton />}>
 
 function Root() {
   return (
-    <>
+    <QuickPanelProvider>
       <Outlet />
       <UndoNotice />
       <ScrollRestoration getKey={scrollKey} />
-    </>
+    </QuickPanelProvider>
   )
 }
 
@@ -31,7 +32,7 @@ function scrollKey({ key, pathname }: { key: string; pathname: string }) {
 }
 
 /** Every address of the app. */
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     element: <Root />,
     children: [
@@ -52,4 +53,6 @@ export const router = createBrowserRouter([
       },
     ],
   },
-])
+]
+
+export const createRouter = () => createBrowserRouter(routes)

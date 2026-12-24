@@ -11,7 +11,7 @@ export function ForYouSkeleton() {
   return (
     <div aria-busy="true">
       <span role="status" className="sr-only">Loading your films</span>
-      <div className="relative h-[580px] md:h-[680px]">
+      <div className="relative h-[640px] md:h-[680px]">
         <Skeleton className="absolute! inset-0 bg-[#111113]!" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[260px] bg-[linear-gradient(to_bottom,transparent,#000)]" />
         <div className="absolute inset-x-6 bottom-[90px] flex flex-col items-center gap-3 md:inset-x-14 md:bottom-24 md:items-start">
@@ -65,7 +65,7 @@ export function ForYouEmpty() {
   return (
     <CenteredState>
       <StateMessage
-        visual={<GhostPosters icon="eye" />}
+        visual={<GhostPosters icon="check" />}
         title="You've been through everything"
         body="Every title is in your library now. Bring some back from Not interested, or wait for the next release."
         actions={

@@ -30,7 +30,7 @@ export const COLLECTION_TEXT: Record<Collection, CollectionText> = {
     label: 'Watched',
     about: 'Everything you have seen. None of it is recommended again.',
     empty: {
-      icon: 'eye',
+      icon: 'check',
       title: 'What have you already seen?',
       body: 'Mark it once, and your recommendations are only titles that are new to you.',
       actions: [{ label: "Mark what I've seen", to: '/watched/edit', state: FROM_APP }],

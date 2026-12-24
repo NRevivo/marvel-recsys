@@ -7,12 +7,14 @@ interface PickCardProps {
   film: Film
   selected: boolean
   onToggle: () => void
+  /** What picking means here. */
+  kind: 'favorite' | 'watched'
   /** While marking watched titles: a favorite or a rating would be lost, so it cannot be unpicked here. */
   lock?: 'favorite' | 'rated'
 }
 
-/** A poster that can be picked. Selected: white ring and a red check. */
-export function PickCard({ film, selected, onToggle, lock }: PickCardProps) {
+/** A poster that can be picked. Selected: a ring, with a heart for favorites and a check for watched. */
+export function PickCard({ film, selected, onToggle, kind, lock }: PickCardProps) {
   return (
     <button
       type="button"
@@ -29,11 +31,11 @@ export function PickCard({ film, selected, onToggle, lock }: PickCardProps) {
           className={`aspect-[2/3] w-full ${selected ? 'shadow-[0_0_0_2.5px_#000,0_0_0_4.5px_#fff]!' : ''}`}
         />
         {selected ? (
-          <span className="absolute top-2 right-2 flex size-[26px] items-center justify-center rounded-full bg-accent text-white shadow-[0_2px_8px_rgb(0_0_0/0.4)]">
+          <span className={`absolute top-2 right-2 flex size-[26px] items-center justify-center rounded-full ${kind === 'favorite' || lock === 'favorite' ? 'bg-accent text-white' : 'bg-ivory text-ink'} shadow-[0_2px_8px_rgb(0_0_0/0.4)]`}>
             {lock === 'rated' ? (
               <StarShape className="size-[15px]" />
             ) : (
-              <Icon name={lock ? 'heart' : 'check'} filled={lock !== undefined} size={14} strokeWidth={lock ? 2 : 3.2} />
+              <Icon {...(kind === 'favorite' || lock ? { name: 'heart', filled: true, strokeWidth: 2 } : { name: 'check', strokeWidth: 3.2 })} size={14} />
             )}
           </span>
         ) : (

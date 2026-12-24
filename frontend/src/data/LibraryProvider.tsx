@@ -7,12 +7,9 @@ export interface Notice {
   /** New for every message, so that the same words twice still count as a new message. */
   id: number
   text: string
-  /** Missing: nothing changed yet, the visitor only opened the stars. */
-  undo?: Patch
-  /** The message also has this title's stars. */
-  ask?: Film
-  /** It asks for a rating and has no answer yet, so it does not leave by itself. */
-  isWaiting?: boolean
+  undo: Patch
+  /** A title that was just marked as watched where there are no stars: the message offers them. */
+  rate?: Film
 }
 
 interface LibraryContextValue {
@@ -21,13 +18,11 @@ interface LibraryContextValue {
   starsOf: (id: string) => Stars | undefined
   /**
    * quiet: no message, for screens where many titles are marked in a row.
-   * askRating: a title that became watched is also asked about.
+   * offerRating: the message about a title that became watched also offers its stars.
    */
-  change: (film: Film, action: Action, options?: { quiet?: boolean; askRating?: boolean }) => void
+  change: (film: Film, action: Action, options?: { quiet?: boolean; offerRating?: boolean }) => void
   /** A rating also marks the title as watched. null removes the rating. */
   rate: (film: Film, stars: Stars | null) => void
-  /** Opens the title's stars without leaving the page. */
-  openRating: (film: Film) => void
   /** Puts earlier entries back without a message. */
   restore: (patch: Patch) => void
   clear: () => void
@@ -70,24 +65,13 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
     let notices = 0
     const say = (message: Omit<Notice, 'id'>) => setNotice({ id: ++notices, ...message })
     /** Saves one title's change, with a message. */
-    const tell = (film: Film, before: Library, next: Library, asks: boolean) => {
+    const tell = (film: Film, before: Library, next: Library, rate?: Film) => {
       commit(next)
-      const id = ++notices
       const [from, to] = [before[film.id], next[film.id]]
-      setNotice((shown) => {
-        // The stars of this title are open: they stay.
-        const isOpen = shown?.ask?.id === film.id && isWatched(to?.mark)
-        return {
-          id,
-          text: describeChange(film.title, from, to),
-          undo: { [film.id]: from },
-          ask: asks || isOpen ? film : undefined,
-          isWaiting: asks || (isOpen && shown.isWaiting && from?.rating === to?.rating),
-        }
-      })
+      say({ text: describeChange(film.title, from, to), undo: { [film.id]: from }, rate })
     }
     return {
-      change: (film: Film, action: Action, { quiet = false, askRating = false } = {}) => {
+      change: (film: Film, action: Action, { quiet = false, offerRating = false } = {}) => {
         const before = latest.current
         const next = applyAction(before, film.id, action, Date.now())
         if (next === before) return
@@ -95,13 +79,13 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
           commit(next)
           return setNotice(null)
         }
-        tell(film, before, next, askRating && isWatched(next[film.id]?.mark) && !isWatched(before[film.id]?.mark))
+        const isNewlyWatched = isWatched(next[film.id]?.mark) && !isWatched(before[film.id]?.mark)
+        tell(film, before, next, offerRating && isNewlyWatched ? film : undefined)
       },
       rate: (film: Film, stars: Stars | null) => {
         const next = applyRating(latest.current, film.id, stars, Date.now())
-        if (next !== latest.current) tell(film, latest.current, next, false)
+        if (next !== latest.current) tell(film, latest.current, next)
       },
-      openRating: (film: Film) => say({ text: film.title, ask: film, isWaiting: true }),
       restore: (patch: Patch) => {
         commit(applyPatch(latest.current, patch))
         setNotice(null)

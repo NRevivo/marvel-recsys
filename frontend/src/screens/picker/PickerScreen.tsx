@@ -127,6 +127,7 @@ function Picker({ titles, heading, intro, searchLabel, mode, status, isReady }: 
             <PickCard
               key={film.id}
               film={film}
+              kind={mode}
               selected={isChosen(film)}
               lock={mode === 'favorite' ? undefined : markOf(film.id) === 'favorite' ? 'favorite' : starsOf(film.id) && 'rated'}
               onToggle={() => toggle(film)}

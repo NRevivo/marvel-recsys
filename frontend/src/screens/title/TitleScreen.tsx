@@ -2,10 +2,11 @@ import type { ReactNode } from 'react'
 import { useParams } from 'react-router'
 import { HeroArt } from '../../components/film/HeroArt'
 import { PosterShelf } from '../../components/film/PosterShelf'
-import { LibraryControls, RatingControl } from '../../components/film/TitleActions'
+import { TitleBar } from '../../components/title/TitleBar'
 import { BackButton } from '../../components/layout/BackButton'
 import { useCatalog } from '../../data/CatalogProvider'
 import { usePageTitle } from '../../hooks/usePageTitle'
+import { useSteady } from '../../hooks/useSteady'
 import type { Film } from '../../types'
 import { NotFound } from '../NotFound'
 import { useShell } from '../Shell'
@@ -13,17 +14,19 @@ import { useShell } from '../Shell'
 export function TitleScreen() {
   const { id = '' } = useParams()
   const film = useCatalog().byId.get(id)
-  return film ? <TitlePage film={film} /> : <NotFound what="title" />
+  return film ? <TitlePage key={film.id} film={film} /> : <NotFound what="title" />
 }
 
 /** One title: its picture, its place in your library, and why it is recommended when it is. */
 function TitlePage({ film }: { film: Film }) {
   usePageTitle(film.title)
-  const { state, inLibrary } = useShell()
+  const { state, inLibrary, isSettled } = useShell()
   const recommendation = state.status === 'ready' ? state.seen.get(film.id) : undefined
-  const more = state.status === 'ready'
+  const latest = state.status === 'ready'
     ? state.feed.shelves[0]?.items.filter((r) => r.film.id !== film.id && !inLibrary.has(r.film.id)) ?? []
-    : []
+    : undefined
+  // Stays the same while the visitor answers, so a card does not leave from under the finger.
+  const [more = []] = useSteady(latest, isSettled)
 
   return (
     <main className="pb-16 md:pb-24">
@@ -40,8 +43,7 @@ function TitlePage({ film }: { film: Film }) {
           <p className="m-0 text-[15px] text-white/75 md:text-[17px]">
             {[film.year, film.runtime, film.genres.join(', ')].filter(Boolean).join(' · ')}
           </p>
-          <div className="mt-2 w-full"><LibraryControls film={film} /></div>
-          <RatingControl film={film} />
+          <div className="mt-2 w-full"><TitleBar film={film} /></div>
         </div>
       </section>
 

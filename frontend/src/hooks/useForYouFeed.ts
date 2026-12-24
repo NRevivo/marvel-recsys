@@ -21,6 +21,8 @@ export function useForYouFeed(favorites: string[], hidden: string[], isActive: b
   const catalog = useCatalog()
   const [state, setState] = useState<FeedState>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
+  /** The last request that got its answer, or failed. */
+  const [settled, setSettled] = useState<string | null>(null)
 
   // One string per request: the same ids in another order do not ask again.
   const request = useMemo(() => {
@@ -43,6 +45,7 @@ export function useForYouFeed(favorites: string[], hidden: string[], isActive: b
       .then((page) => {
         const feed = toFeed(page, body.picks, catalog)
         shownFor.current = madeFor
+        setSettled(request)
         setState((old) => {
           if (!feed) return { status: 'empty' }
           const earlier = isSame && old.status === 'ready' ? old.seen : []
@@ -52,6 +55,7 @@ export function useForYouFeed(favorites: string[], hidden: string[], isActive: b
       .catch((error: unknown) => {
         if (controller.signal.aborted) return
         console.error(error)
+        setSettled(request)
         if (!isSame) setState({ status: 'error' })
       })
     return () => controller.abort()
@@ -61,7 +65,9 @@ export function useForYouFeed(favorites: string[], hidden: string[], isActive: b
     setState({ status: 'loading' })
     setAttempt((n) => n + 1)
   }, [])
-  return { state, retry }
+  /** False while the page for the latest favorites and library is on its way. */
+  const isSettled = preview !== null || settled === request
+  return { state, retry, isSettled }
 }
 
 const recommendations = (feed: ForYouFeed) =>

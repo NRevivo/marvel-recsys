@@ -4,13 +4,20 @@ import { starsAt, type Stars } from '../../data/library'
 /** Arrow keys pass through many values. The one you stop on is saved, as one change with one Undo. */
 const KEYBOARD_PAUSE_MS = 700
 
+type Size = 'lg' | 'md' | 'sm'
+const SIZE: Record<Size, { star: string; row: string; number: string }> = {
+  lg: { star: 'h-14 w-[42px] px-1', row: '-ml-1 gap-3', number: 'text-[26px]' },
+  md: { star: 'h-11 w-[37px] px-1 md:w-10', row: 'gap-2', number: 'text-[19px]' },
+  sm: { star: 'h-9 w-[22px] px-px', row: '-ml-0.5', number: '' },
+}
+
 interface StarRatingProps {
   title: string
   value: Stars | undefined
   /** null: the rating is removed. */
   onRate: (stars: Stars | null) => void
-  /** lg: five large stars and the number, for fingers. sm: under a poster, for a mouse. */
-  size?: 'lg' | 'sm'
+  /** lg and md: with the number, for fingers. sm: under a poster, for a mouse. */
+  size?: Size
 }
 
 /**
@@ -40,7 +47,7 @@ export function StarRating({ title, value, onRate, size = 'lg' }: StarRatingProp
 
   return (
     // The first star, not its touch area, lines up with the text around it.
-    <div className={`flex items-center ${size === 'lg' ? '-ml-1.5 gap-4' : '-ml-0.5'}`}>
+    <div className={`flex items-center ${SIZE[size].row}`}>
       <div
         // pan-y: the page still scrolls when the finger moves up or down.
         className="relative cursor-pointer touch-pan-y rounded-lg select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white"
@@ -87,8 +94,8 @@ export function StarRating({ title, value, onRate, size = 'lg' }: StarRatingProp
           <StarRow key={saves} size={size} isPopping={saves > 0} className="text-star" />
         </div>
       </div>
-      {size === 'lg' && (
-        <span aria-hidden="true" className={`min-w-[2ch] text-[30px] leading-none font-bold tracking-[-0.03em] tabular-nums ${shown ? 'text-white' : 'text-white/35'}`}>
+      {size !== 'sm' && (size === 'lg' || shown > 0) && (
+        <span aria-hidden="true" className={`min-w-[2ch] ${SIZE[size].number} leading-none font-bold tracking-[-0.03em] tabular-nums ${shown ? 'text-white' : 'text-white/35'}`}>
           {shown ? shown.toFixed(1) : '–'}
         </span>
       )}
@@ -104,13 +111,13 @@ export function StarShape({ className }: { className?: string }) {
   )
 }
 
-function StarRow({ size, isPopping = false, className }: { size: 'lg' | 'sm'; isPopping?: boolean; className: string }) {
+function StarRow({ size, isPopping = false, className }: { size: Size; isPopping?: boolean; className: string }) {
   return (
     <div className={`flex ${className}`}>
       {[0, 1, 2, 3, 4].map((i) => (
         <span
           key={i}
-          className={`${size === 'lg' ? 'h-14 w-[46px] px-1' : 'h-9 w-[22px] px-px xl:w-[26px]'} flex shrink-0 items-center ${isPopping ? 'animate-[star-pop_0.32s_var(--ease-apple)_both]' : ''}`}
+          className={`${SIZE[size].star} flex shrink-0 items-center ${isPopping ? 'animate-[star-pop_0.32s_var(--ease-apple)_both]' : ''}`}
           style={isPopping ? { animationDelay: `${i * 28}ms` } : undefined}
         >
           <StarShape className="w-full" />
