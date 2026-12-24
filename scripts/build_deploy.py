@@ -5,7 +5,7 @@
 The folder holds only what is copied here by name, so raw data, keys and training code cannot
 reach the web by accident:
 
-    web/     the built React app and the images that the catalog names
+    web/     the built React app, the images that the catalog names, the README's screenshots
     server/  the API: recsys.api and recsys.serving, the model file, the title catalog
 
 The model, the catalog and the images are not in git; docs/SETUP.md creates them.
@@ -21,6 +21,7 @@ from recsys.api.app import Settings, load_service
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TARGET = REPO_ROOT / "build" / "vercel"
+SCREENSHOTS = REPO_ROOT / "data" / "screenshots"  # they show film posters, so not in git
 MAX_MEGABYTES = 90  # the free plan refuses an upload over 100
 KINDS = {
     ".css", ".html", ".jpg", ".js", ".json", ".npz", ".png", ".py", ".svg", ".txt",
@@ -104,6 +105,8 @@ def main() -> None:
     build = ["npm", "run", "build", "--", "--outDir", str(TARGET / "web"), "--emptyOutDir"]
     subprocess.run(build, cwd=REPO_ROOT / "frontend", check=True)
     copy_images(TARGET / "web", service.catalog.images, settings.images_dir)
+    if SCREENSHOTS.is_dir():
+        shutil.copytree(SCREENSHOTS, TARGET / "web" / "screenshots", ignore=lambda _, n: skipped(n))
     copy_server(TARGET / "server", settings)
     write_requirements(TARGET / "server" / "requirements.txt")
     shutil.copy(REPO_ROOT / "deploy" / "vercel.json", TARGET)
