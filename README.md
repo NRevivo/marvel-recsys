@@ -23,7 +23,8 @@ picks a few heroes or films and gets recommendations immediately (cold start via
 > framework, popularity, content, bias baseline, item-based CF, matrix factorization in NumPy and
 > PyTorch, hybrid, Two-Tower). Stage 8 has started: the model file and the inference module are
 > ready ([docs/SERVING.md](docs/SERVING.md)), with an API ([docs/API.md](docs/API.md)) in a
-> container ([docs/DOCKER.md](docs/DOCKER.md)); connecting the app is next. The test set has not been scored yet.
+> container ([docs/DOCKER.md](docs/DOCKER.md)); connecting the app is next. The test set has not been scored yet;
+> how it will be is fixed in [docs/FINAL_EVALUATION.md](docs/FINAL_EVALUATION.md).
 
 ## Results (validation set)
 

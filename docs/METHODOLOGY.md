@@ -165,7 +165,8 @@ statistic is (hits of a - hits of b) / liked films.
 - More than 110 settings of the single models were scored on validation, so their validation
   scores are optimistic.
 - The test set will be scored once, after all models are chosen. No test number will change a
-  setting.
+  setting. Metrics, comparisons, success criteria and statistics were fixed in advance:
+  [FINAL_EVALUATION.md](FINAL_EVALUATION.md).
 
 ## 7. Limitations
 
@@ -200,7 +201,8 @@ uv run python scripts/export_model.py                      # model file for serv
 ```
 
 `tune_two_tower.py` also prints the fixed hybrid's score, so it needs `tune_hybrid.py` first. All of
-these use validation or earlier data. Only `evaluate.py --final` reads the test set.
+these use validation or earlier data. Only
+`final_evaluation.py --run-test-once` scores the test set.
 
 Repeating all 38 MF runs on the same machine gave the same epochs and the same NDCG@5 for the 35
 search runs, and the same training loss (to the reported digits) for the 3 learning-rate runs.
