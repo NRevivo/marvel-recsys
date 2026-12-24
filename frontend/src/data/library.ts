@@ -119,26 +119,6 @@ export function idsIn(library: Library, collection: Collection): string[] {
     .map(([id]) => id)
 }
 
-/** How My library can order the watched titles. */
-export const SORTS = ['recent', 'rating-high', 'rating-low'] as const
-export type Sort = (typeof SORTS)[number]
-
-/**
- * Watched ids. By rating: titles without one come last, equal ratings stay latest first.
- * `ratings`: the library whose ratings decide the order, when it is not the current one.
- */
-export function watchedIds(library: Library, sort: Sort, ratings: Library = library): string[] {
-  const ids = idsIn(library, 'watched')
-  if (sort === 'recent') return ids
-  const direction = sort === 'rating-high' ? -1 : 1
-  const place = (id: string) => {
-    const rating = (ratings[id] ?? library[id]).rating
-    return rating ? direction * rating.stars : Infinity
-  }
-  // Array.sort keeps the order of equal places. The difference of two Infinity is not a number.
-  return ids.sort((a, b) => (place(a) === place(b) ? 0 : place(a) - place(b)))
-}
-
 /** What happened, for the message with Undo. */
 export function describeChange(title: string, from: Entry | undefined, to: Entry | undefined): string {
   const [before, after] = [from?.mark, to?.mark]

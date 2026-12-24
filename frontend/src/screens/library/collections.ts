@@ -4,8 +4,8 @@ import type { Collection } from '../../data/library'
 
 interface CollectionText {
   label: string
-  /** One line under the name, when the collection has titles. */
-  about: string
+  /** The other way to fill it, next to the page's title. */
+  edit?: { label: string; to: string; state?: object }
   empty: {
     icon: IconName
     title: string
@@ -18,7 +18,7 @@ interface CollectionText {
 export const COLLECTION_TEXT: Record<Collection, CollectionText> = {
   watchlist: {
     label: 'Watchlist',
-    about: 'Saved for later. Mark one as watched and it moves to Watched.',
+    edit: { label: 'Find titles', to: '/explore' },
     empty: {
       icon: 'bookmark',
       title: 'Nothing waiting yet',
@@ -28,7 +28,7 @@ export const COLLECTION_TEXT: Record<Collection, CollectionText> = {
   },
   watched: {
     label: 'Watched',
-    about: 'Everything you have seen. None of it is recommended again.',
+    edit: { label: 'Mark more titles', to: '/watched/edit', state: FROM_APP },
     empty: {
       icon: 'check',
       title: 'What have you already seen?',
@@ -38,7 +38,7 @@ export const COLLECTION_TEXT: Record<Collection, CollectionText> = {
   },
   favorites: {
     label: 'Favorites',
-    about: 'Your recommendations start here. Watched alone does not change them.',
+    edit: { label: 'Edit favorites', to: '/favorites/edit', state: FROM_APP },
     empty: {
       icon: 'heart',
       title: 'Your favorites lead the way',
@@ -48,7 +48,6 @@ export const COLLECTION_TEXT: Record<Collection, CollectionText> = {
   },
   'not-interested': {
     label: 'Not interested',
-    about: 'Kept off your recommendations. You can still find them in Explore.',
     empty: {
       icon: 'hide',
       title: 'Nothing turned down',

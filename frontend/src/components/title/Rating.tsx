@@ -51,12 +51,12 @@ export function TitleLine({ film }: { film: Film }) {
   const stars = starsOf(film.id)
   if (stars) {
     return (
-      <span className="flex items-center gap-1 font-semibold text-white tabular-nums">
+      <span className="flex min-w-0 items-center gap-1 tabular-nums">
         <StarShape className="size-3.5 shrink-0 text-star" />
-        <span className="sr-only">Your rating: </span>
-        {stars.toFixed(1)}
+        <span className="font-semibold text-white"><span className="sr-only">Your rating: </span>{stars.toFixed(1)}</span>
+        <span className="truncate">· {film.year}</span>
       </span>
     )
   }
-  return <span className="truncate">{isWatched(markOf(film.id)) ? 'Not rated' : `${film.year} · ${film.kind === 'series' ? 'Series' : 'Film'}`}</span>
+  return <span className="truncate">{isWatched(markOf(film.id)) ? `Not rated · ${film.year}` : `${film.year} · ${film.kind === 'series' ? 'Series' : 'Film'}`}</span>
 }

@@ -23,6 +23,7 @@ const paths = {
     </>
   ),
   back: <path d="M15 5l-7 7 7 7" />,
+  down: <path d="M6 9.5l6 6 6-6" />,
   chevron: <path d="M9 5l7 7-7 7" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   /** Two titles with something in common: the idea of the whole app. */

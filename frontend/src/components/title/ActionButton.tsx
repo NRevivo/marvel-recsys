@@ -40,7 +40,7 @@ export function ActionButton({ film, toggle, variant = 'quiet', size = 'md', off
 }
 
 /** The next step for a title in a list, e.g. "Mark as watched" on the Watchlist. */
-export function LeadButton({ film, variant = 'quiet', size = 'sm' }: { film: Film; variant?: 'primary' | 'quiet'; size?: 'sm' | 'md' }) {
+export function LeadButton({ film, variant = 'quiet', size = 'sm' }: { film: Film; variant?: 'primary' | 'quiet'; size?: 'sm' | 'md' | 'bar' }) {
   const lead = leadOf(useLibrary().markOf(film.id))
   if (!lead) return null
   // "Bring back" is a step here, not the state "Not interested".
