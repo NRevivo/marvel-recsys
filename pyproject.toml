@@ -4,10 +4,20 @@ version = "0.1.0"
 description = "Marvel movie recommender: content-based + collaborative filtering, MF and a Two-Tower model, trained on MovieLens-32M."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
+# What the running server needs, and nothing else: this is what the Docker image installs.
 dependencies = [
-    # Stage 0: loading, filtering and exploring MovieLens-32M
-    "pandas>=2.2",
     "numpy>=2.0",
+    "fastapi>=0.168.4",
+    "uvicorn>=0.58.0",
+    # uvicorn uses these two when installed: a faster event loop and HTTP parser
+    "uvloop>=0.24.0",
+    "httptools>=0.9.0",
+]
+
+[dependency-groups]
+# Data, models, training and experiments (stages 0-7)
+training = [
+    "pandas>=2.2",
     "pyarrow>=17",
     "polars>=1.0",
     "duckdb>=1.1",
@@ -19,12 +29,7 @@ dependencies = [
     "pillow>=13.0.0",
     # Stage 5: MF in PyTorch (explicit MSE and BPR)
     "torch>=2.16.0",
-    # Stage 8: the API (src/recsys/api); it needs only these and NumPy
-    "fastapi>=0.168.4",
-    "uvicorn[standard]>=0.58.0",
 ]
-
-[dependency-groups]
 dev = [
     "pytest>=8",
     "ruff>=0.6",
@@ -33,6 +38,10 @@ dev = [
     # FastAPI's test client
     "httpx>=0.29.0",
 ]
+
+[tool.uv]
+# A plain `uv sync` still installs everything. Server only: `uv sync --no-default-groups`.
+default-groups = ["training", "dev"]
 
 [build-system]
 requires = ["hatchling"]
