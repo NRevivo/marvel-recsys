@@ -335,6 +335,12 @@ NDCG@5 in the first table, recall@5 in the second. Window A is in the figures.
 Limits: the fixed hybrid's settings and the Two-Tower's design were chosen on window B. The idea of
 the gate came from validation results by film popularity.
 
+## Star ratings (not in the model)
+
+Real star ratings against favorites only, on simulated visitors: more personal lists (0.457 → 0.607),
+no reliable accuracy gain with 3 to 10 ratings (+0.002 [-0.002, +0.006]), and a gain with 20. The served
+model is unchanged. Full results: [RATINGS.md](RATINGS.md).
+
 ## Limitations
 
 - These are validation results. Scores of the single models are optimistic after more than 110
