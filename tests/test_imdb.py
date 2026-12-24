@@ -10,6 +10,7 @@ from recsys.data.imdb import (
     add_imdb_ratings,
     find_imdb_mismatches,
     load_imdb_ratings,
+    load_imdb_runtimes,
     load_imdb_titles,
 )
 
@@ -19,7 +20,7 @@ IMDB_TITLES_PATH = REPO_ROOT / "data" / "raw" / "imdb" / "title.basics.tsv.gz"
 
 
 @pytest.fixture
-def imdb_titles(tmp_path: Path) -> pd.DataFrame:
+def basics_path(tmp_path: Path) -> Path:
     basics_path = tmp_path / "title.basics.tsv"
     basics_path.write_text(
         "tconst\ttitleType\tprimaryTitle\toriginalTitle\tisAdult\tstartYear\tendYear\t"
@@ -30,7 +31,17 @@ def imdb_titles(tmp_path: Path) -> pd.DataFrame:
         "\t\\N\t\\N\tComedy\n"
         "tt0000001\tshort\tNot wanted\tNot wanted\t0\t1894\t\\N\t1\tShort\n"
     )
+    return basics_path
+
+
+@pytest.fixture
+def imdb_titles(basics_path: Path) -> pd.DataFrame:
     return load_imdb_titles(basics_path, pd.Series([371746, 9140554, 9428488]))
+
+
+def test_runtimes_leave_out_unknown_ones(basics_path: Path):
+    runtimes = load_imdb_runtimes(basics_path, ["tt0371746", "tt9140554"])
+    assert runtimes.to_dict() == {"tt0371746": 126}
 
 
 def make_catalog(rows: list[tuple[str, int, int]]) -> pd.DataFrame:

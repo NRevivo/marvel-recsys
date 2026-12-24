@@ -26,6 +26,8 @@ FROM ${PYTHON}
 # The model this image must contain. The build and the server both stop on any other one.
 ARG MODEL_VERSION=2022-07-01-1de808e2a2
 ARG MODEL_DIR=artifacts/hybrid-2022-07-01
+# app_catalog_no_tmdb.json: the version without anything from TMDB (docs/SETUP.md).
+ARG CATALOG=app_catalog.json
 LABEL org.opencontainers.image.title="marvel-recsys-api" \
       org.opencontainers.image.source="https://github.com/NRevivo/marvel-recsys" \
       recsys.model-version="${MODEL_VERSION}"
@@ -47,7 +49,8 @@ WORKDIR /app
 COPY --from=build /app/.venv .venv
 COPY --from=build /app/src src
 COPY ${MODEL_DIR}/manifest.json ${MODEL_DIR}/arrays.npz model/
-COPY data/processed/app_catalog.json resources/marvel/characters.json catalog/
+COPY data/processed/${CATALOG} catalog/app_catalog.json
+COPY resources/marvel/characters.json catalog/
 USER 10001
 # Load the model and catalog once now: a wrong or damaged file fails the build, not the start.
 RUN ["python", "-c", "from recsys.api.app import Settings, load_service; load_service(Settings.from_environment())"]

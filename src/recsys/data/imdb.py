@@ -7,6 +7,7 @@ can feed popularity and quality signals but not collaborative filtering.
 
 from pathlib import Path
 
+import duckdb
 import pandas as pd
 
 from recsys.data.catalog import imdb_id_to_number
@@ -66,6 +67,18 @@ def load_imdb_titles(path: Path, imdb_numbers: pd.Series) -> pd.DataFrame:
             "imdb_genres": titles["genres"].replace("\\N", ""),
         }
     )
+
+
+def load_imdb_runtimes(path: Path, imdb_ids: list[str]) -> pd.Series:
+    """Minutes per imdb_id from `title.basics.tsv.gz`. Titles without a runtime are left out."""
+    query = """
+        SELECT tconst AS imdb_id, TRY_CAST(runtimeMinutes AS INTEGER) AS minutes
+        FROM read_csv(?, delim = '\t', header = true, quote = '', all_varchar = true)
+        WHERE tconst IN (SELECT UNNEST(?)) AND minutes IS NOT NULL
+    """
+    with duckdb.connect(config={"threads": 2}) as connection:
+        table = connection.execute(query, [str(path), imdb_ids]).df()
+    return table.set_index("imdb_id")["minutes"]
 
 
 def find_imdb_mismatches(

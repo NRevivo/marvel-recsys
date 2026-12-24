@@ -3,7 +3,14 @@ from pathlib import Path
 import pandas as pd
 from PIL import Image
 
-from recsys.data.app_catalog import build_app_catalog, format_runtime, poster_color
+from recsys.data.app_catalog import (
+    CARD_PALETTE,
+    build_app_catalog,
+    details_from_tmdb,
+    details_without_tmdb,
+    format_runtime,
+    poster_color,
+)
 
 
 def test_format_runtime():
@@ -23,8 +30,8 @@ def test_poster_color_is_darkened_average(tmp_path: Path):
     assert poster_color(tmp_path / "missing.jpg") == "#2a2a2e"
 
 
-def test_build_app_catalog_joins_and_sorts_by_votes(tmp_path: Path):
-    catalog = pd.DataFrame(
+def small_catalog() -> pd.DataFrame:
+    return pd.DataFrame(
         {
             "imdb_id": ["tt1", "tt2"],
             "kind": ["film", "series"],
@@ -34,17 +41,22 @@ def test_build_app_catalog_joins_and_sorts_by_votes(tmp_path: Path):
             "imdb_votes": [10, 500],
         }
     )
+
+
+STYLE = pd.DataFrame({"imdb_id": ["tt1"], "dark_tone": [3]})
+
+
+def test_build_app_catalog_joins_and_sorts_by_votes(tmp_path: Path):
     artwork = pd.DataFrame(
         {
             "imdb_id": ["tt1", "tt2"],
+            "kind": ["film", "series"],
             "overview": ["A film.", None],
             "runtime_minutes": pd.array([95, None], dtype="Int64"),
             "seasons": pd.array([None, 2], dtype="Int64"),
         }
     )
-    style = pd.DataFrame({"imdb_id": ["tt1"], "dark_tone": [3]})
-
-    records = build_app_catalog(catalog, artwork, style, tmp_path)
+    records = build_app_catalog(small_catalog(), STYLE, details_from_tmdb(artwork, tmp_path))
 
     assert [r["id"] for r in records] == ["tt2", "tt1"]  # more votes first
     show, film = records
@@ -53,3 +65,14 @@ def test_build_app_catalog_joins_and_sorts_by_votes(tmp_path: Path):
     assert film["runtime"] == "1h 35m" and film["genres"] == ["Action", "Comedy"]
     assert film["tone"] == 1.0
     assert film["posterUrl"] == "/artwork/posters/tt1.jpg"
+
+
+def test_catalog_without_tmdb_has_no_description_image_or_poster_color():
+    details = details_without_tmdb(small_catalog(), pd.Series({"tt1": 95}))
+    show, film = build_app_catalog(small_catalog(), STYLE, details)
+
+    assert film["runtime"] == "1h 35m" and show["runtime"] == "Series"
+    assert film["genres"] == ["Action", "Comedy"] and film["tone"] == 1.0
+    for record in (show, film):
+        assert record["blurb"] == "" and record["color"] in CARD_PALETTE
+        assert "posterUrl" not in record and "backdropUrl" not in record

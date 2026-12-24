@@ -8,6 +8,7 @@
 !artifacts/*/manifest.json
 !artifacts/*/arrays.npz
 !data/processed/app_catalog.json
+!data/processed/app_catalog_no_tmdb.json
 !resources/marvel/characters.json
 **/__pycache__
 **/.DS_Store

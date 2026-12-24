@@ -1,10 +1,11 @@
 """The catalog as the React app needs it: one record per title, in the shape of `Film` in
-frontend/src/types.ts.
+src/recsys/api/schemas.py.
 
-Joins three tables on imdb_id: the built catalog (title, year, kind, IMDb genres and votes),
-the TMDB artwork table (overview, runtime, seasons) and the hand-made style scores (dark tone).
-The card color is the poster's average color, darkened, so the fallback card and the
-loading state match the artwork.
+Two versions, because TMDB's terms may not allow its content in this app (docs/SETUP.md):
+- with TMDB: descriptions, runtimes, season counts, posters, and card colors taken from the
+  posters (average color, darkened, so the card matches the artwork that loads over it);
+- without TMDB: runtimes from IMDb and card colors from our own palette.
+Title, year and dark tone are ours; genres and the order by votes are from IMDb.
 """
 
 from pathlib import Path
@@ -15,6 +16,11 @@ from PIL import Image
 
 DARK_TONE_MAX = 3  # style_scores.csv uses 0..3
 CARD_DARKNESS = 0.45  # keep fallback cards dark, like the hand-picked placeholder colors
+# Dark enough for white text; used when there are no posters to take a color from.
+CARD_PALETTE = (
+    "#5c1a1f", "#1d2f55", "#24452f", "#4a2a5e", "#5e3a16",
+    "#16464d", "#5a2340", "#33383f", "#4b4417", "#2b2a5c", "#613022",
+)  # fmt: skip
 
 
 def format_runtime(kind: str, runtime_minutes: float | None, seasons: float | None) -> str:
@@ -39,34 +45,57 @@ def poster_color(poster_path: Path) -> str:
     return f"#{r:02x}{g:02x}{b:02x}"
 
 
-def build_app_catalog(
-    catalog: pd.DataFrame, artwork: pd.DataFrame, style: pd.DataFrame, images_dir: Path
-) -> list[dict]:
-    """One dict per title, most-voted first (so familiar titles lead the onboarding grid)."""
-    merged = catalog.merge(
-        artwork[["imdb_id", "overview", "runtime_minutes", "seasons"]],
-        on="imdb_id",
-        how="left",
-        validate="one_to_one",
-    ).merge(style[["imdb_id", "dark_tone"]], on="imdb_id", how="left", validate="one_to_one")
-    merged = merged.sort_values("imdb_votes", ascending=False, kind="stable")
+def details_from_tmdb(artwork: pd.DataFrame, images_dir: Path) -> dict[str, dict]:
+    """The fields of each title that come from TMDB: texts, runtimes, images and their colors."""
+    return {
+        row.imdb_id: {
+            "runtime": format_runtime(row.kind, row.runtime_minutes, row.seasons),
+            "color": poster_color(images_dir / "posters" / f"{row.imdb_id}.jpg"),
+            "blurb": row.overview if isinstance(row.overview, str) else "",
+            "posterUrl": f"/artwork/posters/{row.imdb_id}.jpg",
+            "backdropUrl": f"/artwork/backdrops/{row.imdb_id}.jpg",
+        }
+        for row in artwork.itertuples(index=False)
+    }
 
-    records = []
-    for row in merged.itertuples(index=False):
-        records.append(
-            {
-                "id": row.imdb_id,
-                "imdbId": row.imdb_id,
-                "kind": row.kind,
-                "title": row.title,
-                "year": int(row.year),
-                "runtime": format_runtime(row.kind, row.runtime_minutes, row.seasons),
-                "genres": [g for g in (row.imdb_genres or "").split(",") if g],
-                "tone": 0.5 if pd.isna(row.dark_tone) else round(row.dark_tone / DARK_TONE_MAX, 2),
-                "color": poster_color(images_dir / "posters" / f"{row.imdb_id}.jpg"),
-                "blurb": row.overview if isinstance(row.overview, str) else "",
-                "posterUrl": f"/artwork/posters/{row.imdb_id}.jpg",
-                "backdropUrl": f"/artwork/backdrops/{row.imdb_id}.jpg",
-            }
-        )
-    return records
+
+def details_without_tmdb(catalog: pd.DataFrame, runtimes: pd.Series) -> dict[str, dict]:
+    """The same fields with nothing from TMDB: runtimes from IMDb, colors from our palette.
+
+    `runtimes` is minutes per imdb_id. A series gets no season count, and no title has a
+    description or image; the app then shows its color cards.
+    """
+    return {
+        row.imdb_id: {
+            "runtime": format_runtime(row.kind, runtimes.get(row.imdb_id), None),
+            "color": CARD_PALETTE[int(row.imdb_id.removeprefix("tt")) % len(CARD_PALETTE)],
+            "blurb": "",
+        }
+        for row in catalog.itertuples(index=False)
+    }
+
+
+def build_app_catalog(
+    catalog: pd.DataFrame, style: pd.DataFrame, details: dict[str, dict]
+) -> list[dict]:
+    """One dict per title, most-voted first (so familiar titles lead the onboarding grid).
+
+    `details` comes from one of the two functions above.
+    """
+    merged = catalog.merge(
+        style[["imdb_id", "dark_tone"]], on="imdb_id", how="left", validate="one_to_one"
+    )
+    merged = merged.sort_values("imdb_votes", ascending=False, kind="stable")
+    return [
+        {
+            "id": row.imdb_id,
+            "imdbId": row.imdb_id,
+            "kind": row.kind,
+            "title": row.title,
+            "year": int(row.year),
+            "genres": [g for g in (row.imdb_genres or "").split(",") if g],
+            "tone": 0.5 if pd.isna(row.dark_tone) else round(row.dark_tone / DARK_TONE_MAX, 2),
+            **details[row.imdb_id],
+        }
+        for row in merged.itertuples(index=False)
+    ]
