@@ -27,7 +27,7 @@ Preview a For you state (the catalog still comes from the API): `?state=loading`
 | `/favorites/edit`, `/watched/edit` | Mark many titles at once |
 | `/welcome` | First visit |
 
-In production the server must answer every one of these with `index.html`.
+In production the server must answer every one of these with `index.html` ([docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md)).
 
 ## The library
 

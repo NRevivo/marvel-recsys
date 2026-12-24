@@ -32,6 +32,7 @@
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Code map, modules and scripts. |
 | [SERVING.md](SERVING.md) | Model file, scoring a new visitor without retraining, parity with research, speed. |
 | [API.md](API.md), [DOCKER.md](DOCKER.md) | The server and its container. |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | The folder for the web host: what is in it, routing, checks. |
 | [Frontend](../frontend/README.md) | The React app. |
 
 ## Run it yourself

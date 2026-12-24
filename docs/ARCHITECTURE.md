@@ -94,6 +94,7 @@ entry in `build_models`.
 | `evaluate_personalization`, `plot_personalization` | Why lists look alike, and the proposed shelves ([PERSONALIZATION.md](PERSONALIZATION.md)). |
 | `benchmark_serving` | Latency, size, loading time and memory of the inference. |
 | `benchmark_api` | HTTP latency, and every returned page against the inference module. |
+| `build_deploy` | Builds the folder for the web host ([DEPLOYMENT.md](DEPLOYMENT.md)). Uploads nothing. |
 | `benchmark_container` | Checks and measurements of the Docker image ([DOCKER.md](DOCKER.md)). |
 
 Heavy scripts go through `compute.run_jobs`: one job at a time in its own process, at most 2
