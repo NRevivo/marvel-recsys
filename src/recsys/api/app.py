@@ -51,6 +51,10 @@ class Settings:
     characters_path: Path = REPO_ROOT / "resources" / "marvel" / "characters.json"
     images_dir: Path = REPO_ROOT / "data" / "images"
 
+    # Titles the app never shows, though the model knows them. Leaving them out here keeps the
+    # model and its reported results as they are.
+    hidden_titles: tuple[str, ...] = ("tt2245084",)  # Big Hero 6
+
     # The server refuses to start with any other model. None: any valid model.
     model_version: str | None = None
     # Web addresses that may call the API from a browser, when the app is on another address.
@@ -60,14 +64,15 @@ class Settings:
     def from_environment(cls) -> "Settings":
         """RECSYS_ARTIFACT_DIR, RECSYS_CATALOG_PATH, ... override the defaults.
 
-        An empty variable counts as not set. RECSYS_CORS_ORIGINS is separated by commas.
+        An empty variable counts as not set. RECSYS_CORS_ORIGINS and
+        RECSYS_HIDDEN_TITLES are separated by commas.
         """
         given = {}
         for name in cls.__dataclass_fields__:
             value = os.environ.get(f"RECSYS_{name.upper()}", "").strip()
             if not value:
                 continue
-            if name == "cors_origins":
+            if name in ("cors_origins", "hidden_titles"):
                 given[name] = tuple(o.strip().rstrip("/") for o in value.split(",") if o.strip())
             else:
                 given[name] = value if name == "model_version" else Path(value)
@@ -80,6 +85,7 @@ class Service:
 
     pages: PageBuilder
     catalog: Catalog
+    hidden: tuple[str, ...]  # ids of the model that are not in the catalog
     manifest: dict
 
 
@@ -88,8 +94,11 @@ def load_service(settings: Settings) -> Service:
     version = artifact.manifest["model_version"]
     if settings.model_version not in (None, version):
         raise RuntimeError(f"Expected model {settings.model_version}, found {version}")
-    catalog = load_catalog(settings.catalog_path, settings.characters_path, artifact.title_ids)
-    return Service(PageBuilder(HybridScorer(artifact)), catalog, artifact.manifest)
+    hidden = tuple(t for t in artifact.title_ids if t in settings.hidden_titles)
+    catalog = load_catalog(
+        settings.catalog_path, settings.characters_path, artifact.title_ids, hidden
+    )
+    return Service(PageBuilder(HybridScorer(artifact)), catalog, hidden, artifact.manifest)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -136,7 +145,7 @@ def _add_routes(app: FastAPI, settings: Settings) -> None:
             status="ok",
             model_version=manifest["model_version"],
             training_cutoff=manifest["training"]["cutoff"],
-            titles=len(manifest["titles"]),
+            titles=len(service().catalog.films),
             rated_titles=manifest["training"]["num_rated_titles"],
         )
 
@@ -171,7 +180,10 @@ def _add_routes(app: FastAPI, settings: Settings) -> None:
     async def recommendations(request: schemas.PicksRequest) -> schemas.RecommendationsResponse:
         """The "For you" page: a hero and up to four shelves. No title appears twice."""
         s = service()
-        page = s.pages.build(request.picks, request.hidden, request.shelf_size)
+        # To a visitor, a title that the app does not show does not exist.
+        if unknown := sorted(set(request.picks + request.hidden) & set(s.hidden)):
+            raise UnknownTitleError(unknown)
+        page = s.pages.build(request.picks, [*request.hidden, *s.hidden], request.shelf_size)
 
         def show(item: PageItem) -> schemas.RecommendedTitle:
             return _recommended_title(item, s.catalog)

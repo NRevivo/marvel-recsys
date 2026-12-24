@@ -38,6 +38,7 @@ MAX_DIFFERENCE = 1e-12  # in a score between 0 and 1
 START_LIMIT = 30  # seconds
 JSON = {"Content-Type": "application/json"}
 PICKS_PATH = f"{PREFIX}/recommendations/from-picks"
+HIDDEN = Settings().hidden_titles
 
 
 def start_server(port: int) -> tuple[subprocess.Popen, float]:
@@ -105,7 +106,7 @@ def check_page(page: dict, picks: list[str], scorer: HybridScorer) -> float:
     On the same computer the difference is 0. Another processor or math library may round the
     last digit differently.
     """
-    ranked = scorer.recommend(picks, k=1000).ranked
+    ranked = scorer.recommend(picks, k=1000, hidden=HIDDEN).ranked
     items = [page["hero"], *(item for s in page["sections"] for item in s["items"])]
     shown = [item["film"]["id"] for item in items]
     if len(shown) != len(set(shown)) or set(shown) & set(picks):
@@ -123,15 +124,19 @@ def check_page(page: dict, picks: list[str], scorer: HybridScorer) -> float:
 
 
 def load_visitors(scorer: HybridScorer) -> dict[int, list[list[str]]]:
-    """Number of picks -> the picks of every simulated visitor, as IMDb ids."""
+    """Number of picks -> the picks of every simulated visitor, as IMDb ids.
+
+    Visitors who picked a title that the app does not show are left out: it cannot be picked.
+    """
     imdb = {t["movie_id"]: t["imdb_id"] for t in scorer.artifact.manifest["titles"]}
     data = make_picks_data()
     # The table also holds the real training users: take only the simulated visitors.
     films = data.table.groupby("user_id")["movie_id"].agg(list)
-    return {
+    everyone = {
         n: [[imdb[m] for m in films[data.pseudo_ids[user, n]]] for user in data.users]
         for n in (1, 3, 5)
     }
+    return {n: [p for p in picks if not set(p) & set(HIDDEN)] for n, picks in everyone.items()}
 
 
 def request_bodies(visitors: dict[int, list[list[str]]], picks: int, count: int) -> list[bytes]:

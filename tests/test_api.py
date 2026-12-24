@@ -175,6 +175,18 @@ def test_bad_searches(client, params):
     assert client.get("/api/v1/movies/search", params=params).status_code == 422
 
 
+def test_a_hidden_title_appears_nowhere(settings):
+    with TestClient(create_app(replace(settings, hidden_titles=(title_id(0),)))) as client:
+        texts = [client.get(f"/api/v1/{path}").text for path in ("catalog", "heroes")]
+        texts.append(post(client, picks=ids(1, 3), shelfSize=10).text)
+        assert client.get("/health").json()["titles"] == TITLES - 1
+        assert client.get(f"/artwork/posters/{title_id(0)}.jpg").status_code == 404
+        for body in ({"picks": ids(0, 1)}, {"picks": ids(1), "hidden": ids(0)}):
+            assert post(client, **body).json()["error"]["code"] == "unknown_title"
+    assert all(title_id(1) in text and title_id(0) not in text for text in texts[:2])
+    assert title_id(0) not in texts[2]
+
+
 def test_heroes_keep_lead_and_major_roles_only(client):
     assert client.get("/api/v1/heroes").json()["items"] == [
         {"id": "even", "name": "Even", "kind": "character",
@@ -266,7 +278,7 @@ REAL = Settings()
 def test_the_real_model_serves_an_x_men_fan():
     with TestClient(create_app(REAL)) as client:
         body = post(client, picks=["tt0290334", "tt1877832", "tt1270798"]).json()
-        assert len(client.get("/api/v1/catalog").json()["items"]) == 118
+        assert len(client.get("/api/v1/catalog").json()["items"]) == 117  # without Big Hero 6
     assert body["hero"]["film"]["title"] == "Logan"
     assert body["hero"]["explanation"]["sharedCharacters"]
     assert [s["id"] for s in body["sections"]] == [

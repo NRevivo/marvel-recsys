@@ -3,6 +3,7 @@
 import json
 import re
 import unicodedata
+from collections.abc import Collection
 from pathlib import Path
 
 from recsys.serving.page import character_id
@@ -17,7 +18,7 @@ class Catalog:
         self.by_id = {film["id"]: film for film in films}
         # The export without TMDB gives no title an image (scripts/export_app_catalog.py).
         self.uses_tmdb = any("posterUrl" in film for film in films)
-        self.heroes = _heroes(characters)
+        self.heroes = _heroes(characters, set(self.by_id))
         self._search_index = [
             (film, (words := _words(f"{film['title']} {film['year']}")), "".join(words))
             for film in films
@@ -51,8 +52,13 @@ class Catalog:
         return round(sum(tones) / len(tones), 2) if tones else None
 
 
-def load_catalog(catalog_path: Path, characters_path: Path, title_ids: list[str]) -> Catalog:
-    """Fails at startup, with the cause, when the files and the model do not belong together."""
+def load_catalog(
+    catalog_path: Path, characters_path: Path, title_ids: list[str], hidden: Collection[str] = ()
+) -> Catalog:
+    """The catalog without the `hidden` titles.
+
+    Fails at startup, with the cause, when the files and the model do not belong together.
+    """
     try:
         films = json.loads(Path(catalog_path).read_text())
         characters = json.loads(Path(characters_path).read_text())["characters"]
@@ -60,20 +66,18 @@ def load_catalog(catalog_path: Path, characters_path: Path, title_ids: list[str]
         raise RuntimeError(
             f"Cannot read {error.filename}. Create the catalog with scripts/export_app_catalog.py"
         ) from error
-    catalog = Catalog(films, characters)
-    if set(catalog.by_id) != set(title_ids):
-        different = sorted(set(catalog.by_id) ^ set(title_ids))
+    if different := sorted({film["id"] for film in films} ^ set(title_ids)):
         raise RuntimeError(f"The catalog and the model have different titles: {different[:5]}")
-    return catalog
+    return Catalog([film for film in films if film["id"] not in hidden], characters)
 
 
-def _heroes(characters: list[dict]) -> list[dict]:
+def _heroes(characters: list[dict], shown: set[str]) -> list[dict]:
     heroes = []
     for entry in characters:
         titles = [
             {"id": t["imdb_id"], "role": t["role"]}
             for t in entry["titles"]
-            if t["role"] in HERO_ROLES
+            if t["role"] in HERO_ROLES and t["imdb_id"] in shown
         ]
         if entry["kind"] in HERO_KINDS and titles:
             hero = {"id": character_id(entry["name"]), "name": entry["name"], "titles": titles}
