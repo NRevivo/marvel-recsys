@@ -15,6 +15,37 @@ The titles come from the API. Start it first with `docker compose up` in the mai
 
 Preview a For you state (the catalog still comes from the API): `?state=loading`, `?state=error`, `?state=empty`, `?state=ready`.
 
+## Addresses
+
+| Address | Screen |
+|---|---|
+| `/` | For you |
+| `/explore?q=&kind=&genre=` | Explore; search and filters live in the address |
+| `/library/watchlist`, `watched`, `favorites`, `not-interested` | My library |
+| `/title/:id` | One title, by IMDb id |
+| `/profile` | Counts, preferences, data credits, clear the library |
+| `/favorites/edit`, `/watched/edit` | Mark many titles at once |
+| `/welcome` | First visit |
+
+In production the server must answer every one of these with `index.html`.
+
+## The library
+
+A title has one mark or none: `watchlist`, `watched`, `favorite` or `notInterested`. One mark means two
+collections can never contradict each other. A favorite is a watched title that you love, so the Watched
+list also shows favorites.
+
+| Action | Result |
+|---|---|
+| Add to Favorites | favorite, so also watched; leaves the Watchlist |
+| Mark as watched | watched; leaves the Watchlist |
+| Remove from Favorites | watched |
+| Not interested | leaves every other collection |
+
+Every action returns the earlier entries, and Undo puts exactly those back. The library is saved in
+`localStorage` under `library`. The keys of the first version (`picks`, `liked`, `dismissed`) are moved into it
+once, and deleted only after the new entry was read back.
+
 ## Structure
 
 ```
@@ -26,37 +57,32 @@ src/
   types.ts                Film, Recommendation, Taste, Shelf, ForYouFeed, FeedState
   data/
     CatalogProvider.tsx   loads the catalog once; useCatalog() gives it to the screens
+    LibraryProvider.tsx   useLibrary(): marks, actions, Undo; follows other tabs
+    library.ts            the rules of the library, without React
+    libraryStorage.ts     saving, loading and moving the old keys
     catalog.ts            films, series and lookup by id
     feed.ts               the API's page as hero, top pick and shelves
     reasons.ts            the API's facts as sentences
   hooks/
-    useForYouFeed.ts      loading / error / empty / ready + retry; quiet refresh after an answer
-    useStoredState.ts     picks and answers kept in localStorage
+    useForYouFeed.ts      loading / error / empty / ready + retry; quiet refresh after an action
+    usePageTitle.ts, useImageFallback.ts
   components/
-    ui/                   building blocks with no app knowledge
-      Icon, GlassButton, Chip, Poster, PosterStack, ToneMeter, SectionHeader,
-      PageTitle, SearchField, Skeleton, StateMessage, Sheet, ListGroup
-    layout/               navigation shared by mobile and desktop
-      navigation.ts (tabs), TabBar (mobile), TopNav (desktop), MobileHeader
-    film/                 film-specific pieces
-      HeroArt, Hero, FilmActions, PosterShelf, FilmGrid, TasteCard, TopPickCard,
-      DetailSheet, SearchNoResults
+    ui/                   building blocks: buttons, chips, posters, lists, messages, UndoNotice
+    layout/               TabBar (mobile), TopNav (desktop), MobileHeader, BackButton
+    film/                 Hero, shelves, grid, TitleActions (every library button), MarkBadge
   screens/
-    IntroScreen           works before the catalog is loaded
+    WelcomeScreen         works before the catalog is loaded
     CatalogGate           placeholder or error until the catalog is loaded
-    onboarding/           OnboardingScreen, PickCard
-    MainScreen            tabs, shared detail sheet, profile sheet, the For you feed
-    for-you/              ForYouScreen, ForYouStates (skeleton, error, empty)
-    browse/               BrowseScreen: search and genre filter over the catalog
-    my-picks/             MyPicksScreen: films you're in for, and your starting picks
-    ProfileSheet          your taste, counts, edit picks, bring back skipped, reset
-  App.tsx                 screen flow and saved state: intro → onboarding → main
+    Shell                 navigation and the For you feed, shared by the screens below
+    for-you/ explore/ library/ title/ ProfileScreen NotFound
+    picker/               choose favorites, mark what you have seen
+  App.tsx                 the addresses
 ```
 
 Rules the code follows:
 
-- One button component (`GlassButton`), one chip (`Chip`), one sheet (`Sheet`) and one icon set (`Icon`) for the whole app.
+- One button component (`GlassButton`), one chip (`Chip`) and one icon set (`Icon`) for the whole app.
 - Liquid glass only over content (hero, posters). Red-tinted glass only for the primary action.
 - Types: after a change in the API, run `uv run python scripts/export_openapi.py` in the main folder and `npm run api:types` here. `npm run api:check` tells whether the types match `openapi.json`.
 - Artwork: the API serves it. `Poster` and `HeroArt` show the color card when a title has no image or it fails to load (`hooks/useImageFallback.ts`). The TMDB credit in Profile > Data appears only when the catalog has TMDB content.
-- No ranking in the frontend. The order comes from the API; only the sentences are written here, from the API's facts. After an answer, the next hero follows the API's own rule until the new page arrives.
+- No ranking in the frontend. The order comes from the API; only the sentences are written here, from the API's facts. After an action, the next hero follows the API's own rule until the new page arrives.

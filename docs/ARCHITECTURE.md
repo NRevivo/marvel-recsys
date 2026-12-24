@@ -96,10 +96,11 @@ renamed, so an interrupted job is never mistaken for a finished one.
 
 ## Frontend (`frontend/`)
 
-React, TypeScript and Tailwind, without a router or state library. The types in `src/api/schema.d.ts`
+React, TypeScript, Tailwind and React Router, without a state library. The types in `src/api/schema.d.ts`
 are generated from the API, `src/api/client.ts` is the only file that calls it, and the catalog is
 loaded once when the app opens. `src/data/feed.ts` and `reasons.ts` turn the API's page into shelves
-and sentences. The models do all the ranking. When a title has no image, a colored card is shown. See
+and sentences. The visitor's library (Watchlist, Watched, Favorites, Not interested) stays in the browser:
+`src/data/library.ts` holds its rules, one mark per title. The models do all the ranking. When a title has no image, a colored card is shown. See
 [frontend/README.md](../frontend/README.md).
 
 ## Tests

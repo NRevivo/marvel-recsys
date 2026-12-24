@@ -30,7 +30,7 @@ training data and in every reported result, so no result had to be computed agai
 
 ## The page
 
-Request: `picks` (up to 50, may be empty), `hidden` ("not for me", never returned, does not change the
+Request: `picks` (up to 118, may be empty; accuracy was measured with 1, 3 and 5), `hidden` ("not for me", never returned, does not change the
 scores) and `shelfSize` (1-10, default 5).
 
 | Place | Section | Titles | Order |
@@ -138,8 +138,9 @@ server answers 0.6 seconds after it starts and uses 84 MB. A page is about
 - `/catalog` is the app's only source of titles. `usesTmdb` tells it whether to show the TMDB credit.
 - A title without artwork has no `posterUrl` key, as the optional type expects.
 - The app asks for `shelfSize` 6. The first title of `because_you_liked` becomes the "Top pick".
-- "I'm in" and "Not for me" are both sent as `hidden`: neither changes the scores. After an answer the
-  title leaves at once and the page is asked for again in the background.
+- Only Favorites are sent as `picks`. Watched, Watchlist and Not interested are sent as `hidden`: they take
+  titles off the page and do not change the scores. After an action the title leaves at once and the page is
+  asked for again in the background.
 - `frontend/src/data/reasons.ts` turns the explanation into text. It says only what the facts say.
 - CORS is off unless `RECSYS_CORS_ORIGINS` lists the app's address. In development Vite forwards `/api` and
   `/artwork` (`frontend/vite.config.ts`); for production see [DOCKER.md](DOCKER.md#before-deploying-nothing-is-deployed-yet).
