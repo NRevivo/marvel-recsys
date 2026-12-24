@@ -96,11 +96,12 @@ src/
     useForYouFeed.ts      loading / error / empty / ready + retry; quiet refresh after an action
     useListing.ts         a list with its search and filters in the address
     useSteady.ts          keeps the page on screen still until the visitor moves on
+    useTitleDetails.ts    main characters and related titles of one title
     usePageTitle.ts, useImageFallback.ts
   components/
     ui/                   building blocks: buttons, chips, posters, lists, messages, UndoNotice
     layout/               TabBar (mobile), TopNav (desktop), MobileHeader, BackButton
-    film/                 Hero, shelves, StarRating, Backdrop
+    film/                 Hero, PosterShelf, CharacterShelf, StarRating, Backdrop
     title/                every library control: TitleBar, TitleCard, TitleGrid, ListTools, QuickPanel
   screens/
     WelcomeScreen         works before the catalog is loaded

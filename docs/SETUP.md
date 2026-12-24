@@ -38,6 +38,7 @@ In this order; each step reads the files of the one before.
 | `uv run python scripts/build_catalog.py` | `data/processed/catalog.parquet`: 82 films, 36 series | 18 s |
 | `uv run python scripts/build_ratings.py` | `data/processed/marvel_ratings.parquet`: 696,185 ratings | 3 s |
 | `uv run python scripts/fetch_artwork.py` | `data/processed/artwork.parquet`, `data/images/`: 236 images | 3 min |
+| `uv run python scripts/fetch_cast.py` | `data/processed/credits.json`, `data/images/portraits/`: 591 photos | 1.5 min |
 | `uv run python scripts/export_app_catalog.py` | `data/processed/app_catalog.json`: 118 titles | 2 s |
 | `uv run python scripts/export_model.py` | `artifacts/hybrid-2022-07-01/` | 2.5 min |
 
@@ -47,7 +48,7 @@ scores the test set; the model is trained on ratings from before it.
 
 ### Without TMDB
 
-`uv run python scripts/export_app_catalog.py --without-tmdb` (5 s) replaces both TMDB steps and needs no
+`uv run python scripts/export_app_catalog.py --without-tmdb` (5 s) replaces the three TMDB steps and needs no
 key. It writes `data/processed/app_catalog_no_tmdb.json`: runtimes come from IMDb, card colors from our own
 palette, and there are no images, descriptions or season counts. The app then shows its color cards and
 leaves out the TMDB credit. To use it:

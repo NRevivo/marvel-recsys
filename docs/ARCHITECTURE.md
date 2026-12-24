@@ -36,8 +36,9 @@ entry in `build_models`.
 | `data/catalog`, `data/imdb` | Curated lists → one table, joined by IMDb id. The build stops if an id does not match IMDb's title list. |
 | `data/ratings`, `data/split` | Marvel ratings out of MovieLens (DuckDB), activity rules, global time split. |
 | `data/release_dates` | Release dates from TMDB, checked against Wikidata. |
-| `data/artwork`, `data/app_catalog` | Posters and the catalog file for the app. |
+| `data/artwork`, `data/cast`, `data/app_catalog` | Posters, main characters and the catalog file for the app. |
 | `features/content` | One vector per title: style, genres and characters, each block scaled to unit length. |
+| `features/related` | Titles close to one title, for its page. Not used by the recommender. |
 | `models/popularity`, `bias`, `content`, `item_knn` | Baselines. |
 | `models/mf` | Matrix factorization in NumPy, SGD and ALS. |
 | `models/torch_mf` | Matrix factorization in PyTorch, MSE and BPR. |
@@ -72,7 +73,7 @@ entry in `build_models`.
 | Script | What it does |
 |---|---|
 | `build_catalog`, `build_ratings`, `build_release_dates` | Prepare the data. |
-| `fetch_artwork`, `export_app_catalog` | Prepare the app's artwork and catalog. |
+| `fetch_artwork`, `fetch_cast`, `export_app_catalog` | Prepare the app's artwork, cast and catalog. |
 | `show_neighbors` | Nearest titles by content, a sanity check. |
 | `run_experiments` | Trains the predefined MF and Two-Tower experiments and compares them with `reports/reference/`. |
 | `tune_hybrid` | Fits calibration and weights. |

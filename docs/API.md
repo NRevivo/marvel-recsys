@@ -17,7 +17,8 @@ uv run uvicorn recsys.api.app:app                 # http://127.0.0.1:8000/docs
 | `GET /api/v1/catalog` | All 117 titles that the app shows, most-voted first |
 | `GET /api/v1/movies/search?q=&kind=&limit=` | Search by title; no match is an empty list |
 | `GET /api/v1/heroes` | 119 characters with the titles they lead or have a major role in |
-| `GET /artwork/{posters,backdrops}/{id}.jpg` | The images behind `posterUrl` and `backdropUrl` |
+| `GET /api/v1/titles/{id}` | For the page of one title: its main characters and up to 6 related titles |
+| `GET /artwork/{posters,backdrops,portraits}/{id}.jpg` | The images behind `posterUrl`, `backdropUrl` and `portraitUrl` |
 | `GET /health` | Model version, training cutoff and catalog size |
 
 All ids are IMDb ids. The server keeps no visitors and no sessions: the picks come with every request.
@@ -27,6 +28,12 @@ the model have different titles, the server does not start.
 The model knows one more title, Big Hero 6, which the app does not show (`hidden_titles` in
 `src/recsys/api/app.py`). It is never returned, and as a pick it is an unknown title. It stays in the
 training data and in every reported result, so no result had to be computed again.
+
+**Related titles are not recommendations.** They are the same for every visitor and are computed when the
+catalog is exported (`features/related`): 80% shared characters, 20% style and genres, titles that share a
+character first. These weights are a judgment and were not measured, because ratings say who liked
+what, not which films belong together. `basis: "style"` means that no other title shares a character with this
+one; the app then calls the shelf "Similar in style". The model and its scores are not involved.
 
 ## The page
 

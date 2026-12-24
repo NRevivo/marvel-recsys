@@ -336,6 +336,7 @@ backdrops, which are downloaded locally and never committed. Put a TMDB key in `
 
 ```bash
 uv run python scripts/fetch_artwork.py        # posters and details -> data/
+uv run python scripts/fetch_cast.py           # main characters and portraits -> data/
 uv run python scripts/export_app_catalog.py   # the catalog the API serves
 ```
 
