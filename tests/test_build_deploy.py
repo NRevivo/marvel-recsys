@@ -42,9 +42,10 @@ with TestClient(main.app) as client:
     status = client.post("/api/v1/recommendations/from-picks", json=picks).status_code
 print(recsys.__file__, len(titles), status, "torch" in sys.modules, "pandas" in sys.modules)
 """
-    return subprocess.run(
-        [sys.executable, "-c", code], cwd=folder, capture_output=True, text=True, timeout=60
-    )
+    # -B: no saved bytecode. A test edits main.py between two starts, and Python would not notice a
+    # change of the same length within the same second.
+    command = [sys.executable, "-B", "-c", code]
+    return subprocess.run(command, cwd=folder, capture_output=True, text=True, timeout=60)
 
 
 def test_the_server_folder_runs_alone(script, server):
