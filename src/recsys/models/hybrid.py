@@ -68,6 +68,12 @@ class HybridWeights:
         return replace(self, item_prior=0.0, user_prior=0.0)
 
 
+def z_scores(scores: np.ndarray, rated: np.ndarray) -> np.ndarray:
+    """One user's scores with mean 0 and deviation 1 over the films that have ratings."""
+    spread = scores[rated].std()
+    return (scores - scores[rated].mean()) / (spread if spread > 0 else 1.0)
+
+
 class HybridComponents:
     """The four fitted models, asked for one user's normalized scores over the same films.
 
@@ -110,9 +116,7 @@ class HybridComponents:
 
     def normalize(self, scores: np.ndarray) -> np.ndarray:
         """z-scores; mean and std come from films with training ratings only."""
-        rated = scores[self.item_counts > 0]
-        spread = rated.std()
-        return (scores - rated.mean()) / (spread if spread > 0 else 1.0)
+        return z_scores(scores, self.item_counts > 0)
 
     def normalized_scores(self, user_id: int) -> dict[str, np.ndarray | None]:
         """Component -> z-scores over `movie_ids`. None = no opinion about this user.
