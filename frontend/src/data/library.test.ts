@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { applyAction, applyPatch, applyRating, describeChange, idsIn, nextMark, starsAt, watchedIds, type Action, type Entry, type Library, type Mark } from './library'
+import { applyAction, applyPatch, applyRating, describeChange, idsIn, nextMark, starsAt, type Action, type Entry, type Library, type Mark } from './library'
 
 const MARKS: (Mark | undefined)[] = [undefined, 'watchlist', 'watched', 'favorite', 'notInterested']
 const on = (mark: Mark | undefined): Library => (mark ? { a: { mark, at: 1 } } : {})
@@ -100,20 +100,6 @@ test('a title that leaves Watched loses its rating, and undo brings both back', 
   expect(applyPatch(gone, { a: library.a })).toEqual(library)
 })
 
-test('order by rating: titles without one last, equal ratings latest first', () => {
-  const library: Library = {
-    old4: { mark: 'watched', at: 1, rating: { stars: 4, at: 1 } },
-    none1: { mark: 'favorite', at: 2 },
-    low: { mark: 'favorite', at: 3, rating: { stars: 0.5, at: 1 } },
-    new4: { mark: 'watched', at: 4, rating: { stars: 4, at: 1 } },
-    none2: { mark: 'watched', at: 5 },
-    later: { mark: 'watchlist', at: 6 },
-  }
-  expect(watchedIds(library, 'recent')).toEqual(['none2', 'new4', 'low', 'none1', 'old4'])
-  expect(watchedIds(library, 'rating-high')).toEqual(['new4', 'old4', 'low', 'none2', 'none1'])
-  expect(watchedIds(library, 'rating-low')).toEqual(['low', 'new4', 'old4', 'none2', 'none1'])
-})
-
 test('the message says everything that changed', () => {
   const say = (from: Entry | undefined, to: Entry | undefined) => describeChange('X2', from, to)
   expect(say(entry('watchlist'), entry('watched'))).toBe('X2 moved to Watched')
@@ -128,16 +114,6 @@ test('the message says everything that changed', () => {
   expect(say(entry('favorite'), entry('favorite', 3))).toBe('X2 rated 3')
   expect(say(entry('watched', 3), entry('watched', 4.5))).toBe('X2: 3 changed to 4.5 stars')
   expect(say(entry('favorite', 3), entry('favorite'))).toBe('Rating removed. X2 stays in Favorites')
-})
-
-test('rating in a sorted list keeps the order it was sorted in', () => {
-  const chosen: Library = {
-    a: { mark: 'watched', at: 1, rating: { stars: 5, at: 1 } },
-    b: { mark: 'watched', at: 2, rating: { stars: 2, at: 1 } },
-  }
-  const now = applyRating(chosen, 'a', 0.5, 9)
-  expect(watchedIds(now, 'rating-high', chosen)).toEqual(['a', 'b'])
-  expect(watchedIds(now, 'rating-high')).toEqual(['b', 'a'])
 })
 
 test('a place on the row of stars', () => {

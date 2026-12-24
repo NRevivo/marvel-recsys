@@ -227,3 +227,68 @@ test('the panel closes with Escape and gives the focus back to its button', asyn
   expect(screen.queryByRole('dialog')).toBeNull()
   expect(document.activeElement).toBe(button)
 })
+
+// ------------------------------------------------------------------ My library, Explore, search
+const cards = () => within(screen.getByRole('main')).queryAllByRole('article').map((card) => within(card).getByRole('link').textContent)
+const rated = (stars: number) => ({ mark: 'watched' as const, rating: { stars: stars as 5, at: 1 } })
+
+test('the library searches, filters and sorts, and keeps it in the address', async () => {
+  const { user, router } = await open('/library/watched', { Echo: rated(2), Golf: rated(5), Hotel: { mark: 'watched' } })
+  await waitFor(() => expect(cards()).toHaveLength(6))
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Sort by' }), 'Highest rated')
+  expect(cards().slice(0, 2)).toEqual(['Golf', 'Echo'])
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Show' }), 'unrated')
+  expect(cards()).not.toContain('Golf')
+  expect(router.state.location.search).toBe('?sort=rating-high&show=unrated')
+  await user.click(screen.getByRole('button', { name: 'Show all' }))
+  await user.type(screen.getByRole('searchbox', { name: 'Search Watched' }), 'ech')
+  expect(cards()).toEqual(['Echo'])
+  expect(screen.getByText('1 title for “ech”')).toBeTruthy()
+})
+
+test('a search with no result in the library leads to all titles', async () => {
+  const { user } = await open('/library/watchlist', { Echo: { mark: 'watchlist' } })
+  await user.type(await screen.findByRole('searchbox'), 'india')
+  await user.click(screen.getByRole('link', { name: /Search all of Marvel/ }))
+  await waitFor(() => expect(cards()).toEqual(['India']))
+})
+
+test('a rated title stays in "Not rated yet" until the list is chosen again', async () => {
+  const { user } = await open('/library/watched?show=unrated', { Echo: { mark: 'watched' } })
+  await user.click(await screen.findByRole('button', { name: 'Echo: Watched. Change' }))
+  const slider = within(screen.getByRole('dialog')).getByRole('slider')
+  fireEvent.change(slider, { target: { value: '4' } })
+  fireEvent.keyDown(slider, { key: 'Enter' })
+  expect(saved()[id('Echo')].rating?.stars).toBe(4)
+  await user.click(screen.getByRole('button', { name: 'Close' }))
+  expect(cards()).toContain('Echo')
+})
+
+test('Hide watched leaves out what was seen', async () => {
+  const { user } = await open('/explore', { Echo: { mark: 'watched' }, Golf: { mark: 'watchlist' } })
+  await user.click(await screen.findByRole('button', { name: 'Hide watched' }))
+  expect(cards()).toEqual(['Delta', 'Foxtrot', 'Golf', 'Hotel', 'India'])
+})
+
+test('fast typing keeps every letter', async () => {
+  await open('/explore')
+  const field = (await screen.findByRole('searchbox')) as HTMLInputElement
+  field.focus()
+  // No pause between the letters: the address has not caught up yet.
+  for (const text of ['e', 'ec', 'ech']) {
+    fireEvent.change(field, { target: { value: text } })
+    expect(field.value).toBe(text)
+  }
+  await waitFor(() => expect(cards()).toEqual(['Echo']))
+  // Leaving the field in other ways: its text follows the list.
+  fireEvent.click(screen.getByRole('button', { name: 'Show all' }))
+  fireEvent.blur(field)
+  await waitFor(() => expect(field.value).toBe(''))
+})
+
+test('when filters hide the match, the search does not claim that the title is missing', async () => {
+  const { user } = await open('/explore?q=echo&show=unwatched', { Echo: { mark: 'watched' } })
+  expect(await screen.findByText('No titles match these filters')).toBeTruthy()
+  await user.click(screen.getByRole('button', { name: 'Hide watched' }))
+  expect(cards()).toEqual(['Echo'])
+})
