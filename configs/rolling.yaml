@@ -9,6 +9,10 @@ step_months: 1
 windows:
   validation: {start: "2021-07-01", end: "2022-07-01"}
   tuning: {start: "2018-07-01", end: "2019-07-01"}
+  # Used only by the gated hybrid (configs/experiments/gated_hybrid.yaml), also inside the
+  # training data: the year before tuning, and the two years after it.
+  gate_selection: {start: "2017-07-01", end: "2018-07-01"}
+  gate_regression: {start: "2019-07-01", end: "2021-07-01"}
 
 # The main protocol drops films with < 50 ratings from the history (removes none there). Here it
 # would erase exactly the few early ratings of a new film, so every rating counts.

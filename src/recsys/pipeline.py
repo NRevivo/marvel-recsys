@@ -218,7 +218,7 @@ def build_models(
 def rolling_steps(
     ratings: pd.DataFrame, release_dates: pd.Series, window: str, only: int | None = None
 ) -> list[RollingStep]:
-    """Steps of the "validation" or "tuning" window of configs/rolling.yaml.
+    """Steps of one window of configs/rolling.yaml, such as "validation" or "tuning".
 
     `only`: build just that step (a job that fits one month does not need the other 11).
     """

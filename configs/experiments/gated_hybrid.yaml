@@ -1,0 +1,45 @@
+# Gated hybrid: fixed hybrid + Two-Tower (2026-12-24). Every rule here was written before the
+# first run and is not changed after it.
+#   uv run python scripts/evaluate_gate.py
+#
+#   P = (1 - g) P_fixed_hybrid + g P_two_tower,   g = g_max * trust(n_u, c_u) * trust(n_i, c_i)
+#   trust(n, c) = 0 if n = 0, else n / (n + c)
+#
+# So c = 0 switches a count off (trust is 1 for any n > 0), 0/0 never happens, and a film or a
+# user with no ratings always gets the fixed hybrid.
+
+grid:                       # 37 different gates (g_max 0 is the fixed hybrid, whatever c is)
+  g_max: [0.0, 0.25, 0.5, 0.75, 1.0]
+  c_u: [0, 20, 50]
+  c_i: [0, 500, 2000]
+
+# From simple to complex. A = the best gate of every form on the selection window; chosen = the
+# first form whose best gate is within one clustered standard error of the best of all.
+forms: [fixed, constant, user, item, both]
+
+windows:                    # dates in configs/rolling.yaml
+  selection: gate_selection     # A: Two-Tower calibration curve and choice of the gate
+  confirmation: tuning          # B: nothing is refitted or changed
+  regression: gate_regression   # C: only if B passes
+  final: validation             # only if C passes, one run
+
+# B passes only if ALL hold for the chosen gate:
+#   1. NDCG@5 minus the fixed hybrid >= min_standard_errors clustered standard errors, and the 95%
+#      bootstrap interval is above 0
+#   2. the 95% bootstrap interval of NDCG@5 minus the best constant gate is above 0 (a chosen
+#      form "fixed" or "constant" is not adaptive, so it fails here)
+#   3. recall@5 on films with no ratings falls by at most max_cold_recall_drop
+#   4. mean NDCG@5 of simulated users with `guard_picks` picks is not below the fixed hybrid
+# C passes if NDCG@5 minus the fixed hybrid is at least -max_regression and not significantly
+# negative. Validation: criteria 1 and 3 again. Only then may the default model change.
+criteria:
+  min_standard_errors: 2
+  max_cold_recall_drop: 0.02
+  guard_picks: 3
+  max_regression: 0.005
+
+bootstrap: {resamples: 10000, confidence: 0.95, seed: 42}   # whole users are resampled
+
+# Reporting only. Upper bounds (exclusive); the last bucket is open.
+user_count_buckets: [10, 20, 50]              # every user has at least 5 ratings
+item_count_buckets: [1, 50, 500, 2000, 5000]
