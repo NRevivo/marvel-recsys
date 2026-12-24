@@ -1,6 +1,6 @@
 # Deployment
 
-How the app goes to Vercel. **It is not online yet;** the parts that need the real host are listed at the end.
+How the app goes to Vercel. **It is not public yet:** a trial version runs behind a login.
 
 ```bash
 uv run python scripts/build_deploy.py      # writes build/vercel/, uploads nothing
@@ -37,7 +37,14 @@ With a small local stand-in for these routing rules, on 2026-12-25:
 - Choosing favorites, the recommendations, a title page and search work, with no blocked request or broken image.
 - A first visit with the favorites picker loads 10.8 MB in 101 requests.
 
-## Not checked yet
+## Checked on Vercel
 
-Vercel's own build and routing, the start time of the function, the CDN cache of the API, and rate limiting. They
-need a private preview deployment first.
+A private trial on 2026-12-25, on the free plan, called from a home connection:
+
+- The build takes 20 s. The function is 32 MB and runs in Frankfurt.
+- 40 random sets of favorites gave the same pages as the local container, from the same model version.
+- Waiting time for a recommendations page: median 93 ms, longest 115 ms of 40 requests.
+- The first call to a new server took 1.2 s without the time to connect (measured once).
+- Pages, images, 404s, security headers and the CDN cache of the catalog behave as described above.
+
+Not checked yet: rate limiting, many visitors at once, and the pages in a browser on the real address.
