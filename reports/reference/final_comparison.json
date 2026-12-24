@@ -1,0 +1,75 @@
+{
+ "note": "Exploratory, made after the test. Not part of the protocol.",
+ "order_of_models": {
+  "T0": 0.9161,
+  "T1": 0.8741
+ },
+ "new_films": {
+  "rehearsal": {
+   "share_of_places": 0.7213,
+   "share_of_likes": 0.4026,
+   "films": {
+    "Black Widow": {
+     "recommended_to": 0.9219,
+     "liked_by": 0.1481
+    },
+    "Spider-Man: No Way Home": {
+     "recommended_to": 0.8806,
+     "liked_by": 0.493
+    },
+    "Doctor Strange in the Multiverse of Madness": {
+     "recommended_to": 0.7915,
+     "liked_by": 0.0693
+    },
+    "Shang-Chi and the Legend of the Ten Rings": {
+     "recommended_to": 0.5549,
+     "liked_by": 0.227
+    },
+    "Venom: Let There Be Carnage": {
+     "recommended_to": 0.4282,
+     "liked_by": 0.031
+    },
+    "Eternals": {
+     "recommended_to": 0.0295,
+     "liked_by": 0.0538
+    },
+    "Morbius": {
+     "recommended_to": 0.0,
+     "liked_by": 0.0088
+    }
+   }
+  },
+  "test": {
+   "share_of_places": 0.7203,
+   "share_of_likes": 0.2802,
+   "films": {
+    "Thor: Love and Thunder": {
+     "recommended_to": 0.9259,
+     "liked_by": 0.0813
+    },
+    "Spider-Man: Across the Spider-Verse": {
+     "recommended_to": 0.8083,
+     "liked_by": 0.3029
+    },
+    "Guardians of the Galaxy Vol. 3": {
+     "recommended_to": 0.784,
+     "liked_by": 0.2046
+    },
+    "Black Panther: Wakanda Forever": {
+     "recommended_to": 0.5752,
+     "liked_by": 0.0884
+    },
+    "Ant-Man and the Wasp: Quantumania": {
+     "recommended_to": 0.5082,
+     "liked_by": 0.0378
+    }
+   }
+  }
+ },
+ "no_way_home_t0": {
+  "liked_by": 0.2923,
+  "Hybrid (fixed)": 0.5425,
+  "Bias baseline": 0.4477,
+  "Popularity (liked count)": 0.0479
+ }
+}
