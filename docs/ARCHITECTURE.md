@@ -52,6 +52,7 @@ entry in `build_models`.
 | `serving/artifact`, `serving/scorer` | Model file format and inference for picks. NumPy only, imports nothing else from the project. |
 | `serving/page` | The "For you" page: hero, shelves, no repeats, explanations. Does not change scores. NumPy only. |
 | `api/app`, `api/schemas`, `api/catalog` | FastAPI routes and errors, request and response types, titles and search. |
+| `api/__main__`, `api/healthcheck` | Start command and health check of the container. |
 | `pipeline` | Shared setup: data, model registry, rolling steps. Refuses a rolling window that reaches the test set. |
 | `compute` | Runs heavy jobs within limits. |
 
@@ -86,6 +87,7 @@ entry in `build_models`.
 | `evaluate_personalization`, `plot_personalization` | Why lists look alike, and the proposed shelves ([PERSONALIZATION.md](PERSONALIZATION.md)). |
 | `benchmark_serving` | Latency, size, loading time and memory of the inference. |
 | `benchmark_api` | HTTP latency, and every returned page against the inference module. |
+| `benchmark_container` | Checks and measurements of the Docker image ([DOCKER.md](DOCKER.md)). |
 
 Heavy scripts go through `compute.run_jobs`: one job at a time in its own process, at most 2
 threads, low priority, a time limit, and a guard that stops a job on excess CPU or memory pressure.

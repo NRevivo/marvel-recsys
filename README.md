@@ -22,8 +22,8 @@ picks a few heroes or films and gets recommendations immediately (cold start via
 > 🚧 **In progress:** stages 0-7 are built and measured on validation (catalog, evaluation
 > framework, popularity, content, bias baseline, item-based CF, matrix factorization in NumPy and
 > PyTorch, hybrid, Two-Tower). Stage 8 has started: the model file and the inference module are
-> ready ([docs/SERVING.md](docs/SERVING.md)), with an API ([docs/API.md](docs/API.md)); connecting
-> the app is next. The test set has not been scored yet.
+> ready ([docs/SERVING.md](docs/SERVING.md)), with an API ([docs/API.md](docs/API.md)) in a
+> container ([docs/DOCKER.md](docs/DOCKER.md)); connecting the app is next. The test set has not been scored yet.
 
 ## Results (validation set)
 
@@ -181,7 +181,7 @@ definitions: [docs/METHODOLOGY.md](docs/METHODOLOGY.md). Code map:
 ```
 configs/            experiment configs (YAML): model, hyperparameters, K, α
 data/               raw + processed data (not in git)
-docs/               results, methodology, architecture, serving, API
+docs/               results, methodology, architecture, serving, API, container
 resources/marvel/   curated: film and series lists, characters, style scores, release dates
 notebooks/          EDA only
 src/recsys/
@@ -198,7 +198,7 @@ src/recsys/
 frontend/           React + Vite, mobile-first
 scripts/            evaluate.py, evaluate_rolling.py, run_experiments.py, tune_*.py, evaluate_picks.py, export_model.py,
                     check_serving_parity.py, benchmark_serving.py, benchmark_api.py,
-                    data builders
+                    benchmark_container.py, data builders
 reports/            reported numbers of the experiments (reference) and figures
 tests/              pytest
 ```
@@ -224,6 +224,7 @@ After building the data (see [Data](#data)), each command reads its settings and
 | Model file for serving | `uv run python scripts/export_model.py` (parity also needs `--cutoff 2021-07-01`) | `configs/hybrid.yaml`, `configs/mf.yaml` | 1 fit each |
 | Personalization analysis (after serving parity) | `uv run python scripts/evaluate_personalization.py`, then `plot_personalization.py` | `configs/experiments/personalization.yaml` | none |
 | API speed and page checks (needs the model file) | `uv run python scripts/benchmark_api.py` | in the script | none |
+| Container checks, size and speed | `docker compose build`, then `uv run python scripts/benchmark_container.py` | `Dockerfile` | none |
 | Serving parity, speed and size | `uv run python scripts/check_serving_parity.py`, then `benchmark_serving.py` | in the scripts | 2 fits |
 
 `run_experiments.py` saves every run's training history, draws the training curves and prints
@@ -236,6 +237,9 @@ are saved, so rerunning the same command continues where it stopped (`evaluate.p
 `--resume` for that). Curves of the reported search: `reports/figures/mf_training_curves.png`.
 
 ## Setup
+
+For the server and its container, follow [docs/SETUP.md](docs/SETUP.md): it goes from a clean clone to a
+running API, with the downloads, the TMDB key and what each license allows.
 
 Requires [uv](https://docs.astral.sh/uv/) (it installs Python 3.12 for you).
 

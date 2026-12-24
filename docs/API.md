@@ -5,8 +5,7 @@ a page layout. The model and its scores are unchanged: every page in the check b
 ranks and scores of the inference module.
 
 ```bash
-uv run python scripts/export_app_catalog.py       # once: titles, runtimes and artwork paths
-uv run python scripts/export_model.py             # once: the model (see SERVING.md)
+# once: the model and the title catalog, see SETUP.md
 uv run uvicorn recsys.api.app:app                 # http://127.0.0.1:8000/docs
 ```
 
@@ -117,15 +116,15 @@ computer, 5,000 requests each, whole answer read. A deployed server adds the net
 
 | Request | Clients | P50 (ms) | P95 (ms) | P99 (ms) |
 |---|---|---|---|---|
-| Recommendations, 3 picks | 1 | 0.68 | 0.77 | 0.91 |
-| Recommendations, 5 picks | 1 | 0.71 | 0.79 | 0.90 |
-| Recommendations, 3 picks | 8 | 3.95 | 7.94 | 8.21 |
-| Search | 1 | 0.20 | 0.22 | 0.25 |
-| Catalog | 1 | 0.32 | 0.37 | 0.38 |
-| Characters | 1 | 0.43 | 0.46 | 0.50 |
+| Recommendations, 3 picks | 1 | 0.67 | 0.75 | 0.85 |
+| Recommendations, 5 picks | 1 | 0.70 | 0.78 | 0.89 |
+| Recommendations, 3 picks | 8 | 3.88 | 7.79 | 7.93 |
+| Search | 1 | 0.19 | 0.21 | 0.23 |
+| Catalog | 1 | 0.29 | 0.36 | 0.37 |
+| Characters | 1 | 0.42 | 0.45 | 0.48 |
 
-With 8 clients the requests wait for each other: about 1,700 pages per second in total. The
-server answers 0.6 seconds after it starts and uses 82 MB. A page is about
+With 8 clients the requests wait for each other: about 1,800 pages per second in total. The
+server answers 0.6 seconds after it starts and uses 84 MB. A page is about
 20 KB.
 
 ## The React app
@@ -134,8 +133,8 @@ server answers 0.6 seconds after it starts and uses 82 MB. A page is about
   artwork has no `posterUrl` key, as the optional type expects.
 - The page has more shelves than today's `ForYouFeed` type, so that type changes when the app is
   connected. `hero` fills both `hero` and `topPick`.
-- CORS is off. In development, proxy `/api` and `/artwork` through Vite; in production, serve the app
-  and the API from one address.
+- CORS is off unless `RECSYS_CORS_ORIGINS` lists the app's address. In development, proxy `/api` and
+  `/artwork` through Vite; for production see [DOCKER.md](DOCKER.md#before-deploying-nothing-is-deployed-yet).
 
 ## Limits
 
