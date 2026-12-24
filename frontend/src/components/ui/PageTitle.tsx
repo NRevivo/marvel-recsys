@@ -6,7 +6,7 @@ interface PageTitleProps {
   action?: ReactNode
 }
 
-/** Large left-aligned page title (Browse, My picks). Collapses into MobileHeader on scroll. */
+/** Large left-aligned page title (Explore, Profile). Collapses into MobileHeader on scroll. */
 export function PageTitle({ title, subtitle, action }: PageTitleProps) {
   return (
     <div className="flex items-end justify-between gap-4">

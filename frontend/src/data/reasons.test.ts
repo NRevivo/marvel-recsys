@@ -14,8 +14,8 @@ test('lists words as a sentence does', () => {
 
 test('one shared character from one pick', () => {
   expect(describe(facts('shared_characters', { Logan: ['tt1'] }), catalog)).toEqual({
-    reason: 'Because you picked X2',
-    explanation: 'You picked X2. Logan is in this one too.',
+    reason: 'Because you love X2',
+    explanation: 'You love X2. Logan is in this one too.',
   })
 })
 
@@ -24,12 +24,12 @@ test('names at most two characters, and only the picks they are in', () => {
     facts('shared_characters', { 'Scott Lang': ['tt2'], Deadpool: ['tt3'], Logan: ['tt1'] }, { sourceIds: ['tt1', 'tt2', 'tt3'] }),
     catalog,
   )
-  expect(explanation).toBe('You picked Ant-Man and Deadpool. Scott Lang and Deadpool are in this one too.')
+  expect(explanation).toBe('You love Ant-Man and Deadpool. Scott Lang and Deadpool are in this one too.')
 })
 
 test('does not name a mantle next to the person who carries it', () => {
   const { explanation } = describe(facts('shared_characters', { 'Spider-Man': ['tt1'], 'Peter Parker': ['tt1'] }), catalog)
-  expect(explanation).toBe('You picked X2. Peter Parker is in this one too.')
+  expect(explanation).toBe('You love X2. Peter Parker is in this one too.')
   // Without a person who carries it, the mantle is the best name there is.
   expect(describe(facts('shared_characters', { 'Spider-Man': ['tt1'], Thor: ['tt1'] }), catalog).explanation).toContain('Spider-Man and Thor')
 })
@@ -41,8 +41,8 @@ test('says when a title was matched without ratings', () => {
 
 test('titles without a personal reason do not claim one', () => {
   expect(describe(facts('fan_favorite'), catalog)).toEqual({ reason: 'A fan favorite', explanation: 'Fans rate this one high.' })
-  expect(describe(facts('different_from_picks'), catalog).explanation).not.toMatch(/you picked/i)
-  expect(describe(facts('fan_favorite', { Logan: ['tt1'] }), catalog).explanation).toBe('Fans rate this one high. It also has Logan, from your picks.')
+  expect(describe(facts('different_from_picks'), catalog).explanation).not.toMatch(/you love/i)
+  expect(describe(facts('fan_favorite', { Logan: ['tt1'] }), catalog).explanation).toBe('Fans rate this one high. It also has Logan, from your favorites.')
 })
 
 test('taste names the shared genres, and on a tie the rarer one', () => {

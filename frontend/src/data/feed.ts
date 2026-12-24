@@ -7,7 +7,7 @@ type Page = Schemas['RecommendationsResponse']
 
 /** Titles and order of the page. A shelf the app does not know yet is left out. */
 const SHELVES: Record<Schemas['SectionId'], Pick<Shelf, 'title' | 'subtitle'>> = {
-  because_you_liked: { title: 'Because of your picks' },
+  because_you_liked: { title: 'Because of your favorites' },
   explore: { title: 'Explore films and series', subtitle: 'Same characters, not in our ratings yet' },
   fan_favorites: { title: 'Fan favorites', subtitle: 'Films most fans rate high' },
   something_different: { title: 'Something different', subtitle: 'Different characters, still rated high' },
@@ -36,11 +36,11 @@ export function toFeed(page: Page, picks: string[], catalog: Catalog): ForYouFee
   }
 }
 
-/** "Because you liked X2", only when every title on the shelf is linked to that one pick. */
+/** "Because you love X2", only when every title on the shelf is linked to that one pick. */
 function titleOf({ items }: Schemas['ShelfSection'], catalog: Catalog): string | undefined {
   const common = items[0]?.explanation.sourceIds.find((id) => items.every((i) => i.explanation.sourceIds.includes(id)))
   const film = common && catalog.byId.get(common)
-  return film ? `Because you liked ${film.title}` : undefined
+  return film ? `Because you love ${film.title}` : undefined
 }
 
 export interface VisibleFeed {
@@ -50,7 +50,7 @@ export interface VisibleFeed {
 }
 
 /**
- * The page without the titles the visitor just answered, shown until the new page arrives.
+ * The page without the titles that are in the visitor's library, shown until the new page arrives.
  *
  * The next hero is chosen by the API's own rule (docs/API.md): the best ranked title that shares a
  * character with a pick, else the best ranked one, else the first without ratings. So the hero

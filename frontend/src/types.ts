@@ -3,17 +3,12 @@ import type { Schemas } from './api/client'
 /** A film or series. The shape is the API's; see `Film` in src/recsys/api/schemas.py. */
 export type Film = Schemas['Film']
 
-/** Anything the detail sheet can show: a plain film, or a recommendation with its reason. */
-export interface FilmItem {
+/** A title with the reason it is recommended. */
+export interface Recommendation {
   film: Film
-  reason?: string
-  explanation?: string
-}
-
-export interface Recommendation extends FilmItem {
-  /** One line, e.g. "Because you picked X2". */
+  /** One line, e.g. "Because you love X2". */
   reason: string
-  /** One or two sentences, shown on the top pick and in the detail sheet. */
+  /** One or two sentences, shown on the top pick and on the title's page. */
   explanation: string
   /** Place in the model's own ranking, from 1. Null: the title has no ratings. */
   rank: number | null
@@ -45,4 +40,9 @@ export type FeedState =
   | { status: 'loading' }
   | { status: 'error' }
   | { status: 'empty' }
-  | { status: 'ready'; feed: ForYouFeed }
+  | {
+      status: 'ready'
+      feed: ForYouFeed
+      /** Every recommendation seen for these favorites, so a title keeps its reason after an answer. */
+      seen: ReadonlyMap<string, Recommendation>
+    }

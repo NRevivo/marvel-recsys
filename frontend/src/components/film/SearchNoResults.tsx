@@ -10,7 +10,7 @@ interface SearchNoResultsProps {
   onSuggest: (query: string) => void
 }
 
-/** Shared by onboarding and Browse when a search finds nothing. */
+/** Shared by the picker and Explore when a search finds nothing. */
 export function SearchNoResults({ query, onSuggest }: SearchNoResultsProps) {
   return (
     <div className="mt-20 flex flex-col items-center gap-8">
@@ -18,7 +18,7 @@ export function SearchNoResults({ query, onSuggest }: SearchNoResultsProps) {
         headingLevel="h2"
         visual={<Icon name="search" size={44} strokeWidth={1.6} className="text-white/45" />}
         title={`No Marvel titles match “${query.trim()}”`}
-        body="Check the spelling, or search by a hero's name."
+        body="Check the spelling, or try a shorter part of the title."
       />
       <div className="flex flex-col items-center gap-3">
         <span className="text-[13px] text-white/50">Try one of these</span>

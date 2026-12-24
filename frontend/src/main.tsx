@@ -1,13 +1,17 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App'
+import { RouterProvider } from 'react-router/dom'
+import { router } from './App'
 import { CatalogProvider } from './data/CatalogProvider'
+import { LibraryProvider } from './data/LibraryProvider'
 import './styles/index.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <CatalogProvider>
-      <App />
+      <LibraryProvider>
+        <RouterProvider router={router} />
+      </LibraryProvider>
     </CatalogProvider>
   </StrictMode>,
 )

@@ -30,9 +30,9 @@ export function describe(facts: Explanation, catalog: Catalog): { reason: string
     .flatMap((id) => catalog.byId.get(id)?.title ?? [])
 
   if (facts.reasonType === 'shared_characters' && who && from.length > 0) {
-    const link = `You picked ${listed(from.slice(0, 2))}. ${who} ${people.length > 1 ? 'are' : 'is'} in this one too.`
+    const link = `You love ${listed(from.slice(0, 2))}. ${who} ${people.length > 1 ? 'are' : 'is'} in this one too.`
     return {
-      reason: `Because you picked ${from[0]}`,
+      reason: `Because you love ${from[0]}`,
       explanation: facts.scoringStrategy === 'content_similarity'
         ? `${link} It's not in our ratings yet, so we matched it by characters only.`
         : link,
@@ -40,13 +40,13 @@ export function describe(facts: Explanation, catalog: Catalog): { reason: string
   }
   if (facts.reasonType === 'different_from_picks') {
     return {
-      reason: 'Different characters from your picks',
-      explanation: 'It follows different characters from your picks, and fans rate it high.',
+      reason: 'Different characters from your favorites',
+      explanation: 'It follows different characters from your favorites, and fans rate it high.',
     }
   }
   return {
     reason: 'A fan favorite',
-    explanation: who ? `Fans rate this one high. It also has ${who}, from your picks.` : 'Fans rate this one high.',
+    explanation: who ? `Fans rate this one high. It also has ${who}, from your favorites.` : 'Fans rate this one high.',
   }
 }
 

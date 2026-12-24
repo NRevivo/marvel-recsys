@@ -7,7 +7,7 @@ interface PosterStackProps {
   size?: number
 }
 
-/** Overlapping mini posters, used for "your picks". */
+/** Overlapping mini posters, used for your favorites. */
 export function PosterStack({ films, size = 34 }: PosterStackProps) {
   const step = size / 2
   const height = size * 1.5

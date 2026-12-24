@@ -99,9 +99,10 @@
   }
 }
 
-@keyframes sheet-in {
+@keyframes notice-in {
   from {
-    transform: translateY(100%);
+    transform: translateY(16px);
+    opacity: 0;
   }
 }
 

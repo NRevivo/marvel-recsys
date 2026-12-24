@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { Link } from 'react-router'
 import { Hero } from '../../components/film/Hero'
 import { PosterShelf } from '../../components/film/PosterShelf'
 import { TasteCard } from '../../components/film/TasteCard'
@@ -6,80 +7,68 @@ import { TopPickCard } from '../../components/film/TopPickCard'
 import { MobileHeader } from '../../components/layout/MobileHeader'
 import { SectionHeader } from '../../components/ui/SectionHeader'
 import { withoutAnswered } from '../../data/feed'
-import type { FeedState, Film, Recommendation } from '../../types'
-import { ForYouEmpty, ForYouError, ForYouSkeleton } from './ForYouStates'
+import { usePageTitle } from '../../hooks/usePageTitle'
+import { ServerError } from '../ServerError'
+import { useShell } from '../Shell'
+import { ForYouEmpty, ForYouNeedsFavorites, ForYouSkeleton } from './ForYouStates'
 
-interface ForYouScreenProps {
-  state: FeedState
-  picks: Film[]
-  /** Films the user already answered; they leave the page right away. */
-  answered: Set<string>
-  onRetry: () => void
-  onLike: (film: Film) => void
-  onDismiss: (film: Film) => void
-  onOpen: (rec: Recommendation) => void
-  onEditPicks: () => void
-  onShowSkipped: () => void
-  onBrowse: () => void
-  onProfile: () => void
-}
-
-export function ForYouScreen(props: ForYouScreenProps) {
-  const { state, picks, answered, onRetry, onLike, onDismiss, onOpen, onEditPicks, onShowSkipped, onBrowse, onProfile } = props
+export function ForYouScreen() {
+  usePageTitle()
+  const { state, retry, favorites, inLibrary, neededFavorites } = useShell()
   const feed = state.status === 'ready' ? state.feed : null
-  const visible = useMemo(() => (feed ? withoutAnswered(feed, answered) : null), [feed, answered])
+  // Titles leave the page the moment they get a place in the library.
+  const visible = useMemo(() => (feed ? withoutAnswered(feed, inLibrary) : null), [feed, inLibrary])
   const personal = visible?.shelves.find((s) => s.id === 'because_you_liked')
   const others = visible?.shelves.filter((s) => s !== personal) ?? []
 
-  const handlers = (rec: Recommendation) => ({
-    onLike: () => onLike(rec.film),
-    onDismiss: () => onDismiss(rec.film),
-    onDetails: () => onOpen(rec),
-  })
-
+  if (favorites.length < neededFavorites) {
+    return (
+      <>
+        <MobileHeader title="For you" />
+        <ForYouNeedsFavorites count={favorites.length} needed={neededFavorites} />
+      </>
+    )
+  }
   return (
     <>
-      <MobileHeader title="For you" onProfile={onProfile} />
+      <MobileHeader title="For you" />
       {state.status === 'loading' && <ForYouSkeleton />}
-      {state.status === 'error' && <ForYouError onRetry={onRetry} />}
-      {(state.status === 'empty' || (visible && !visible.hero)) && (
-        <ForYouEmpty onAddPicks={onEditPicks} onShowSkipped={onShowSkipped} />
-      )}
+      {state.status === 'error' && <ServerError onRetry={retry} />}
+      {(state.status === 'empty' || (visible && !visible.hero)) && <ForYouEmpty />}
 
       {feed && visible?.hero && (
         <main className="pb-32 md:pb-20">
-          <Hero rec={visible.hero} {...handlers(visible.hero)} />
+          <Hero rec={visible.hero} />
 
           <div className="relative flex flex-col gap-10 md:-mt-10 md:gap-14">
             {personal && (
               <PosterShelf
                 title={personal.title}
                 action={
-                  <button type="button" onClick={onBrowse} className="text-[15px] whitespace-nowrap text-white/60 hover:text-white">
-                    See all
-                  </button>
+                  <Link to="/explore" className="flex h-11 items-center text-[15px] whitespace-nowrap text-white/70 hover:text-white">
+                    Explore all
+                  </Link>
                 }
                 items={personal.items}
-                onOpen={onOpen}
               />
             )}
 
             <section className="flex flex-col gap-4 px-5 md:px-14">
-              <SectionHeader title="Why we picked these" />
+              <SectionHeader title="Why these titles" />
               <div className="flex flex-wrap gap-5">
                 <div className="flex-[1_1_340px]">
-                  <TasteCard taste={feed.taste} picks={picks} onEdit={onEditPicks} />
+                  <TasteCard taste={feed.taste} picks={favorites} />
                 </div>
                 {visible.topPick && (
                   <div className="flex-[1.4_1_440px]">
-                    <TopPickCard rec={visible.topPick} {...handlers(visible.topPick)} />
+                    <TopPickCard rec={visible.topPick} />
                   </div>
                 )}
               </div>
             </section>
 
             {others.map((shelf) => (
-              <PosterShelf key={shelf.id} title={shelf.title} subtitle={shelf.subtitle} items={shelf.items} onOpen={onOpen} />
+              <PosterShelf key={shelf.id} title={shelf.title} subtitle={shelf.subtitle} items={shelf.items} />
             ))}
           </div>
         </main>

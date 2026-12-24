@@ -25,7 +25,7 @@ const seen = (...ids: string[]) => {
 
 test('keeps the order of the API and its shelves', () => {
   expect(feed.shelves.map((s) => s.id)).toEqual(['because_you_liked', 'explore', 'fan_favorites'])
-  expect(feed.hero.reason).toBe('Because you picked X2')
+  expect(feed.hero.reason).toBe('Because you love X2')
 })
 
 test('no hero means nothing is left', () => {
@@ -40,8 +40,8 @@ test('a shelf that the app does not know is left out', () => {
 test('the personal shelf names a pick only when every title is linked to it', () => {
   const title = (...items: Schemas['RecommendedTitle'][]) =>
     toFeed(page([{ id: 'because_you_liked', items }]), ['p1', 'p2'], catalog)!.shelves[0].title
-  expect(title(item('a', 5, linked('p2', 'p1')), item('b', 6, linked('p1')))).toBe('Because you liked X2')
-  expect(title(item('a', 5, linked('p1')), item('b', 6, linked('p2')))).toBe('Because of your picks')
+  expect(title(item('a', 5, linked('p2', 'p1')), item('b', 6, linked('p1')))).toBe('Because you love X2')
+  expect(title(item('a', 5, linked('p1')), item('b', 6, linked('p2')))).toBe('Because of your favorites')
 })
 
 test('the first personal title is the top pick, and no title is shown twice', () => {

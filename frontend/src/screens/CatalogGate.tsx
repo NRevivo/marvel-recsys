@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useCatalogState } from '../data/CatalogProvider'
-import { ForYouError } from './for-you/ForYouStates'
+import { ServerError } from './ServerError'
 
 interface CatalogGateProps {
   /** Placeholder in the shape of the screen that is coming. */
@@ -12,6 +12,6 @@ interface CatalogGateProps {
 export function CatalogGate({ loading, children }: CatalogGateProps) {
   const { state, retry } = useCatalogState()
   if (state.status === 'loading') return loading
-  if (state.status === 'error') return <ForYouError onRetry={retry} />
+  if (state.status === 'error') return <ServerError onRetry={retry} />
   return children
 }

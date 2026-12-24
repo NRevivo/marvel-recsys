@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { GlassButton } from '../ui/GlassButton'
+import { Link } from 'react-router'
+import { glassButtonClass } from '../ui/GlassButton'
+import { Icon } from '../ui/Icon'
 
 interface MobileHeaderProps {
   title: string
@@ -8,13 +10,12 @@ interface MobileHeaderProps {
    * page: the page has its own large title; a small centered one fades in once that scrolls away.
    */
   variant?: 'hero' | 'page'
-  onProfile: () => void
 }
 
 const THRESHOLD = { hero: 380, page: 56 }
 
 /** Mobile top bar: no solid bar, just a soft blur that fades in on scroll. */
-export function MobileHeader({ title, variant = 'hero', onProfile }: MobileHeaderProps) {
+export function MobileHeader({ title, variant = 'hero' }: MobileHeaderProps) {
   const scrolled = useScrolledPast(THRESHOLD[variant])
   const titleClass =
     variant === 'page'
@@ -36,7 +37,9 @@ export function MobileHeader({ title, variant = 'hero', onProfile }: MobileHeade
           {title}
         </span>
         <span aria-hidden="true" />
-        <GlassButton icon="profile" aria-label="About and settings" size="sm" className="size-11!" onClick={onProfile} />
+        <Link to="/profile" aria-label="Profile" className={`${glassButtonClass('glass', 'sm', true)} size-11!`}>
+          <Icon name="profile" size={16} />
+        </Link>
       </div>
     </header>
   )

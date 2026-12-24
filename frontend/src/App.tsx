@@ -1,66 +1,55 @@
-import { useState } from 'react'
-import { useStoredState } from './hooks/useStoredState'
+import type { ReactNode } from 'react'
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router'
+import { UndoNotice } from './components/ui/UndoNotice'
 import { CatalogGate } from './screens/CatalogGate'
+import { ExploreScreen } from './screens/explore/ExploreScreen'
+import { ForYouScreen } from './screens/for-you/ForYouScreen'
 import { ForYouSkeleton } from './screens/for-you/ForYouStates'
-import { IntroScreen } from './screens/IntroScreen'
-import { MainScreen } from './screens/MainScreen'
-import { OnboardingScreen, OnboardingSkeleton } from './screens/onboarding/OnboardingScreen'
-import type { Film } from './types'
+import { LibraryScreen } from './screens/library/LibraryScreen'
+import { NotFound } from './screens/NotFound'
+import { FavoritesPicker, PickerSkeleton, WatchedPicker } from './screens/picker/PickerScreen'
+import { ProfileScreen } from './screens/ProfileScreen'
+import { Shell } from './screens/Shell'
+import { TitleScreen } from './screens/title/TitleScreen'
+import { WelcomeScreen } from './screens/WelcomeScreen'
 
-type Screen = 'intro' | 'onboarding' | 'app'
+const picker = (screen: ReactNode) => <CatalogGate loading={<PickerSkeleton />}>{screen}</CatalogGate>
 
-const MIN_PICKS = 3
-/** Previewing a state (?state=...) skips straight to For you with demo picks. */
-const isPreview = new URLSearchParams(window.location.search).has('state')
-const DEMO_PICKS = ['tt2015381', 'tt0478970', 'tt1431045'] // Guardians, Ant-Man, Deadpool
-
-export default function App() {
-  const [storedPicks, setPicks] = useStoredState<string[]>('picks', [])
-  const [liked, setLiked] = useStoredState<string[]>('liked', [])
-  const [dismissed, setDismissed] = useStoredState<string[]>('dismissed', [])
-  const picks = isPreview ? DEMO_PICKS : storedPicks
-  // Returning users who already picked go straight to the app.
-  const [screen, setScreen] = useState<Screen>(isPreview || picks.length >= MIN_PICKS ? 'app' : 'intro')
-
-  const go = (next: Screen) => {
-    setScreen(next)
-    window.scrollTo(0, 0)
-  }
-  const addTo = (set: typeof setLiked) => (film: Film) => set((ids) => [film.id, ...ids.filter((id) => id !== film.id)])
-
-  if (screen === 'intro') return <IntroScreen onStart={() => go('onboarding')} />
-
-  if (screen === 'onboarding') {
-    return (
-      <CatalogGate loading={<OnboardingSkeleton />}>
-        <OnboardingScreen
-          picks={picks}
-          minPicks={MIN_PICKS}
-          onChange={setPicks}
-          onBack={() => go(picks.length >= MIN_PICKS ? 'app' : 'intro')}
-          onDone={() => go('app')}
-        />
-      </CatalogGate>
-    )
-  }
-
+function Root() {
   return (
-    <CatalogGate loading={<ForYouSkeleton />}>
-      <MainScreen
-        picks={picks}
-        liked={liked}
-        dismissed={dismissed}
-        onLike={addTo(setLiked)}
-        onDismiss={addTo(setDismissed)}
-        onClearDismissed={() => setDismissed([])}
-        onEditPicks={() => go('onboarding')}
-        onStartOver={() => {
-          setPicks([])
-          setLiked([])
-          setDismissed([])
-          go('intro')
-        }}
-      />
-    </CatalogGate>
+    <>
+      <Outlet />
+      <UndoNotice />
+      <ScrollRestoration getKey={scrollKey} />
+    </>
   )
 }
+
+// Every page opened from outside gets the key 'default', so it would inherit another page's scroll.
+function scrollKey({ key, pathname }: { key: string; pathname: string }) {
+  return key === 'default' ? pathname : key
+}
+
+/** Every address of the app. */
+export const router = createBrowserRouter([
+  {
+    element: <Root />,
+    children: [
+      { path: '/welcome', element: <WelcomeScreen /> },
+      { path: '/favorites/edit', element: picker(<FavoritesPicker />) },
+      { path: '/watched/edit', element: picker(<WatchedPicker />) },
+      {
+        element: <CatalogGate loading={<ForYouSkeleton />}><Shell /></CatalogGate>,
+        children: [
+          { path: '/', element: <ForYouScreen /> },
+          { path: '/explore', element: <ExploreScreen /> },
+          { path: '/library', element: <Navigate to="/library/watchlist" replace /> },
+          { path: '/library/:collection', element: <LibraryScreen /> },
+          { path: '/title/:id', element: <TitleScreen /> },
+          { path: '/profile', element: <ProfileScreen /> },
+          { path: '*', element: <NotFound /> },
+        ],
+      },
+    ],
+  },
+])

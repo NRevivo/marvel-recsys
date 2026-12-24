@@ -25,13 +25,32 @@ const paths = {
   back: <path d="M15 5l-7 7 7 7" />,
   chevron: <path d="M9 5l7 7-7 7" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
-  play: <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none" />,
-  grid: (
+  /** Two titles with something in common: the idea of the whole app. */
+  link: (
     <>
-      <rect x="4" y="4" width="7" height="7" rx="1.5" />
-      <rect x="13" y="4" width="7" height="7" rx="1.5" />
-      <rect x="4" y="13" width="7" height="7" rx="1.5" />
-      <rect x="13" y="13" width="7" height="7" rx="1.5" />
+      <circle cx="6" cy="17" r="3" />
+      <circle cx="18" cy="7" r="3" />
+      <path d="M8.4 15.1l7.2-6.2" />
+    </>
+  ),
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M15.6 8.4l-2.2 5-5 2.2 2.2-5z" />
+    </>
+  ),
+  shelf: <path d="M5 4.5v15M9.5 4.5v15M13.6 5.2l4.9 14M3 19.5h18" />,
+  bookmark: <path d="M6.5 4.5h11v15.5L12 16l-5.5 4z" />,
+  eye: (
+    <>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </>
+  ),
+  hide: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M6 18L18 6" />
     </>
   ),
   heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
@@ -49,17 +68,19 @@ interface IconProps {
   name: IconName
   size?: number
   strokeWidth?: number
+  /** For the icon of something that is on. */
+  filled?: boolean
   className?: string
 }
 
-export function Icon({ name, size = 20, strokeWidth = 2, className }: IconProps) {
+export function Icon({ name, size = 20, strokeWidth = 2, filled = false, className }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={filled ? 'currentColor' : 'none'}
       stroke="currentColor"
       strokeWidth={strokeWidth}
       strokeLinecap="round"

@@ -16,7 +16,7 @@ export function HeroArt({ film, layout = 'responsive' }: HeroArtProps) {
   if (backdrop.src) {
     return (
       <div aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: film.color }}>
-        <img src={backdrop.src} onError={backdrop.onError} alt="" className="size-full object-cover" />
+        <img src={backdrop.src} onError={backdrop.onError} alt="" className="size-full object-cover object-[50%_22%]" />
       </div>
     )
   }
