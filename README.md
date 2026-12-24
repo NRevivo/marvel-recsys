@@ -329,10 +329,10 @@ backdrops, which are downloaded locally and never committed. Put a TMDB key in `
 
 ```bash
 uv run python scripts/fetch_artwork.py        # posters and details -> data/
-uv run python scripts/export_app_catalog.py   # the catalog the frontend imports
+uv run python scripts/export_app_catalog.py   # the catalog the API serves
 ```
 
-The frontend build needs the second file, so run both before `npm run build` in `frontend/`.
+With `--without-tmdb` the second command needs no key and no artwork ([docs/SETUP.md](docs/SETUP.md#without-tmdb)).
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 EDA (`notebooks/01_eda.ipynb`, activity rules applied over the whole timeline): the data is dense

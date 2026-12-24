@@ -96,9 +96,10 @@ renamed, so an interrupted job is never mistaken for a finished one.
 
 ## Frontend (`frontend/`)
 
-React, TypeScript and Tailwind, without a router or state library. `src/data/api.ts` is the only
-file that fetches recommendations. The frontend does no ranking. Artwork is served from
-`data/images/` by a small Vite plugin; when an image is missing, a colored card is shown. See
+React, TypeScript and Tailwind, without a router or state library. The types in `src/api/schema.d.ts`
+are generated from the API, `src/api/client.ts` is the only file that calls it, and the catalog is
+loaded once when the app opens. `src/data/feed.ts` and `reasons.ts` turn the API's page into shelves
+and sentences. The models do all the ranking. When a title has no image, a colored card is shown. See
 [frontend/README.md](../frontend/README.md).
 
 ## Tests

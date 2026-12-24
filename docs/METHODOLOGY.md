@@ -7,6 +7,15 @@ map in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 - **Ratings:** MovieLens-32M (release of 2023-10-13). Marvel films only: 696,185 ratings from
   97,617 users on 72 films.
+- **Which number is which:**
+
+  | Ratings | Users | Films | What they are |
+  |---|---|---|---|
+  | 696,185 | 97,617 | 72 | Every rating of a Marvel film, 1998 to October 2023 |
+  | 581,725 | 39,670 | 72 | The same, users with ≥ 5 ratings only. Used in the EDA, not by any model |
+  | 527,853 | 37,118 | 67 | Before 2022-07-01, after all rules: trains the served model |
+  | 483,802 | 34,934 | 60 | Before 2021-07-01, after all rules: trains the models compared in the results |
+
 - **Catalog:** 82 theatrical films and 36 series based on Marvel comics, matched by IMDb id and
   checked against IMDb's title list. Series have no MovieLens ratings, so they are never part of
   the reported metrics.

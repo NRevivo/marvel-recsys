@@ -3,24 +3,34 @@
 Mobile-first React app for the Marvel recommender. React + Vite + TypeScript + Tailwind v4.
 
 ```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # typecheck + production build
+npm ci
+npm run dev        # http://localhost:5173, needs the API (below)
+npm run build      # typecheck + production build; needs no API and no data
+npm test
 ```
 
-Preview a For you state without a backend: `?state=loading`, `?state=error`, `?state=empty`, `?state=ready`.
+The titles come from the API. Start it first with `docker compose up` in the main folder
+([docs/SETUP.md](../docs/SETUP.md)). Vite forwards `/api` and `/artwork` to `http://127.0.0.1:8000`;
+`API_URL` changes that address.
+
+Preview a For you state (the catalog still comes from the API): `?state=loading`, `?state=error`, `?state=empty`, `?state=ready`.
 
 ## Structure
 
 ```
 src/
   styles/index.css        design tokens (@theme) and shared utilities: glass, glass-tint, scroll-edge, skeleton
-  types.ts                Film, Recommendation, Taste, ForYouFeed, FeedState
+  api/
+    schema.d.ts           generated from openapi.json; never edited by hand
+    client.ts             the only file that calls the API: timeout, cancelling, kinds of errors
+  types.ts                Film, Recommendation, Taste, Shelf, ForYouFeed, FeedState
   data/
-    catalog.ts            the full catalog (118 titles) from data/processed/app_catalog.json
-    api.ts                the only place that fetches data; mock today, FastAPI at milestone 9
+    CatalogProvider.tsx   loads the catalog once; useCatalog() gives it to the screens
+    catalog.ts            films, series and lookup by id
+    feed.ts               the API's page as hero, top pick and shelves
+    reasons.ts            the API's facts as sentences
   hooks/
-    useForYouFeed.ts      loading / error / empty / ready + retry
+    useForYouFeed.ts      loading / error / empty / ready + retry; quiet refresh after an answer
     useStoredState.ts     picks and answers kept in localStorage
   components/
     ui/                   building blocks with no app knowledge
@@ -32,7 +42,8 @@ src/
       HeroArt, Hero, FilmActions, PosterShelf, FilmGrid, TasteCard, TopPickCard,
       DetailSheet, SearchNoResults
   screens/
-    IntroScreen
+    IntroScreen           works before the catalog is loaded
+    CatalogGate           placeholder or error until the catalog is loaded
     onboarding/           OnboardingScreen, PickCard
     MainScreen            tabs, shared detail sheet, profile sheet, the For you feed
     for-you/              ForYouScreen, ForYouStates (skeleton, error, empty)
@@ -46,6 +57,6 @@ Rules the code follows:
 
 - One button component (`GlassButton`), one chip (`Chip`), one sheet (`Sheet`) and one icon set (`Icon`) for the whole app.
 - Liquid glass only over content (hero, posters). Red-tinted glass only for the primary action.
-- Data: before `npm run dev`, run `uv run python scripts/fetch_artwork.py` then `uv run python scripts/export_app_catalog.py` (writes `data/processed/app_catalog.json`, gitignored). Onboarding lists films only; Browse lists films and series.
-- Artwork: `vite.config.ts` serves `../data/images` at `/artwork/...` (run `uv run python scripts/fetch_artwork.py` first; the images are gitignored). `Poster` and `HeroArt` fall back to the color card if an image is missing (`hooks/useImageFallback.ts`). TMDB credit is in Profile > Data.
-- No ranking in the frontend. Recommendations and reasons come from the API.
+- Types: after a change in the API, run `uv run python scripts/export_openapi.py` in the main folder and `npm run api:types` here. `npm run api:check` tells whether the types match `openapi.json`.
+- Artwork: the API serves it. `Poster` and `HeroArt` show the color card when a title has no image or it fails to load (`hooks/useImageFallback.ts`). The TMDB credit in Profile > Data appears only when the catalog has TMDB content.
+- No ranking in the frontend. The order comes from the API; only the sentences are written here, from the API's facts. After an answer, the next hero follows the API's own rule until the new page arrives.

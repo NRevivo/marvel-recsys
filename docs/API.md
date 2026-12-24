@@ -14,15 +14,19 @@ uv run uvicorn recsys.api.app:app                 # http://127.0.0.1:8000/docs
 | Endpoint | Returns |
 |---|---|
 | `POST /api/v1/recommendations/from-picks` | The "For you" page: a hero and up to four shelves |
-| `GET /api/v1/catalog` | All 118 titles, most-voted first |
+| `GET /api/v1/catalog` | All 117 titles that the app shows, most-voted first |
 | `GET /api/v1/movies/search?q=&kind=&limit=` | Search by title; no match is an empty list |
-| `GET /api/v1/heroes` | 121 characters with the titles they lead or have a major role in |
+| `GET /api/v1/heroes` | 119 characters with the titles they lead or have a major role in |
 | `GET /artwork/{posters,backdrops}/{id}.jpg` | The images behind `posterUrl` and `backdropUrl` |
 | `GET /health` | Model version, training cutoff and catalog size |
 
 All ids are IMDb ids. The server keeps no visitors and no sessions: the picks come with every request.
 The model and catalog are loaded once at startup. If a file is missing, damaged, or the catalog and
 the model have different titles, the server does not start.
+
+The model knows one more title, Big Hero 6, which the app does not show (`hidden_titles` in
+`src/recsys/api/app.py`). It is never returned, and as a pick it is an unknown title. It stays in the
+training data and in every reported result, so no result had to be computed again.
 
 ## The page
 
@@ -129,12 +133,16 @@ server answers 0.6 seconds after it starts and uses 84 MB. A page is about
 
 ## The React app
 
-- `film` has the fields of `Film` in `frontend/src/types.ts`; a test compares the two. A title without
-  artwork has no `posterUrl` key, as the optional type expects.
-- The page has more shelves than today's `ForYouFeed` type, so that type changes when the app is
-  connected. `hero` fills both `hero` and `topPick`.
-- CORS is off unless `RECSYS_CORS_ORIGINS` lists the app's address. In development, proxy `/api` and
-  `/artwork` through Vite; for production see [DOCKER.md](DOCKER.md#before-deploying-nothing-is-deployed-yet).
+- The TypeScript types are generated from this API. After a change in the schemas or routes, run
+  `uv run python scripts/export_openapi.py` and `npm run api:types` in `frontend/`; a test fails until then.
+- `/catalog` is the app's only source of titles. `usesTmdb` tells it whether to show the TMDB credit.
+- A title without artwork has no `posterUrl` key, as the optional type expects.
+- The app asks for `shelfSize` 6. The first title of `because_you_liked` becomes the "Top pick".
+- "I'm in" and "Not for me" are both sent as `hidden`: neither changes the scores. After an answer the
+  title leaves at once and the page is asked for again in the background.
+- `frontend/src/data/reasons.ts` turns the explanation into text. It says only what the facts say.
+- CORS is off unless `RECSYS_CORS_ORIGINS` lists the app's address. In development Vite forwards `/api` and
+  `/artwork` (`frontend/vite.config.ts`); for production see [DOCKER.md](DOCKER.md#before-deploying-nothing-is-deployed-yet).
 
 ## Limits
 

@@ -41,8 +41,23 @@ In this order; each step reads the files of the one before.
 | `uv run python scripts/export_app_catalog.py` | `data/processed/app_catalog.json`: 118 titles | 2 s |
 | `uv run python scripts/export_model.py` | `artifacts/hybrid-2022-07-01/` | 2.5 min |
 
-The model needs only the first two and the last step. The title catalog needs the TMDB steps. No step
+The model needs only the first two and the last step. The title catalog needs the TMDB steps, or the
+version without TMDB below. No step
 scores the test set; the model is trained on ratings from before it.
+
+### Without TMDB
+
+`uv run python scripts/export_app_catalog.py --without-tmdb` (5 s) replaces both TMDB steps and needs no
+key. It writes `data/processed/app_catalog_no_tmdb.json`: runtimes come from IMDb, card colors from our own
+palette, and there are no images, descriptions or season counts. The app then shows its color cards and
+leaves out the TMDB credit. To use it:
+
+```bash
+docker compose build --build-arg CATALOG=app_catalog_no_tmdb.json
+```
+
+Without Docker, set `RECSYS_CATALOG_PATH=data/processed/app_catalog_no_tmdb.json`. The release dates in git
+still come from TMDB; the app does not show them.
 
 ## 4. Name your model version
 
@@ -70,6 +85,9 @@ docker compose up
 
 Then open http://127.0.0.1:8000/docs. Without Docker: `uv run uvicorn recsys.api.app:app`.
 
+The React app, in another terminal: `npm ci` and `npm run dev` in `frontend/`, then
+http://localhost:5173. Building it needs only Node: no data, no server.
+
 ## Tested
 
 On 2026-12-24, on an Apple Silicon Mac, from a new clone in an empty folder with only the raw MovieLens
@@ -84,13 +102,13 @@ This is a summary, not legal advice. Read the terms before you use or publish an
 | Source | Used for | What the terms say | In git? |
 |---|---|---|---|
 | [MovieLens 32M](https://files.grouplens.org/datasets/movielens/ml-32m-README.html) | Ratings that train the model | Research use with citation. No commercial use without permission. Sharing it, or a transformed version, only under the same terms | No. The model is not in git either |
-| [IMDb datasets](https://developer.imdb.com/non-commercial-datasets/) | Ids, genres, rating, votes | Personal and non-commercial use | No |
+| [IMDb datasets](https://developer.imdb.com/non-commercial-datasets/) | Ids, genres, rating, votes | Personal and non-commercial use, with their credit line. Not for making a database of film information | No |
 | [TMDB](https://www.themoviedb.org/api-terms-of-use) | Posters, backdrops, overviews, runtimes, release dates | Non-commercial, with the TMDB logo and notice. No storing for more than 6 months | Only release dates (`resources/marvel/release_dates.csv`) |
 | Film artwork | Posters and backdrops | Belongs to the studios | No |
 
 **Open question about TMDB.** Its terms (read on 2026-12-24) also forbid using the API or its content in
 connection with an application based on machine learning. This project is one. Until TMDB gives written
-permission, do not publish the app with TMDB content, and do not share the Docker image: it contains
-the overviews.
+permission, do not publish the app with TMDB content, and do not share a Docker image built with it.
+The version [without TMDB](#without-tmdb) removes it from the app and the image.
 
 Do not commit anything from `data/` or `artifacts/`; `.gitignore` blocks both.

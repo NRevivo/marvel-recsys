@@ -73,6 +73,7 @@ docker build --build-arg MODEL_VERSION=<version> --build-arg MODEL_DIR=artifacts
 | `HOST` | 0.0.0.0 | Address to listen on |
 | `LOG_LEVEL` | info | |
 | `RECSYS_CORS_ORIGINS` | empty | Web addresses that may call the API from a browser, separated by commas |
+| `RECSYS_HIDDEN_TITLES` | `tt2245084` | Titles of the model that the app never shows, separated by commas |
 | `RECSYS_MODEL_VERSION` | the build's version | Any other model stops the start |
 | `RECSYS_ARTIFACT_DIR`, `RECSYS_CATALOG_PATH`, `RECSYS_CHARACTERS_PATH`, `RECSYS_IMAGES_DIR` | under `/app` | File locations |
 
@@ -97,7 +98,8 @@ and will not start there.
 
 - **Artwork.** The images are not in the container because they are copyrighted. Compose lends
   `data/images` to it. On Cloud Run `/artwork` returns 404 and the app shows its color cards, until
-  there is a source that the licenses allow.
+  there is a source that the licenses allow. `--build-arg CATALOG=app_catalog_no_tmdb.json` builds the
+  image without any TMDB content ([SETUP.md](SETUP.md#without-tmdb)).
 - **Vercel and Cloud Run are two addresses.** Either Vercel forwards `/api` and `/artwork` to Cloud Run
   (one address for the browser, no CORS), or the app calls Cloud Run directly and its address goes in
   `RECSYS_CORS_ORIGINS`. Forwarding is simpler, because `posterUrl` is a path without an address.
