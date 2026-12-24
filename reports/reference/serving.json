@@ -1,0 +1,161 @@
+{
+  "note": "Validation results; test set not used. Merged from data/reports/serving/ (check_serving_parity.py, benchmark_serving.py).",
+  "parity_frozen_parameters": {
+    "2021-07-01": {
+      "users": 2000,
+      "rated_titles": 60,
+      "same_parameters": {
+        "max_score_difference": 2.3869795029440866e-15,
+        "same_top_10": 1.0,
+        "no_history_max_score_difference": 0.0,
+        "no_history_same_order": true,
+        "same_order_of_unrated_films": 1.0
+      },
+      "fold_in": {
+        "max_difference_from_als_user_step": 5.898059818321144e-15,
+        "max_difference_from_trained_vector": 0.005973400144168917,
+        "max_score_difference": 0.002466113689544913,
+        "same_top_10": 0.9795
+      },
+      "offline_top_5_with_an_unrated_film": 0.983,
+      "model_version": "2021-07-01-7b2fd44597"
+    },
+    "2022-07-01": {
+      "users": 2000,
+      "rated_titles": 67,
+      "same_parameters": {
+        "max_score_difference": 2.4424906541753444e-15,
+        "same_top_10": 1.0,
+        "no_history_max_score_difference": 0.0,
+        "no_history_same_order": true,
+        "same_order_of_unrated_films": 1.0
+      },
+      "fold_in": {
+        "max_difference_from_als_user_step": 5.037636974236648e-15,
+        "max_difference_from_trained_vector": 0.007812197046787539,
+        "max_score_difference": 0.0032501373934394895,
+        "same_top_10": 0.969
+      },
+      "offline_top_5_with_an_unrated_film": 0.957,
+      "model_version": "2022-07-01-1de808e2a2"
+    }
+  },
+  "picks_fold_in": {
+    "users": 584,
+    "1 picks": {
+      "ndcg_at_5": {
+        "refit": 0.5210898166058158,
+        "fold_in": 0.5213452226487085,
+        "bias_and_content": 0.52017427761299,
+        "content_only": 0.29858448174310087,
+        "bias": 0.5154495402498029
+      },
+      "fold_in_minus_refit": {
+        "difference": 0.0002554060428927801,
+        "standard_error": 0.0010806457346046734
+      },
+      "fold_in_minus_bias": {
+        "difference": 0.005895682398905678,
+        "standard_error": 0.005676406193351122
+      },
+      "bias_and_content_minus_content_only": {
+        "difference": 0.22158979586988903,
+        "standard_error": 0.01726200570854939
+      },
+      "mean_top_5_overlap_with_refit": 0.9910958904109588,
+      "mean_top_5_overlap_with_no_picks_list": 0.7767123287671232
+    },
+    "3 picks": {
+      "ndcg_at_5": {
+        "refit": 0.5217949222499695,
+        "fold_in": 0.5231184174266855,
+        "bias_and_content": 0.520657108624601,
+        "content_only": 0.29518118633223317,
+        "bias": 0.5154495402498029
+      },
+      "fold_in_minus_refit": {
+        "difference": 0.001323495176716177,
+        "standard_error": 0.0012515845111673333
+      },
+      "fold_in_minus_bias": {
+        "difference": 0.007668877176882706,
+        "standard_error": 0.0055852153474996976
+      },
+      "bias_and_content_minus_content_only": {
+        "difference": 0.22547592229236782,
+        "standard_error": 0.01702009854066506
+      },
+      "mean_top_5_overlap_with_refit": 0.9815068493150684,
+      "mean_top_5_overlap_with_no_picks_list": 0.7904109589041094
+    },
+    "5 picks": {
+      "ndcg_at_5": {
+        "refit": 0.5272720751938118,
+        "fold_in": 0.529237734002737,
+        "bias_and_content": 0.5257675557453985,
+        "content_only": 0.32536708298291167,
+        "bias": 0.5154495402498029
+      },
+      "fold_in_minus_refit": {
+        "difference": 0.001965658808925172,
+        "standard_error": 0.00165338843409828
+      },
+      "fold_in_minus_bias": {
+        "difference": 0.013788193752934077,
+        "standard_error": 0.006027582729161233
+      },
+      "bias_and_content_minus_content_only": {
+        "difference": 0.2004004727624867,
+        "standard_error": 0.017542381670195454
+      },
+      "mean_top_5_overlap_with_refit": 0.9821917808219178,
+      "mean_top_5_overlap_with_no_picks_list": 0.7945205479452054
+    }
+  },
+  "benchmark": {
+    "numpy_import_ms": {
+      "median": 94.89100001519546,
+      "max": 99.73287500906736
+    },
+    "model_load_ms": {
+      "median": 9.031333989696577,
+      "max": 9.21120899147354
+    },
+    "memory_mb": {
+      "python": 16.203125,
+      "with_numpy": 32.90625,
+      "with_model": 36.453125,
+      "after_requests": 47.796875
+    },
+    "latency_ms": {
+      "no_picks": {
+        "p50": 0.014834,
+        "p95": 0.015291
+      },
+      "rated_only": {
+        "p50": 0.084833,
+        "p95": 0.088583
+      },
+      "unrated_only": {
+        "p50": 0.05925,
+        "p95": 0.06233305
+      },
+      "mixed": {
+        "p50": 0.0840835,
+        "p95": 0.087834
+      },
+      "rated_only_20_picks": {
+        "p50": 0.088542,
+        "p95": 0.093208
+      }
+    },
+    "artifact_kb": {
+      "arrays.npz": 150.48828125,
+      "manifest.json": 24.2099609375
+    },
+    "model_version": "2022-07-01-1de808e2a2",
+    "machine": "Darwin arm64, 1 thread",
+    "python": "3.12.3",
+    "requests_per_scenario": 5000
+  }
+}

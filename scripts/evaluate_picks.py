@@ -12,6 +12,7 @@ All models get the same picks. Validation only.
 """
 
 import argparse
+from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
@@ -64,7 +65,24 @@ def replace_by_picks(
     return pd.concat([kept, picks], ignore_index=True), pseudo_ids
 
 
-def evaluate_picks() -> None:
+@dataclass(frozen=True)
+class PicksData:
+    """The simulated onboarding on the T0 validation users."""
+
+    catalog: pd.DataFrame
+    table: pd.DataFrame  # training ratings: the real users removed, their pseudo-users added
+    pseudo_ids: dict[tuple[int, int], int]  # (real user, number of picks) -> pseudo-user
+    users: list[int]
+    candidates: set[int]
+    rated: dict[int, set[int]]  # what the real user had rated: never counted in a list
+    relevant: dict[int, set[int]]  # what they liked afterwards
+
+    def ndcg(self, user: int, ranking: list[int]) -> float:
+        allowed = [m for m in ranking if m in self.candidates and m not in self.rated[user]]
+        return ndcg_at_k(allowed, self.relevant[user], 5)
+
+
+def make_picks_data() -> PicksData:
     relevant_rating = load_config("evaluation")["relevant_rating"]
     ratings, catalog = load_ratings_and_catalog()
     data = validation_data(ratings, release_dates_by_movie_id(catalog), "window_start")
@@ -76,18 +94,24 @@ def evaluate_picks() -> None:
     relevant = hits.groupby("user_id")["movie_id"].agg(set).to_dict()
     users = sorted(u for u in relevant if num_liked.get(u, 0) >= max(PICKS))
     table, pseudo_ids = replace_by_picks(history, users, PICKS, relevant_rating)
+    return PicksData(catalog, table, pseudo_ids, users, candidates, rated, relevant)
+
+
+def evaluate_picks() -> None:
+    data = make_picks_data()
+    catalog, users = data.catalog, data.users
+    relevant_rating = load_config("evaluation")["relevant_rating"]
     print(f"{len(users)} of the T0 users liked at least {max(PICKS)} films before the cutoff")
 
     models, scores = build_models(catalog, relevant_rating), {}
     for name in MODELS:
         model = models[name]()
-        model.fit(table)
+        model.fit(data.table)
         for n in PICKS:
             ndcg = []
             for user in users:
-                ranking = [i.movie_id for i in model.recommend(pseudo_ids[user, n], len(catalog))]
-                allowed = [m for m in ranking if m in candidates and m not in rated[user]]
-                ndcg.append(ndcg_at_k(allowed, relevant[user], 5))
+                top = model.recommend(data.pseudo_ids[user, n], len(catalog))
+                ndcg.append(data.ndcg(user, [item.movie_id for item in top]))
             scores[name, n] = np.array(ndcg)
         print(f"{name}: done", flush=True)
 
