@@ -18,6 +18,7 @@ import hashlib
 import json
 from dataclasses import dataclass, replace
 from functools import partial
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -50,9 +51,9 @@ ARMS = ("bias", BASELINE, "liked_real", *COMPARED, CONTROL)
 
 
 # ------------------------------------------------------------------------------------- data
-def fit_window(start: str, end: str) -> str:
+def fit_window(start: str, end: str, config_name: str = CONFIG_NAME, work: Path = WORK) -> str:
     """Train without the window's visitors; save the frozen model and the visitors' ratings."""
-    config, rules = load_config(CONFIG_NAME), load_config("data")
+    config, rules = load_config(config_name), load_config("data")
     test_start = load_config("evaluation")["test_start"]
     if pd.Timestamp(end) > pd.Timestamp(test_start):
         raise ValueError("A window must end before the test set starts")
@@ -75,7 +76,7 @@ def fit_window(start: str, end: str) -> str:
     components.fit(train)
     if not components.mf.converged:
         raise RuntimeError("ALS did not converge")
-    folder = WORK / start
+    folder = work / start
     artifact = build_artifact(components, train, catalog, title_vectors(catalog), start)
     save_artifact(artifact, folder / "model")
     columns = components.mf.movie_ids
@@ -113,8 +114,8 @@ class World:
         return self.scorer.artifact.num_rated
 
 
-def load_world(start: str, config: dict) -> World:
-    folder = WORK / start
+def load_world(start: str, config: dict, work: Path = WORK) -> World:
+    folder = work / start
     saved = np.load(folder / "visitors.npz")
     scorer = HybridScorer(load_artifact(folder / "model"))
     visitors = er.Visitors(saved["user_ids"], saved["past"], saved["later"])

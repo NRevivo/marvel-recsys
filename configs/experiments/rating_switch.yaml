@@ -1,0 +1,73 @@
+# When should a visitor's star ratings reach the hybrid? (2026-12-24) Every rule here was written
+# before the first run, and the script refuses to run if the file changes after it.
+#   uv run python scripts/evaluate_switch.py
+#
+# The question came from docs/RATINGS.md, where ratings helped only from about 10 on. That was
+# read off its results, so it is a hypothesis, and this file tests it on years that experiment
+# did not score. Only visitor counts were looked at before writing this. Nothing is tuned here.
+
+data_end: "2017-07-01"          # ratings from this day on are dropped at loading. Later windows,
+                                # validation and test therefore cannot be read.
+windows:                        # all five are evaluation; none is used to choose anything
+  - ["2012-07-01", "2013-07-01"]   # 28 films
+  - ["2013-07-01", "2014-07-01"]   # 30
+  - ["2014-07-01", "2015-07-01"]   # 35
+  - ["2015-07-01", "2016-07-01"]   # 38
+  - ["2016-07-01", "2017-07-01"]   # 43
+
+lengths: [1, 3, 5, 10, 15, 20]
+draws: 5
+seed: 42
+k: 5
+like: 4.0
+dislike: 2.5
+favorite: 4.5                   # only read by code shared with the first experiment
+min_unseen_films: 10            # a visitor with fewer unrated candidates is left out: a top 5 of
+                                # 8 films says nothing
+
+# n = the visitor's ratings that collaborative filtering can use: titles with a film vector.
+# Ratings of series and of films without a vector do not count.
+# score = (1 - w(n)) * favorites-only score + w(n) * star-ratings score, both on the served
+# hybrid's probability scale. Without a favorite, the first is the calibrated best rated list.
+policies:
+  favorites: {kind: never}                 # BASELINE, as served
+  ratings: {kind: always}                  # reference, from the first experiment
+  hard_10: {kind: hard, threshold: 10}     # w = 0 below 10, 1 from 10 on
+  hard_20: {kind: hard, threshold: 20}
+  soft_20: {kind: linear, full_at: 20}     # w = min(1, n / 20): 0.25 at 5, 0.5 at 10. The one
+                                           # weighting function; no other was or will be tried
+
+# Each policy is judged where it differs from the baseline. A visitor's value is the mean over the
+# lengths of the cell that they reach.
+judged_on:
+  hard_10: [10, 15, 20]
+  soft_20: [10, 15, 20]
+  hard_20: [20]
+
+criteria:                       # each policy against favorites; ALL lines of a route must hold
+  # Route 1, more accurate:
+  min_ndcg_gain: 0.01
+  alpha: 0.05                   # Holm-adjusted over the three policies
+  # Route 2, as accurate and more personal. Leads to a decision by the owner, never to a change:
+  max_ndcg_loss: 0.005          # 95% interval of the NDCG@5 difference above -0.005
+  min_personalization_gain: 0.02   # and its 95% interval above 0
+  #   less in common with the best rated list (95% interval below 0), and NDCG@5 above the same
+  #   policy fed with shuffled stars (95% interval above 0)
+  # Both routes:
+  short_lengths: [1, 3, 5]
+  max_short_loss: 0.005         # mean NDCG@5 difference at each short length
+  max_disliked_rise: 0.005
+  max_replaced_at_threshold: 1.0   # of the 5 titles, how many change on average because of the one
+                                   # rating that reaches the threshold (soft: its largest step)
+window_rules:                   # both routes, checked by the code
+  min_visitors: 100             # a year counts only with this many visitors in the judged cell
+  min_counted_windows: 3
+  none_significantly_worse: true   # no counted year with a 95% interval entirely below 0
+  min_share_not_negative: 0.6   # of the counted years, with an NDCG@5 difference of at least 0
+
+# Reported, never used to decide: visitors with 0, 1-2 and 3+ favorites; visitors who marked no
+# favorite or at most 2 although they rated more; visitors who are not in the first experiment.
+few_favorites: 2
+stability_steps: 21             # lists are compared after every single rating up to this many
+
+bootstrap: {resamples: 10000, seed: 42}   # paired; whole users, across all their years
