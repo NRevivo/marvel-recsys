@@ -34,6 +34,7 @@ from recsys.serving.scorer import HybridScorer
 
 OUTPUT = REPO_ROOT / "reports" / "reference" / "api.json"
 WARM_UP = 200
+MAX_DIFFERENCE = 1e-12  # in a score between 0 and 1
 START_LIMIT = 30  # seconds
 JSON = {"Content-Type": "application/json"}
 PICKS_PATH = f"{PREFIX}/recommendations/from-picks"
@@ -98,16 +99,59 @@ def measure(port: int, method: str, path: str, bodies: list[bytes | None], clien
     }  # fmt: skip
 
 
-def check_page(page: dict, picks: list[str], scorer: HybridScorer) -> None:
+def check_page(page: dict, picks: list[str], scorer: HybridScorer) -> float:
+    """Largest score difference from the scorer; raises when an order or a rule is broken.
+
+    On the same computer the difference is 0. Another processor or math library may round the
+    last digit differently.
+    """
     ranked = scorer.recommend(picks, k=1000).ranked
     items = [page["hero"], *(item for s in page["sections"] for item in s["items"])]
     shown = [item["film"]["id"] for item in items]
-    assert len(shown) == len(set(shown)) and not set(shown) & set(picks), picks
+    if len(shown) != len(set(shown)) or set(shown) & set(picks):
+        raise ValueError(f"A repeated or picked title for {picks}")
+    difference = 0.0
     for item in items:
         if item["hybridRank"] is not None:
             expected = ranked[item["hybridRank"] - 1]
-            assert item["film"]["id"] == expected.title_id, picks
-            assert item["score"]["value"] == expected.score, picks  # JSON keeps every digit
+            if item["film"]["id"] != expected.title_id:
+                raise ValueError(f"Rank {item['hybridRank']} differs for {picks}")
+            difference = max(difference, abs(item["score"]["value"] - expected.score))
+    if difference > MAX_DIFFERENCE:
+        raise ValueError(f"Scores differ by {difference} for {picks}")
+    return difference
+
+
+def load_visitors(scorer: HybridScorer) -> dict[int, list[list[str]]]:
+    """Number of picks -> the picks of every simulated visitor, as IMDb ids."""
+    imdb = {t["movie_id"]: t["imdb_id"] for t in scorer.artifact.manifest["titles"]}
+    data = make_picks_data()
+    # The table also holds the real training users: take only the simulated visitors.
+    films = data.table.groupby("user_id")["movie_id"].agg(list)
+    return {
+        n: [[imdb[m] for m in films[data.pseudo_ids[user, n]]] for user in data.users]
+        for n in (1, 3, 5)
+    }
+
+
+def request_bodies(visitors: dict[int, list[list[str]]], picks: int, count: int) -> list[bytes]:
+    everyone = visitors[picks]
+    return [json.dumps({"picks": everyone[i % len(everyone)]}).encode() for i in range(count)]
+
+
+def check_every_page(port: int, visitors: dict, scorer: HybridScorer) -> tuple[dict, dict]:
+    """(shelf statistics, parity) over every simulated visitor."""
+    connection = HTTPConnection("127.0.0.1", port, timeout=10)
+    shelves, difference, count = {}, 0.0, 0
+    for num_picks, everyone in visitors.items():
+        pages = []
+        for picks in everyone:
+            body = json.dumps({"picks": picks}).encode()
+            pages.append(json.loads(call(connection, "POST", PICKS_PATH, body)))
+            difference = max(difference, check_page(pages[-1], picks, scorer))
+        shelves[f"{num_picks}_picks"] = summarize_pages(pages)
+        count += len(pages)
+    return shelves, {"pages": count, "same_titles_and_ranks": True, "max_difference": difference}
 
 
 def summarize_pages(pages: list[dict]) -> dict:
@@ -132,44 +176,23 @@ def main() -> None:
 
     artifact = load_artifact(Settings().artifact_dir)
     scorer = HybridScorer(artifact)
-    imdb = {t["movie_id"]: t["imdb_id"] for t in artifact.manifest["titles"]}
-    data = make_picks_data()
-    # The table also holds the real training users: take only the simulated visitors.
-    films = data.table.groupby("user_id")["movie_id"].agg(list)
-    visitors = {
-        n: [[imdb[m] for m in films[data.pseudo_ids[user, n]]] for user in data.users]
-        for n in (1, 3, 5)
-    }
+    visitors = load_visitors(scorer)
 
     with socket.socket() as free:
         free.bind(("127.0.0.1", 0))
         port = free.getsockname()[1]
     server, start_seconds = start_server(port)
     try:
-        connection = HTTPConnection("127.0.0.1", port, timeout=10)
-        shelves = {}
-        for num_picks, everyone in visitors.items():
-            pages = []
-            for picks in everyone:
-                assert len(picks) == num_picks
-                body = json.dumps({"picks": picks}).encode()
-                pages.append(json.loads(call(connection, "POST", PICKS_PATH, body)))
-                check_page(pages[-1], picks, scorer)
-            shelves[f"{num_picks}_picks"] = summarize_pages(pages)
-        size = len(call(connection, "POST", PICKS_PATH, body))
-        print("Parity holds for every page", flush=True)
-
-        def bodies(num_picks: int) -> list[bytes]:
-            everyone = visitors[num_picks]
-            chosen = [everyone[i % len(everyone)] for i in range(args.requests)]
-            return [json.dumps({"picks": picks}).encode() for picks in chosen]
-
-        measure(port, "POST", PICKS_PATH, bodies(3)[:WARM_UP], 1)
+        shelves, parity = check_every_page(port, visitors, scorer)
+        three = request_bodies(visitors, 3, args.requests)
+        five = request_bodies(visitors, 5, args.requests)
+        size = len(call(HTTPConnection("127.0.0.1", port), "POST", PICKS_PATH, five[0]))
+        measure(port, "POST", PICKS_PATH, three[:WARM_UP], 1)
         gets = [None] * args.requests
         latency = {
-            "from_picks_3": measure(port, "POST", PICKS_PATH, bodies(3), 1),
-            "from_picks_5": measure(port, "POST", PICKS_PATH, bodies(5), 1),
-            "from_picks_3_8_clients": measure(port, "POST", PICKS_PATH, bodies(3), 8),
+            "from_picks_3": measure(port, "POST", PICKS_PATH, three, 1),
+            "from_picks_5": measure(port, "POST", PICKS_PATH, five, 1),
+            "from_picks_3_8_clients": measure(port, "POST", PICKS_PATH, three, 8),
             "search": measure(port, "GET", f"{PREFIX}/movies/search?q=spider", gets, 1),
             "catalog": measure(port, "GET", f"{PREFIX}/catalog", gets, 1),
             "heroes": measure(port, "GET", f"{PREFIX}/heroes", gets, 1),
@@ -188,7 +211,7 @@ def main() -> None:
         "server_memory_mb": int(rss) / 1024,
         "recommendation_response_kb": size / 1024,
         "latency": latency,
-        "pages_match_the_scorer": True,
+        "parity": parity,
         "shelves": shelves,
     }
     OUTPUT.write_text(json.dumps(result, indent=2) + "\n")

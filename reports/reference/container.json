@@ -1,0 +1,88 @@
+{
+  "note": "One processor, 512 MB, client on the same computer. Test set not used.",
+  "inside": {
+    "uid": 10001,
+    "machine": "aarch64",
+    "python": "3.12.16",
+    "unwanted_packages": [],
+    "writable_folders": [],
+    "packages": 17,
+    "files": [
+      "/app/catalog/app_catalog.json",
+      "/app/catalog/characters.json",
+      "/app/model/arrays.npz",
+      "/app/model/manifest.json",
+      "/app/src/recsys/__init__.py",
+      "/app/src/recsys/api/__init__.py",
+      "/app/src/recsys/api/__main__.py",
+      "/app/src/recsys/api/app.py",
+      "/app/src/recsys/api/catalog.py",
+      "/app/src/recsys/api/healthcheck.py",
+      "/app/src/recsys/api/schemas.py",
+      "/app/src/recsys/serving/__init__.py",
+      "/app/src/recsys/serving/artifact.py",
+      "/app/src/recsys/serving/page.py",
+      "/app/src/recsys/serving/scorer.py"
+    ]
+  },
+  "health": "healthy",
+  "parity": {
+    "pages": 1752,
+    "same_titles_and_ranks": true,
+    "max_difference": 2.1649348980190553e-15
+  },
+  "image": {
+    "download_mb": 75.162698,
+    "unpacked_mb": 268.5952
+  },
+  "latency": {
+    "from_picks_3": {
+      "clients": 1,
+      "requests": 5000,
+      "p50_ms": 1.2240625,
+      "p95_ms": 1.39138545,
+      "p99_ms": 1.7479557500000007,
+      "requests_per_second": 816.1746944054116
+    },
+    "from_picks_3_8_clients": {
+      "clients": 8,
+      "requests": 5000,
+      "p50_ms": 4.7102505,
+      "p95_ms": 9.4898497,
+      "p99_ms": 9.996322410000001,
+      "requests_per_second": 1428.2115702546498
+    },
+    "search": {
+      "clients": 1,
+      "requests": 5000,
+      "p50_ms": 0.6167294999999999,
+      "p95_ms": 0.7979181,
+      "p99_ms": 1.1435096700000011,
+      "requests_per_second": 1554.050035039834
+    },
+    "health": {
+      "clients": 1,
+      "requests": 5000,
+      "p50_ms": 0.44056249999999997,
+      "p95_ms": 0.6150021,
+      "p99_ms": 0.7781853300000005,
+      "requests_per_second": 2105.000808308883
+    }
+  },
+  "memory_mb": {
+    "after_loading": 44.0625,
+    "after_requests": 46.609375,
+    "highest": 58.62890625
+  },
+  "stop": {
+    "seconds": 0.48510329201235436,
+    "exit_code": 0
+  },
+  "port_from_environment": "healthy",
+  "wrong_model": "exit code 3",
+  "startup_seconds": {
+    "median": 0.5691931040055351,
+    "max": 0.6442732920113485,
+    "starts": 10
+  }
+}

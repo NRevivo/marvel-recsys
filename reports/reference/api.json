@@ -3,68 +3,72 @@
   "model_version": "2022-07-01-1de808e2a2",
   "machine": "Darwin arm64, 1 math thread",
   "python": "3.12.3",
-  "start_to_healthy_seconds": 0.5618213329871651,
-  "server_memory_mb": 81.765625,
-  "recommendation_response_kb": 19.51953125,
+  "start_to_healthy_seconds": 0.5883688330068253,
+  "server_memory_mb": 84.5,
+  "recommendation_response_kb": 20.3037109375,
   "latency": {
     "from_picks_3": {
       "clients": 1,
       "requests": 5000,
-      "p50_ms": 0.6834585,
-      "p95_ms": 0.7733979000000001,
-      "p99_ms": 0.9109625900000001,
-      "requests_per_second": 1447.822905543133
+      "p50_ms": 0.671583,
+      "p95_ms": 0.7503559500000001,
+      "p99_ms": 0.8548829200000002,
+      "requests_per_second": 1479.3590943031236
     },
     "from_picks_5": {
       "clients": 1,
       "requests": 5000,
-      "p50_ms": 0.7100415,
-      "p95_ms": 0.78866605,
-      "p99_ms": 0.9006695,
-      "requests_per_second": 1369.4273763326692
+      "p50_ms": 0.69875,
+      "p95_ms": 0.78051665,
+      "p99_ms": 0.8872110700000001,
+      "requests_per_second": 1420.9434658635466
     },
     "from_picks_3_8_clients": {
       "clients": 8,
       "requests": 5000,
-      "p50_ms": 3.9531454999999998,
-      "p95_ms": 7.93893335,
-      "p99_ms": 8.20647066,
-      "requests_per_second": 1745.4935937348157
+      "p50_ms": 3.882583,
+      "p95_ms": 7.78826105,
+      "p99_ms": 7.929475330000002,
+      "requests_per_second": 1799.746415517186
     },
     "search": {
       "clients": 1,
       "requests": 5000,
-      "p50_ms": 0.195125,
-      "p95_ms": 0.2226271,
-      "p99_ms": 0.2482171700000002,
-      "requests_per_second": 5030.1901498968255
+      "p50_ms": 0.188,
+      "p95_ms": 0.21283715,
+      "p99_ms": 0.23466783,
+      "requests_per_second": 5221.03740078229
     },
     "catalog": {
       "clients": 1,
       "requests": 5000,
-      "p50_ms": 0.317792,
-      "p95_ms": 0.36533605,
-      "p99_ms": 0.38100084,
-      "requests_per_second": 3094.41980056828
+      "p50_ms": 0.290167,
+      "p95_ms": 0.356875,
+      "p99_ms": 0.37012833000000006,
+      "requests_per_second": 3336.1495061551864
     },
     "heroes": {
       "clients": 1,
       "requests": 5000,
-      "p50_ms": 0.427042,
-      "p95_ms": 0.4611271,
-      "p99_ms": 0.4994630000000001,
-      "requests_per_second": 2130.1442898824675
+      "p50_ms": 0.4211045,
+      "p95_ms": 0.44504405,
+      "p99_ms": 0.47991742,
+      "requests_per_second": 2185.213884669494
     },
     "health": {
       "clients": 1,
       "requests": 5000,
-      "p50_ms": 0.109584,
-      "p95_ms": 0.12166605,
-      "p99_ms": 0.14526084000000022,
-      "requests_per_second": 9111.517006332317
+      "p50_ms": 0.098417,
+      "p95_ms": 0.11466905000000001,
+      "p99_ms": 0.14366600999999998,
+      "requests_per_second": 10078.837493629351
     }
   },
-  "pages_match_the_scorer": true,
+  "parity": {
+    "pages": 1752,
+    "same_titles_and_ranks": true,
+    "max_difference": 0.0
+  },
   "shelves": {
     "1_picks": {
       "visitors": 584,
