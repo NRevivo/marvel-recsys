@@ -39,13 +39,19 @@ from recsys.pipeline import (
 )
 
 OUTPUT_DIR = REPO_ROOT / "data" / "reports" / "rolling"
-SLOW_MODELS = ("MF NumPy (SGD)", "MF PyTorch (MSE)", "MF PyTorch (BPR)")
+# Models with a cache of their own: slow ones, and ones added after the shared group was run.
+SEPARATE_MODELS = ("MF NumPy (SGD)", "MF PyTorch (MSE)", "MF PyTorch (BPR)", "Two-Tower")
 REFERENCE = "MF NumPy (ALS)"
+# Group -> its models with an answer for a user with no history (reported apart).
+NEW_USER_MODELS = {
+    "shared": ("Popularity (liked count)", "Bias baseline", "Hybrid (adaptive)"),
+    "Two-Tower": ("Two-Tower",),
+}
 
 
 def run(number: int, group: str, output_dir: Path) -> str:
-    """One month, one group: "shared" (hybrids and everything they are made of) or one slow
-    model. Saves one row per request and model."""
+    """One month, one group: "shared" (hybrids and everything they are made of) or one
+    separate model. Saves one row per request and model."""
     ratings, catalog = load_ratings_and_catalog()
     release_dates = release_dates_by_movie_id(catalog)
     step = rolling_steps(ratings, release_dates, "validation", only=number)[0]
@@ -54,7 +60,7 @@ def run(number: int, group: str, output_dir: Path) -> str:
     components = make_hybrid_components(film_vectors_by_movie_id(catalog), relevant_rating)
     models = {name: make() for name, make in build_models(
         catalog, relevant_rating, components).items()
-        if (name == group) or (group == "shared" and name not in SLOW_MODELS)}  # fmt: skip
+        if (name == group) or (group == "shared" and name not in SEPARATE_MODELS)}  # fmt: skip
     if group == "shared":
         ablations = make_hybrid_ablations(components)
         models |= {f"ablation: {name}": model for name, model in ablations.items()}
@@ -71,8 +77,13 @@ def run(number: int, group: str, output_dir: Path) -> str:
             output_dir / f"step_{number:02d}_scores.npz",
             lambda p: np.savez_compressed(p, **vars(scores)),
         )
-        new_users = _new_user_rows(models, step, release_dates)
-        write_atomically(output_dir / f"step_{number:02d}_new_users.parquet", new_users.to_parquet)
+    new_user_models = NEW_USER_MODELS.get(group)
+    if new_user_models:
+        new_users = _new_user_rows({n: models[n] for n in new_user_models}, step, release_dates)
+        write_atomically(
+            output_dir / f"step_{number:02d}_{_new_users_file(group)}.parquet",
+            new_users.to_parquet,
+        )
     # Written last: this file is what marks the month as finished.
     write_atomically(
         output_dir / f"step_{number:02d}_{_slug(group)}.parquet", pd.concat(tables).to_parquet
@@ -83,12 +94,16 @@ def run(number: int, group: str, output_dir: Path) -> str:
 def _new_user_rows(models: dict, step, release_dates: pd.Series) -> pd.DataFrame:
     """Users with no usable history: only models with an answer for an unknown user."""
     dates, rows = release_dates.to_dict(), []
-    for name in ("Popularity (liked count)", "Bias baseline", "Hybrid (adaptive)"):
-        ranking = [i.movie_id for i in models[name].recommend(-1, len(release_dates))]
+    for name, model in models.items():
+        ranking = [i.movie_id for i in model.recommend(-1, len(release_dates))]
         for request in step.unknown_user_requests:
             top = eligible_ranking(ranking, request, dates)
             rows.append((name, request.user_id, ndcg_at_k(top, request.liked, 5)))
     return pd.DataFrame(rows, columns=["model", "user_id", "ndcg@5"])
+
+
+def _new_users_file(group: str) -> str:
+    return "new_users" if group == "shared" else f"new_users_{_slug(group)}"
 
 
 def _slug(group: str) -> str:
@@ -98,7 +113,7 @@ def _slug(group: str) -> str:
 def report(output_dir: Path, num_steps: int) -> None:
     config, ks = load_config("rolling"), load_config("evaluation")["ks"]
     buckets = config["item_count_buckets"]
-    groups = [_slug(g) for g in ("shared", *SLOW_MODELS)]
+    groups = [_slug(g) for g in ("shared", *SEPARATE_MODELS)]
     rows = pd.concat(
         pd.read_parquet(output_dir / f"step_{n:02d}_{g}.parquet").assign(step=n)
         for n in range(num_steps)
@@ -132,17 +147,31 @@ def report(output_dir: Path, num_steps: int) -> None:
         print(f"\n{pd.DataFrame(summary).T.to_string()}")
 
     print("\nNDCG@5 by month (tuning never saw this window):")
-    names = ["Bias baseline", "Content-based", REFERENCE, "Hybrid (fixed)", "Hybrid (adaptive)"]
+    names = [
+        "Bias baseline",
+        "Content-based",
+        REFERENCE,
+        "Two-Tower",
+        "Hybrid (fixed)",
+        "Hybrid (adaptive)",
+    ]
     monthly = {name: by_model[name].groupby("step")["ndcg@5"].mean() for name in names}
     print(pd.DataFrame(monthly).round(3).to_string())
 
-    gain = clustered_difference(
-        by_model["Hybrid (adaptive)"]["ndcg@5"], by_model["Hybrid (fixed)"]["ndcg@5"],
-        by_model["Hybrid (fixed)"]["user_id"],
-    )  # fmt: skip
-    print(f"\nAdaptive - fixed: {gain[0]:+.4f} ± {gain[1]:.4f}")
+    print("\nNDCG@5 minus another model:")
+    for a, b in (
+        ("Hybrid (adaptive)", "Hybrid (fixed)"),
+        ("Two-Tower", "Hybrid (fixed)"),
+        ("Two-Tower", "MF PyTorch (BPR)"),
+    ):
+        gain, error = clustered_difference(
+            by_model[a]["ndcg@5"], by_model[b]["ndcg@5"], by_model[b]["user_id"]
+        )
+        print(f"  {a} - {b}: {gain:+.4f} ± {error:.4f}")
     new_users = pd.concat(
-        pd.read_parquet(output_dir / f"step_{n:02d}_new_users.parquet") for n in range(num_steps)
+        pd.read_parquet(output_dir / f"step_{n:02d}_{_new_users_file(group)}.parquet")
+        for n in range(num_steps)
+        for group in NEW_USER_MODELS
     )
     print("New users (no usable history), NDCG@5:")
     print(new_users.groupby("model")["ndcg@5"].agg(["mean", "size"]).round(4).to_string())
@@ -179,7 +208,7 @@ def report_calibration(output_dir: Path, num_steps: int) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--timeout", type=float, default=20, help="minutes allowed per fit")
-    parser.add_argument("--groups", nargs="*", default=["shared", *SLOW_MODELS])
+    parser.add_argument("--groups", nargs="*", default=["shared", *SEPARATE_MODELS])
     parser.add_argument("--fit-only", action="store_true", help="fill the cache, no report")
     parser.add_argument("--limit", type=int, help="fit at most this many, then stop")
     args = parser.parse_args()

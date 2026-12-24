@@ -1,0 +1,27 @@
+# Predefined ladder for the two-tower model (2026-12-24), scored on the TUNING window of
+# configs/rolling.yaml (2018-07 to 2019-07, inside the training data). Validation is not used.
+#   uv run python scripts/tune_two_tower.py
+# Every variant adds one part to the one before it; each is run with both history modes.
+# Selection rule, fixed before running: the simplest variant (first in this list, then
+# history "others") within one clustered standard error of the best NDCG@5.
+fixed:
+  dim: 32                 # as k in the matrix factorization
+  learning_rate: 0.01     # picked on held-out users' loss, first tuning month: 0.001, 0.003, 0.01
+  weight_decay: 0.0
+  batch_size: 1024
+  max_epochs: 100
+  patience: 3
+  max_decays: 2
+  tolerance: 1.0e-4
+  held_out_users: 0.05
+  init_std: 0.05
+  seed: 42
+
+variants:
+  ids: {use_features: false}
+  features: {use_features: true, id_dropout: 0.2}
+  age: {use_features: true, id_dropout: 0.2, age_edges_days: [30, 180, 365, 1095]}
+  mlp: {use_features: true, id_dropout: 0.2, age_edges_days: [30, 180, 365, 1095], hidden: 64}
+  dropout: {use_features: true, id_dropout: 0.2, age_edges_days: [30, 180, 365, 1095], hidden: 64, dropout: 0.2}
+
+history: [others, past]

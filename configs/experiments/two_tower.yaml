@@ -1,0 +1,24 @@
+# Two-tower ladder on validation (T0 and T1), 3 seeds. Run with:
+#   uv run python scripts/run_experiments.py two_tower
+# For the results table only: the model was already chosen on the tuning window
+# (two_tower_tuning.yaml, variant "age" with history "past" = configs/two_tower.yaml).
+model: two_tower
+fixed:
+  dim: 32
+  learning_rate: 0.01
+  weight_decay: 0.0
+  batch_size: 1024
+  max_epochs: 100
+  patience: 3
+  max_decays: 2
+  tolerance: 1.0e-4
+  held_out_users: 0.05
+  init_std: 0.05
+  history: past
+seeds: [42, 0, 1]
+variants:
+  ids: {use_features: false}
+  features: {use_features: true, id_dropout: 0.2}
+  age: {use_features: true, id_dropout: 0.2, age_edges_days: [30, 180, 365, 1095]}
+  mlp: {use_features: true, id_dropout: 0.2, age_edges_days: [30, 180, 365, 1095], hidden: 64}
+  dropout: {use_features: true, id_dropout: 0.2, age_edges_days: [30, 180, 365, 1095], hidden: 64, dropout: 0.2}

@@ -1,5 +1,6 @@
 """The committed experiment configs still describe the reported runs, and stay off the test set."""
 
+import inspect
 import json
 import sys
 
@@ -9,9 +10,11 @@ import pytest
 from recsys import pipeline
 from recsys.models.mf import MatrixFactorization
 from recsys.models.torch_mf import TorchMF
+from recsys.models.two_tower import TwoTowerRecommender
 
 sys.path.insert(0, str(pipeline.REPO_ROOT / "scripts"))
 from run_experiments import EXPERIMENTS, planned_runs  # noqa: E402
+from tune_two_tower import planned_variants  # noqa: E402
 
 
 @pytest.mark.parametrize("name", EXPERIMENTS)
@@ -20,9 +23,20 @@ def test_every_planned_run_has_a_reported_reference_and_valid_settings(name):
     reference = json.loads((pipeline.REPO_ROOT / "reports/reference" / f"{name}.json").read_text())
     runs = planned_runs(config)
     assert set(runs) == set(reference)
+    if config["model"] == "two_tower":  # needs the generated catalog, so check names only
+        known = {*inspect.signature(TwoTowerRecommender).parameters, "use_features"}
+        assert all(set(settings) <= known for settings in runs.values())
+        return
     model = MatrixFactorization if config["model"] == "numpy_mf" else TorchMF
     for settings in runs.values():
         model(**settings)
+
+
+def test_the_two_tower_config_is_the_variant_chosen_on_the_tuning_window():
+    chosen = pipeline.load_config("two_tower")
+    tuned = planned_variants(pipeline.load_config("experiments/two_tower_tuning"))
+    assert chosen == tuned["age_past"]
+    assert chosen == planned_runs(pipeline.load_config("experiments/two_tower"))["age_s42"]
 
 
 def test_the_chosen_mf_config_is_one_of_the_searched_ones():

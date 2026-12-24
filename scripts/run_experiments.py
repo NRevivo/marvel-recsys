@@ -3,6 +3,7 @@
     uv run python scripts/run_experiments.py mf_search          # NumPy, SGD and ALS, 24 runs
     uv run python scripts/run_experiments.py torch_mf           # PyTorch, MSE and BPR, 11 runs
     uv run python scripts/run_experiments.py mf_learning_rate   # training objective only
+    uv run python scripts/run_experiments.py two_tower          # two-tower ladder, 3 seeds
     uv run python scripts/run_experiments.py mf_search --only k32_l0.1   # a subset
     uv run python scripts/run_experiments.py mf_search --check           # compare, do not train
 
@@ -34,13 +35,14 @@ from recsys.pipeline import (
     AlreadyFitted,
     load_config,
     load_ratings_and_catalog,
+    make_two_tower,
     release_dates_by_movie_id,
     validation_data,
 )
 
 matplotlib.use("Agg")  # files only, no window
 
-EXPERIMENTS = ("mf_search", "torch_mf", "mf_learning_rate")
+EXPERIMENTS = ("mf_search", "torch_mf", "mf_learning_rate", "two_tower")
 COMPARED = ("epochs", "final_objective", "val_rmse", "T0_ndcg5", "T1_ndcg5")
 
 
@@ -65,6 +67,8 @@ def execute(name: str, settings: dict, config: dict, output_dir: Path) -> str:
     history = scenarios["T0"].history
     if config["model"] == "numpy_mf":
         model = MatrixFactorization(**settings)
+    elif config["model"] == "two_tower":
+        model = make_two_tower(catalog, settings)
     else:
         model = TorchMF(**settings, release_dates=release_dates)
     start = time.perf_counter()
@@ -79,7 +83,7 @@ def execute(name: str, settings: dict, config: dict, output_dir: Path) -> str:
     }
     if not config.get("training_only"):
         fitted = AlreadyFitted(model)
-        if settings.get("loss") != "bpr":
+        if hasattr(model, "predict") and settings.get("loss") != "bpr":
             errors = evaluate_rating_prediction(fitted, history, scenarios["T0"].target)
             result |= {"val_rmse": errors.rmse, "val_mae": errors.mae}
         for label, data in scenarios.items():
@@ -107,6 +111,7 @@ def plot_curves(results: dict[str, dict], path: Path) -> None:
     """Training curves of the first seed of each variant, one panel per logged quantity."""
     labels = {
         "objective": "Training objective",
+        "held_out_loss": "Loss on held-out users",
         "gradient_norm": "Gradient norm",
         "factor_term_std": "Spread of the taste term p·q",
         "learning_rate": "Learning rate",
@@ -177,7 +182,10 @@ def main() -> None:
         raise SystemExit("No finished runs. Run without --check first.")
     plot_curves(results, output_dir / "training_curves.png")
     reference_path = REPO_ROOT / "reports" / "reference" / f"{args.experiment}.json"
-    compare(results, json.loads(reference_path.read_text()))
+    if reference_path.exists():
+        compare(results, json.loads(reference_path.read_text()))
+    else:
+        print(f"No reported numbers yet ({reference_path.name}): nothing to compare with")
     _print_seed_summary(results)
 
 

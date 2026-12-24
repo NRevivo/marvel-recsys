@@ -4,6 +4,7 @@ Usage:
     uv run python scripts/evaluate.py           # validation: fit on train, score validation
     uv run python scripts/evaluate.py --final   # test: fit on train + validation, score test
     uv run python scripts/evaluate.py --ablation                   # hybrid, one part off at a time
+    uv run python scripts/evaluate.py --models Two-Tower --reference "Hybrid (fixed)"  # only these
     uv run python scripts/evaluate.py --availability none          # original protocol
     uv run python scripts/evaluate.py --availability window_start  # T0 only
     uv run python scripts/evaluate.py --availability window_end    # T1 only
@@ -56,6 +57,8 @@ def main() -> None:
     parser.add_argument(
         "--ablation", action="store_true", help="score the hybrid with one part removed at a time"
     )
+    parser.add_argument("--models", nargs="*", help="score only these (and the reference)")
+    parser.add_argument("--reference", help="model the others are compared with, user by user")
     parser.add_argument("--timeout", type=float, default=60, help="minutes allowed in total")
     parser.add_argument(
         "--resume", action="store_true", help="reuse models finished by an interrupted run"
@@ -107,6 +110,11 @@ def evaluate_all(args: argparse.Namespace) -> None:
         models = {name: lambda name=name: variants[name] for name in variants}
     else:
         models = build_models(catalog, eval_config["relevant_rating"])
+    reference = args.reference or ("Full adaptive" if args.ablation else "MF NumPy (ALS)")
+    wanted = {*(args.models or models), reference}
+    if unknown := wanted - set(models):
+        raise SystemExit(f"Unknown models {sorted(unknown)}; choose from {list(models)}")
+    models = {name: make for name, make in models.items() if name in wanted}
     # Finished models are saved until the whole table is printed. They are reused only with
     # --resume, so a result from older code or settings cannot slip in unnoticed.
     run_name = f"{data.target_name}_{'-'.join(modes)}_{'ablation' if args.ablation else 'models'}"
@@ -166,7 +174,7 @@ def evaluate_all(args: argparse.Namespace) -> None:
                 f"{sorted(title_of[m] for m in mode_data.unavailable_movie_ids)}"
             )
         print_tables(reports[mode], rating_results, fit_seconds)
-        print_paired(reports[mode], "Full adaptive" if args.ablation else "MF NumPy (ALS)")
+        print_paired(reports[mode], reference)
     shutil.rmtree(checkpoint_dir)
 
 
