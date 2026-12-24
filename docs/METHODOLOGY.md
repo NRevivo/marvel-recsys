@@ -164,7 +164,7 @@ statistic is (hits of a - hits of b) / liked films.
   one is chosen.
 - More than 110 settings of the single models were scored on validation, so their validation
   scores are optimistic.
-- The test set will be scored once, after all models are chosen. No test number will change a
+- The test set was scored once, after all models were chosen ([results](FINAL_RESULTS.md)). No test number changes a
   setting. Metrics, comparisons, success criteria and statistics were fixed in advance:
   [FINAL_EVALUATION.md](FINAL_EVALUATION.md).
 

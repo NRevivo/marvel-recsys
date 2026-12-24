@@ -81,6 +81,7 @@ entry in `build_models`.
 | `tune_hybrid` | Fits calibration and weights. |
 | `evaluate` | T0 and T1 tables and the ablation. |
 | `analyze_errors`, `plot_errors` | Where the frozen hybrid is right and wrong, on validation ([ERROR_ANALYSIS.md](ERROR_ANALYSIS.md)). |
+| `summarize_final` | Validation next to test, from the saved results ([FINAL_RESULTS.md](FINAL_RESULTS.md)). |
 | `final_evaluation` | The final evaluation: freeze, rehearsal on validation, one test run. |
 | `evaluate_rolling` | Rolling table, ablation and calibration check. |
 | `tune_two_tower` | Chooses the Two-Tower variant on the tuning window, writes `configs/two_tower.yaml`. |

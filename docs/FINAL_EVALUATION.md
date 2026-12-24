@@ -1,5 +1,7 @@
 # The final evaluation: protocol
 
+*The test has since been run, once: see [FINAL_RESULTS.md](FINAL_RESULTS.md). The text below is as it was before.*
+
 **Written before the test set was scored.** Everything so far was chosen on validation, where more than
 110 settings were tried, so the validation scores are optimistic. The test set (July 2022 to October 2023)
 gives one number that no choice has seen. It is scored once.
@@ -120,7 +122,7 @@ All 12 models gave the NDCG@5 already reported in [RESULTS.md](RESULTS.md), on T
 | 4 | Content-based, T1 | +0.1902 | 0.1699 to 0.2101 | 0.0004 | passes |
 
 This shows that the procedure works. It is not evidence for the hybrid, because the hybrid was chosen on this data.
-The p-values are the smallest that 10,000 permutations can give (1 / 10,001), times four.
+With 10,000 random permutations the smallest possible p-value is 1 / 10,001; Holm multiplies it by four, which gives 0.0004.
 
 **The rehearsal found a mistake.** In the first run the four models trained with SGD differed from the reported scores
 by up to 0.006, while all the others were identical. The history had the same rows in another order, and SGD shuffles
