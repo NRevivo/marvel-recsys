@@ -2,14 +2,18 @@
 
 import json
 import re
+import socket
 import subprocess
 import sys
+import tomllib
+from dataclasses import replace
 
 import pytest
 from fastapi.testclient import TestClient
 from serving_world import RATED, TITLES, ids, title_id, write_files
 
 from recsys.api.app import Settings, create_app
+from recsys.api.healthcheck import is_healthy
 from recsys.api.schemas import Film
 from recsys.pipeline import REPO_ROOT
 from recsys.serving.artifact import load_artifact
@@ -258,3 +262,55 @@ def test_the_real_model_serves_an_x_men_fan():
     assert [s["id"] for s in body["sections"]] == [
         "because_you_liked", "explore", "fan_favorites", "something_different",
     ]  # fmt: skip
+
+
+# -------------------------------------------------------------------- configuration, container
+def test_settings_come_from_the_environment(monkeypatch):
+    monkeypatch.setenv("RECSYS_ARTIFACT_DIR", "/somewhere/model")
+    monkeypatch.setenv("RECSYS_MODEL_VERSION", "v1")
+    monkeypatch.setenv("RECSYS_CORS_ORIGINS", "https://a.example/, http://localhost:5173")
+    monkeypatch.setenv("RECSYS_IMAGES_DIR", "")  # empty counts as not set
+    settings = Settings.from_environment()
+    assert str(settings.artifact_dir) == "/somewhere/model" and settings.model_version == "v1"
+    assert settings.cors_origins == ("https://a.example", "http://localhost:5173")
+    assert settings.images_dir == Settings().images_dir
+
+
+def test_another_model_version_stops_the_start(settings):
+    version = load_artifact(settings.artifact_dir).manifest["model_version"]
+    with TestClient(create_app(replace(settings, model_version=version))) as client:
+        assert client.get("/health").json()["modelVersion"] == version
+    wrong = create_app(replace(settings, model_version="other"))
+    with pytest.raises(RuntimeError, match="Expected model other"), TestClient(wrong):
+        pass
+
+
+def test_browsers_on_other_sites_are_allowed_only_when_listed(settings, client):
+    ask = {"Origin": "https://app.example", "Access-Control-Request-Method": "POST"}
+    assert "access-control-allow-origin" not in client.options(PICKS_URL, headers=ask).headers
+    app = create_app(replace(settings, cors_origins=("https://app.example",)))
+    with TestClient(app) as open_client:
+        allowed = open_client.options(PICKS_URL, headers=ask)
+        assert allowed.headers["access-control-allow-origin"] == "https://app.example"
+        other = open_client.options(PICKS_URL, headers=ask | {"Origin": "https://bad.example"})
+        assert "access-control-allow-origin" not in other.headers
+
+
+def test_healthcheck_without_a_server_is_unhealthy():
+    with socket.socket() as free:
+        free.bind(("127.0.0.1", 0))  # bound but not listening: connections are refused
+        assert not is_healthy(free.getsockname()[1])
+
+
+def test_the_image_installs_no_training_packages():
+    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text())["project"]
+    names = {re.split(r"[><=\[]", d)[0] for d in project["dependencies"]}
+    assert names == {"numpy", "fastapi", "uvicorn", "uvloop", "httptools"}
+
+
+def test_docker_gets_only_listed_files():
+    lines = (REPO_ROOT / ".dockerignore").read_text().splitlines()
+    rules = [line for line in lines if line and not line.startswith("#")]
+    assert rules[0] == "*"  # everything is out unless a later line lets it in
+    allowed = [rule for rule in rules if rule.startswith("!")]
+    assert not [rule for rule in allowed if re.search(r"env|context/|CLAUDE|images|raw", rule)]
