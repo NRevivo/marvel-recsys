@@ -2,7 +2,8 @@
 
 **Every number on this page is a validation result** (July 2021 to June 2022), except the
 tuning numbers of the hybrid and the Two-Tower and the gated hybrid experiment, which use earlier
-windows inside the training data. The test set has not been scored. The protocol is described in [METHODOLOGY.md](METHODOLOGY.md).
+windows inside the training data. The test set has not been scored. The protocol is described in [METHODOLOGY.md](METHODOLOGY.md),
+and where the hybrid is right and wrong in [ERROR_ANALYSIS.md](ERROR_ANALYSIS.md).
 
 ## Summary
 

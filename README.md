@@ -231,6 +231,7 @@ After building the data (see [Data](#data)), each command reads its settings and
 | Users with 1, 3 or 5 picks | `uv run python scripts/evaluate_picks.py` | in the script | 7 models once |
 | Model file for serving | `uv run python scripts/export_model.py` (parity also needs `--cutoff 2021-07-01`) | `configs/hybrid.yaml`, `configs/mf.yaml` | 1 fit each |
 | Personalization analysis (after serving parity) | `uv run python scripts/evaluate_personalization.py`, then `plot_personalization.py` | `configs/experiments/personalization.yaml` | none |
+| Error analysis (after `final_evaluation.py --rehearsal`) | `uv run python scripts/analyze_errors.py`, then `plot_errors.py` | none | none |
 | API speed and page checks (needs the model file) | `uv run python scripts/benchmark_api.py` | in the script | none |
 | Container checks, size and speed | `docker compose build`, then `uv run python scripts/benchmark_container.py` | `Dockerfile` | none |
 | Serving parity, speed and size | `uv run python scripts/check_serving_parity.py`, then `benchmark_serving.py` | in the scripts | 2 fits |

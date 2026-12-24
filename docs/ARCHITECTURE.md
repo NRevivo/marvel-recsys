@@ -47,6 +47,7 @@ entry in `build_models`.
 | `models/gated_hybrid` | Rejected experiment: fixed hybrid and Two-Tower mixed by a gate. Not in `build_models`. |
 | `evaluation/metrics`, `evaluator`, `protocol` | Metrics, the T0 / T1 evaluation, what each model may see. |
 | `evaluation/rolling` | Monthly refits, daily eligibility, clustered errors. |
+| `evaluation/errors` | Error analysis from saved lists: random reference, taste diversity, per-film table. |
 | `evaluation/final` | Statistics, verdict and file lock of the final evaluation. |
 | `evaluation/beyond_accuracy` | Personalization, diversity, coverage, novelty and exposure of a set of lists. |
 | `evaluation/hybrid_tuning` | Calibration and weight search on the tuning window. |
@@ -79,6 +80,7 @@ entry in `build_models`.
 | `run_experiments` | Trains the predefined MF and Two-Tower experiments and compares them with `reports/reference/`. |
 | `tune_hybrid` | Fits calibration and weights. |
 | `evaluate` | T0 and T1 tables and the ablation. |
+| `analyze_errors`, `plot_errors` | Where the frozen hybrid is right and wrong, on validation ([ERROR_ANALYSIS.md](ERROR_ANALYSIS.md)). |
 | `final_evaluation` | The final evaluation: freeze, rehearsal on validation, one test run. |
 | `evaluate_rolling` | Rolling table, ablation and calibration check. |
 | `tune_two_tower` | Chooses the Two-Tower variant on the tuning window, writes `configs/two_tower.yaml`. |
