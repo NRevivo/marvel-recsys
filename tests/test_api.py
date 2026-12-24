@@ -1,0 +1,260 @@
+"""The API over HTTP, on the small world of serving_world.py, and on the real files if present."""
+
+import json
+import re
+import subprocess
+import sys
+
+import pytest
+from fastapi.testclient import TestClient
+from serving_world import RATED, TITLES, ids, title_id, write_files
+
+from recsys.api.app import Settings, create_app
+from recsys.api.schemas import Film
+from recsys.pipeline import REPO_ROOT
+from recsys.serving.artifact import load_artifact
+from recsys.serving.scorer import HybridScorer
+
+PICKS_URL = "/api/v1/recommendations/from-picks"
+
+
+@pytest.fixture(scope="module")
+def settings(tmp_path_factory):
+    return Settings(**write_files(tmp_path_factory.mktemp("api")))
+
+
+@pytest.fixture(scope="module")
+def client(settings):
+    with TestClient(create_app(settings)) as client:
+        yield client
+
+
+def post(client, **body):
+    return client.post(PICKS_URL, json=body)
+
+
+# ------------------------------------------------------------------------- recommendations
+def test_recommendations_follow_the_scorer(client, settings):
+    response = post(client, picks=ids(0, 1, 3), shelfSize=5)
+    assert response.status_code == 200
+    body = response.json()
+    ranked = HybridScorer(load_artifact(settings.artifact_dir)).recommend(ids(0, 1, 3), 99).ranked
+    items = [body["hero"], *(i for s in body["sections"] for i in s["items"])]
+    assert len({i["film"]["id"] for i in items}) == len(items)
+    for item in items:
+        if item["hybridRank"] is not None:
+            expected = ranked[item["hybridRank"] - 1]
+            assert item["film"]["id"] == expected.title_id
+            assert item["score"]["value"] == pytest.approx(expected.score, abs=1e-15)
+            assert item["score"]["type"] == "liked_probability"
+            assert sum(item["score"]["parts"].values()) == pytest.approx(expected.score)
+        else:
+            assert item["score"]["type"] == "cosine_similarity"
+
+
+def test_sections_come_in_display_order(client):
+    body = post(client, picks=ids(0, 1, 3), shelfSize=3).json()
+    order = ["because_you_liked", "explore", "fan_favorites", "something_different"]
+    found = [s["id"] for s in body["sections"]]
+    assert found == [s for s in order if s in found]
+    assert {*found, *(h["id"] for h in body["hiddenSections"])} == set(order)
+
+
+def test_no_picks_is_a_valid_request(client):
+    body = post(client, picks=[]).json()
+    assert body["scenario"] == "no_picks" and body["heroStrategy"] == "top_ranked"
+    assert body["taste"] == {"tone": None}
+
+
+def test_everything_picked_gives_an_empty_page_not_an_error(client):
+    response = post(client, picks=ids(*range(TITLES)))
+    assert response.status_code == 200
+    assert response.json()["hero"] is None and response.json()["sections"] == []
+
+
+def test_the_server_remembers_nothing(client):
+    first = post(client, picks=ids(0, 2, 4)).json()
+    post(client, picks=ids(1, 3), hidden=ids(5))
+    assert post(client, picks=ids(0, 2, 4)).json() == first
+
+
+# ---------------------------------------------------------------------------------- errors
+@pytest.mark.parametrize(
+    ("body", "field"),
+    [
+        ({}, "picks"),
+        ({"picks": "tt0000001"}, "picks"),
+        ({"picks": ["59315"]}, "picks.0"),
+        ({"picks": ids(0) * 51}, "picks"),
+        ({"picks": [], "shelfSize": 0}, "shelfSize"),
+        ({"picks": [], "shelfSize": 11}, "shelfSize"),
+        ({"picks": [], "userId": 7}, "userId"),
+        ({"picks": ids(0), "hidden": ids(0)}, None),
+    ],
+)
+def test_invalid_bodies(client, body, field):
+    response = client.post(PICKS_URL, json=body)
+    error = response.json()["error"]
+    assert response.status_code == 422 and error["code"] == "validation_error"
+    assert error["details"][0]["field"] == field
+
+
+def test_unknown_titles_are_named(client):
+    error = post(client, picks=[title_id(0), "tt9999999"]).json()["error"]
+    assert error["code"] == "unknown_title"
+    assert error["details"] == [{"field": None, "message": "tt9999999"}]
+
+
+def test_errors_share_one_shape(client):
+    responses = {
+        "not_found": client.get("/nowhere"),
+        "method_not_allowed": client.get(PICKS_URL),
+        "validation_error": client.post(PICKS_URL, content="{not json"),
+    }
+    for code, response in responses.items():
+        assert set(response.json()) == {"error"}
+        assert set(response.json()["error"]) == {"code", "message", "details"}
+        assert response.json()["error"]["code"] == code
+    assert responses["method_not_allowed"].headers["allow"] == "POST"
+
+
+def test_a_crash_shows_no_internals(settings, monkeypatch):
+    app = create_app(settings)
+    with TestClient(app, raise_server_exceptions=False) as client:
+        monkeypatch.setattr(app.state.service.pages, "build", lambda *_: 1 / 0)
+        response = post(client, picks=[])
+    assert response.status_code == 500
+    assert response.json()["error"]["code"] == "internal_error"
+    assert "division" not in response.text
+
+
+# --------------------------------------------------------------------------------- catalog
+def test_health_and_catalog(client):
+    health = client.get("/health").json()
+    assert health["status"] == "ok" and health["trainingCutoff"] == "2022-07-01"
+    assert (health["titles"], health["ratedTitles"]) == (TITLES, RATED)
+    assert len(client.get("/api/v1/catalog").json()["items"]) == TITLES
+
+
+def test_a_missing_poster_is_a_missing_key_not_null(client):
+    films = client.get("/api/v1/catalog").json()["items"]
+    assert "posterUrl" in films[0] and "posterUrl" not in films[3]
+    body = post(client, picks=ids(1), shelfSize=10).json()
+    shown = [body["hero"], *(i for s in body["sections"] for i in s["items"])]
+    film = next(i["film"] for i in shown if i["film"]["id"] == title_id(3))
+    assert "posterUrl" not in film
+    explore = next(s for s in post(client, picks=ids(0)).json()["sections"] if s["id"] == "explore")
+    unrated = explore["items"][0]
+    assert unrated["hybridRank"] is None  # null on purpose: the key stays
+
+
+@pytest.mark.parametrize(
+    ("params", "expected"),
+    [
+        ({"q": "spiderman"}, ids(0, 1)),
+        ({"q": "Spider-Man"}, ids(0, 1)),
+        ({"q": "amaz spid"}, ids(1)),
+        ({"q": "eternals"}, ids(2)),
+        ({"q": "spider", "kind": "series"}, []),
+        ({"q": "spider", "limit": 1}, ids(0)),
+        ({"q": "spider-man 2001"}, ids(1)),
+        ({"q": "?!"}, []),
+    ],
+)
+def test_search(client, params, expected):
+    items = client.get("/api/v1/movies/search", params=params).json()["items"]
+    assert [film["id"] for film in items] == expected
+
+
+@pytest.mark.parametrize("params", [{}, {"q": ""}, {"q": "x" * 101}, {"q": "a", "kind": "book"}])
+def test_bad_searches(client, params):
+    assert client.get("/api/v1/movies/search", params=params).status_code == 422
+
+
+def test_heroes_keep_lead_and_major_roles_only(client):
+    assert client.get("/api/v1/heroes").json()["items"] == [
+        {"id": "even", "name": "Even", "kind": "character",
+         "titles": [{"id": title_id(0), "role": "lead"}]},
+        {"id": "odd", "name": "Odd", "kind": "mantle",
+         "titles": [{"id": title_id(1), "role": "major"}]},
+    ]  # fmt: skip
+
+
+def test_artwork_serves_known_posters_only(client):
+    image = client.get(f"/artwork/posters/{title_id(0)}.jpg")
+    assert image.content == b"jpeg" and image.headers["content-type"] == "image/jpeg"
+    for path in (
+        f"/artwork/posters/{title_id(1)}.jpg",  # known title, no file
+        "/artwork/posters/..%2Fsecret.txt",
+        f"/artwork/posters/{title_id(0)}.png",
+    ):
+        assert client.get(path).status_code == 404
+    assert client.get("/artwork/other/x.jpg").status_code == 422
+
+
+# ------------------------------------------------------------------------ startup, contract
+def test_model_is_loaded_once_and_a_bad_file_stops_the_start(tmp_path, monkeypatch):
+    import recsys.api.app as module
+
+    settings = Settings(**write_files(tmp_path))
+    calls, load = [], module.load_artifact
+    monkeypatch.setattr(module, "load_artifact", lambda path: calls.append(path) or load(path))
+    with TestClient(create_app(settings)) as client:
+        for _ in range(3):
+            post(client, picks=ids(0))
+    assert len(calls) == 1
+
+    films = json.loads(settings.catalog_path.read_text())
+    settings.catalog_path.write_text(json.dumps(films[1:]))
+    with pytest.raises(RuntimeError, match="different titles"), TestClient(create_app(settings)):
+        pass
+
+
+def test_the_api_loads_no_training_code():
+    code = (
+        "import sys, recsys.api.app;"
+        "bad = {'torch','pandas','scipy','yaml','pyarrow','matplotlib'};"
+        "print(sorted(bad & {m.split('.')[0] for m in sys.modules}),"
+        "sorted({'.'.join(m.split('.')[:2]) for m in sys.modules if m.startswith('recsys.')}))"
+    )
+    out = subprocess.check_output([sys.executable, "-c", code], text=True).strip()
+    assert out == "[] ['recsys.api', 'recsys.serving']"
+
+
+def test_film_is_the_react_type():
+    """Same names, same optional fields as `Film` in the frontend."""
+    source = (REPO_ROOT / "frontend/src/types.ts").read_text()
+    body = re.search(r"export interface Film \{(.*?)\n\}", source, re.S).group(1)
+    typescript = dict(re.findall(r"^  (\w+)(\??):", body, re.M))
+    python = {
+        field.alias or name: "" if field.is_required() else "?"
+        for name, field in Film.model_fields.items()
+    }
+    assert python == typescript
+
+
+def test_openapi_documents_every_endpoint_and_error(client):
+    schema = client.get("/openapi.json").json()
+    assert set(schema["paths"]) == {
+        "/health", "/api/v1/catalog", "/api/v1/movies/search", "/api/v1/heroes",
+        "/api/v1/recommendations/from-picks", "/artwork/{kind}/{file_name}",
+    }  # fmt: skip
+    invalid = schema["paths"][PICKS_URL]["post"]["responses"]["422"]
+    assert invalid["content"]["application/json"]["schema"]["$ref"].endswith("/ErrorResponse")
+
+
+REAL = Settings()
+
+
+@pytest.mark.skipif(
+    not (REAL.artifact_dir.exists() and REAL.catalog_path.exists()), reason="needs the real model"
+)
+def test_the_real_model_serves_an_x_men_fan():
+    with TestClient(create_app(REAL)) as client:
+        body = post(client, picks=["tt0290334", "tt1877832", "tt1270798"]).json()
+        assert len(client.get("/api/v1/catalog").json()["items"]) == 118
+    assert body["hero"]["film"]["title"] == "Logan"
+    assert body["hero"]["explanation"]["sharedCharacters"]
+    assert [s["id"] for s in body["sections"]] == [
+        "because_you_liked", "explore", "fan_favorites", "something_different",
+    ]  # fmt: skip
