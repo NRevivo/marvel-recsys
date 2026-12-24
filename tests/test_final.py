@@ -145,3 +145,12 @@ def test_the_test_set_is_locked(tmp_path, monkeypatch):
         script.check_test_may_run()
     with pytest.raises(SystemExit, match="scored"):
         script.freeze({})
+
+
+def test_the_files_behind_the_final_result_never_change():
+    """The test set was scored once, with these files. data/ is not in git: checked if there."""
+    frozen = json.loads((REPO_ROOT / "configs/final/frozen.json").read_text())["files"]
+    present = [name for name in frozen if (REPO_ROOT / name).exists()]
+    missing = set(frozen) - set(present)
+    assert all(name.startswith("data/") for name in missing)
+    assert fingerprint(REPO_ROOT, present) == {name: frozen[name] for name in present}
