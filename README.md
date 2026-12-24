@@ -8,6 +8,10 @@ personalized Marvel movie recommendations.
 Built on 696K+ MovieLens ratings, the project compares 12 recommendation models, from popularity baselines to neural
 Two-Tower architectures, using temporal evaluation and statistical significance testing.
 
+**[Live demo](https://marvel.noamrevivo.info)**
+
+[![The app: a first recommendation and a shelf chosen from three favorites](https://marvel.noamrevivo.info/screenshots/for-you.jpg)](https://marvel.noamrevivo.info)
+
 **Stack:** Python · NumPy · PyTorch · SciPy · pandas · DuckDB · FastAPI · Docker · React · TypeScript · Tailwind CSS
 
 **Held-out test, July 2022 to October 2023**
@@ -96,6 +100,15 @@ titles in shelves, and hides *Big Hero 6*, which the evaluation includes.
 The server does not need PyTorch or the training code. It loads one versioned model file and computes a taste vector for a new
 visitor from the picks, with NumPy, in about 0.1 ms on a laptop. Tests check its scoring formula against the research code.
 The API is FastAPI in a read-only container; the app is React and TypeScript with types generated from the API.
+
+The [live app](https://marvel.noamrevivo.info) runs the reported model version. After three favorites it opens a personal page; the whole catalog
+can be browsed and filtered.
+
+<p>
+  <img src="https://marvel.noamrevivo.info/screenshots/picker-phone.jpg" height="380" alt="Choosing three favorites on a phone">
+  <img src="https://marvel.noamrevivo.info/screenshots/for-you-phone.jpg" height="380" alt="The personal page on a phone">
+  <img src="https://marvel.noamrevivo.info/screenshots/explore.jpg" height="380" alt="The catalog on a desktop">
+</p>
 
 ## Run it
 

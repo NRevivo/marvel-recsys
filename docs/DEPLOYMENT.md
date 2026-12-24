@@ -1,6 +1,6 @@
 # Deployment
 
-How the app goes to Vercel. **It is not public yet:** a trial version runs behind a login.
+How the app goes to Vercel. It runs at [marvel.noamrevivo.info](https://marvel.noamrevivo.info).
 
 ```bash
 uv run python scripts/build_deploy.py      # writes build/vercel/, uploads nothing
@@ -11,10 +11,10 @@ script builds one folder on a computer that has them ([SETUP.md](SETUP.md)):
 
 | Folder | Content | Served by |
 |---|---|---|
-| `web/` | The built React app and the 825 images that the catalog names | The CDN |
+| `web/` | The built React app, the 825 images that the catalog names and four screenshots for the README | The CDN |
 | `server/` | `recsys.api`, `recsys.serving`, the model file, the title catalog, `requirements.txt` | A Python function |
 
-849 files, 50 MB. Everything is copied by name: raw ratings, keys and training code are not in the folder, and
+853 files, 53 MB. Everything is copied by name: raw ratings, keys and training code are not in the folder, and
 the script stops if it finds an unexpected file type, more than 90 MB, or another model than the one in
 [`deploy/main.py`](../deploy/main.py). `requirements.txt` has the versions of `uv.lock` without the training packages.
 
@@ -39,12 +39,23 @@ With a small local stand-in for these routing rules, on 2026-12-25:
 
 ## Checked on Vercel
 
-A private trial on 2026-12-25, on the free plan, called from a home connection:
+The public version on 2026-12-25, on the free plan, called from a home connection:
 
 - The build takes 20 s. The function is 32 MB and runs in Frankfurt.
-- 40 random sets of favorites gave the same pages as the local container, from the same model version.
-- Waiting time for a recommendations page: median 93 ms, longest 115 ms of 40 requests.
+- 100 random sets of favorites gave the same pages as the local container, from the same model version.
+- Whole time for a recommendations page, with a new connection each time: median 0.24 s, longest 1.04 s.
 - The first call to a new server took 1.2 s without the time to connect (measured once).
 - Pages, images, 404s, security headers and the CDN cache of the catalog behave as described above.
+- The main pages fit phones from 360 pixels wide. At 320 pixels the home and title pages are slightly too wide.
 
-Not checked yet: rate limiting, many visitors at once, and the pages in a browser on the real address.
+There is no rate limit, and many visitors at once were not tested.
+
+## Update the site
+
+A push to GitHub does not change the site. From a clean `main` that passed CI:
+
+```bash
+uv run python scripts/build_deploy.py
+cd build/vercel
+vercel deploy --prod
+```
