@@ -21,7 +21,7 @@ Preview a For you state (the catalog still comes from the API): `?state=loading`
 |---|---|
 | `/` | For you |
 | `/explore?q=&kind=&genre=` | Explore; search and filters live in the address |
-| `/library/watchlist`, `watched`, `favorites`, `not-interested` | My library |
+| `/library/watchlist`, `watched`, `favorites`, `not-interested` | My library. Watched keeps its order and filter: `?sort=rating-high`, `rating-low`, `show=unrated` |
 | `/title/:id` | One title, by IMDb id |
 | `/profile` | Counts, preferences, data credits, clear the library |
 | `/favorites/edit`, `/watched/edit` | Mark many titles at once |
@@ -40,11 +40,18 @@ list also shows favorites.
 | Add to Favorites | favorite, so also watched; leaves the Watchlist |
 | Mark as watched | watched; leaves the Watchlist |
 | Remove from Favorites | watched |
-| Not interested | leaves every other collection |
+| Not interested | leaves every other collection; not offered for a watched title |
+| Rate, 0.5 to 5 | also watched; a favorite stays a favorite |
+| Clear rating | stays in its collection |
+| Remove from Watched | the rating goes too; Undo brings both back |
+
+A rating and a favorite are two answers. Neither is ever made from the other, and only favorites reach
+the recommendations. Ratings are collected and shown, but the engine does not use them.
 
 Every action returns the earlier entries, and Undo puts exactly those back. The library is saved in
-`localStorage` under `library`. The keys of the first version (`picks`, `liked`, `dismissed`) are moved into it
-once, and deleted only after the new entry was read back.
+`localStorage` under `library-v2`. Older data (`library`, and before it `picks`, `liked` and `dismissed`) is moved
+once, without ratings, and deleted only after the new entry was read back. Version 2 has its own key because a tab
+that still runs version 1 would save over the ratings.
 
 ## Structure
 
@@ -69,7 +76,7 @@ src/
   components/
     ui/                   building blocks: buttons, chips, posters, lists, messages, UndoNotice
     layout/               TabBar (mobile), TopNav (desktop), MobileHeader, BackButton
-    film/                 Hero, shelves, grid, TitleActions (every library button), MarkBadge
+    film/                 Hero, shelves, grid, TitleActions (every library button), StarRating, MarkBadge
   screens/
     WelcomeScreen         works before the catalog is loaded
     CatalogGate           placeholder or error until the catalog is loaded
