@@ -1,7 +1,8 @@
 # Serving
 
 How the fixed hybrid leaves the training code and answers a visitor who picked a few titles.
-This page covers the model file and the inference module. There is no web API yet.
+This page covers the model file and the inference module. The web API is
+in [API.md](API.md).
 
 All quality numbers are **validation** results. The test set was not used: the export refuses a
 training cutoff later than 2022-07-01, the day the test set starts.

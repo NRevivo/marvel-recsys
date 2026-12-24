@@ -108,6 +108,10 @@ Deadpool: the model knows nothing about age ratings, and the catalog has none.
 
 ## Proposal: several shelves, same model
 
+Approved and built in the API with small changes; [API.md](API.md#the-page) has the final rules. The
+hero is taken out before the hybrid's list is filled, so that list is the top of the ranking without
+the hero, and a shelf with fewer than 3 titles is hidden. The measurements below are of the prototype.
+
 The hybrid stays as it is, as one shelf among several. The others use rules, not weights: each one
 filters titles and keeps an order that already exists. A title appears once, and the hybrid's list is
 filled first, so it is always exactly the validated one.

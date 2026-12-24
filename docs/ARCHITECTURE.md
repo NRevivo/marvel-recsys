@@ -13,14 +13,14 @@ flowchart TD
   curated --> features["features/: content vectors"]
   protocol --> models["models/: fit, recommend"]
   features --> models
-  models --> export["export: model file"] --> serving["serving/: picks in, titles out"]
+  models --> export["export: model file"] --> serving["serving/: picks in, titles out"] --> api["api/: FastAPI"]
   models --> t0t1["evaluation/evaluator: T0, T1"]
   models --> rolling["evaluation/rolling: monthly refits"]
   data --> app["frontend/: catalog and artwork"]
 ```
 
 The app shows mock recommendations for now. The model file and the inference module are ready
-([SERVING.md](SERVING.md)); the API that connects them to the app is not built yet.
+([SERVING.md](SERVING.md)); the API over them is in [API.md](API.md). The app is not connected yet.
 
 ## Main idea: one interface
 
@@ -50,6 +50,8 @@ entry in `build_models`.
 | `evaluation/hybrid_tuning` | Calibration and weight search on the tuning window. |
 | `export` | Fitted hybrid → model file. Refuses a training cutoff inside the test set. |
 | `serving/artifact`, `serving/scorer` | Model file format and inference for picks. NumPy only, imports nothing else from the project. |
+| `serving/page` | The "For you" page: hero, shelves, no repeats, explanations. Does not change scores. NumPy only. |
+| `api/app`, `api/schemas`, `api/catalog` | FastAPI routes and errors, request and response types, titles and search. |
 | `pipeline` | Shared setup: data, model registry, rolling steps. Refuses a rolling window that reaches the test set. |
 | `compute` | Runs heavy jobs within limits. |
 
@@ -83,6 +85,7 @@ entry in `build_models`.
 | `check_serving_parity` | Inference against the offline hybrid, and fold-in against retraining. |
 | `evaluate_personalization`, `plot_personalization` | Why lists look alike, and the proposed shelves ([PERSONALIZATION.md](PERSONALIZATION.md)). |
 | `benchmark_serving` | Latency, size, loading time and memory of the inference. |
+| `benchmark_api` | HTTP latency, and every returned page against the inference module. |
 
 Heavy scripts go through `compute.run_jobs`: one job at a time in its own process, at most 2
 threads, low priority, a time limit, and a guard that stops a job on excess CPU or memory pressure.
