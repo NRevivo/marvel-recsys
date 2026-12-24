@@ -1,0 +1,124 @@
+{
+  "note": "One uvicorn worker, client on the same computer. Test set not used.",
+  "model_version": "2022-07-01-1de808e2a2",
+  "machine": "Darwin arm64, 1 math thread",
+  "python": "3.12.3",
+  "start_to_healthy_seconds": 0.5618213329871651,
+  "server_memory_mb": 81.765625,
+  "recommendation_response_kb": 19.51953125,
+  "latency": {
+    "from_picks_3": {
+      "clients": 1,
+      "requests": 5000,
+      "p50_ms": 0.6834585,
+      "p95_ms": 0.7733979000000001,
+      "p99_ms": 0.9109625900000001,
+      "requests_per_second": 1447.822905543133
+    },
+    "from_picks_5": {
+      "clients": 1,
+      "requests": 5000,
+      "p50_ms": 0.7100415,
+      "p95_ms": 0.78866605,
+      "p99_ms": 0.9006695,
+      "requests_per_second": 1369.4273763326692
+    },
+    "from_picks_3_8_clients": {
+      "clients": 8,
+      "requests": 5000,
+      "p50_ms": 3.9531454999999998,
+      "p95_ms": 7.93893335,
+      "p99_ms": 8.20647066,
+      "requests_per_second": 1745.4935937348157
+    },
+    "search": {
+      "clients": 1,
+      "requests": 5000,
+      "p50_ms": 0.195125,
+      "p95_ms": 0.2226271,
+      "p99_ms": 0.2482171700000002,
+      "requests_per_second": 5030.1901498968255
+    },
+    "catalog": {
+      "clients": 1,
+      "requests": 5000,
+      "p50_ms": 0.317792,
+      "p95_ms": 0.36533605,
+      "p99_ms": 0.38100084,
+      "requests_per_second": 3094.41980056828
+    },
+    "heroes": {
+      "clients": 1,
+      "requests": 5000,
+      "p50_ms": 0.427042,
+      "p95_ms": 0.4611271,
+      "p99_ms": 0.4994630000000001,
+      "requests_per_second": 2130.1442898824675
+    },
+    "health": {
+      "clients": 1,
+      "requests": 5000,
+      "p50_ms": 0.109584,
+      "p95_ms": 0.12166605,
+      "p99_ms": 0.14526084000000022,
+      "requests_per_second": 9111.517006332317
+    }
+  },
+  "pages_match_the_scorer": true,
+  "shelves": {
+    "1_picks": {
+      "visitors": 584,
+      "shelf_shown": {
+        "because_you_liked": 0.7071917808219178,
+        "explore": 0.7482876712328768,
+        "fan_favorites": 1.0,
+        "something_different": 1.0
+      },
+      "mean_titles_when_shown": {
+        "because_you_liked": 4.963680387409201,
+        "explore": 4.521739130434782,
+        "fan_favorites": 5.0,
+        "something_different": 5.0
+      },
+      "hero": {
+        "top_ranked": 1.0
+      }
+    },
+    "3_picks": {
+      "visitors": 584,
+      "shelf_shown": {
+        "because_you_liked": 0.9863013698630136,
+        "explore": 0.988013698630137,
+        "fan_favorites": 1.0,
+        "something_different": 1.0
+      },
+      "mean_titles_when_shown": {
+        "because_you_liked": 4.982638888888889,
+        "explore": 4.951473136915078,
+        "fan_favorites": 5.0,
+        "something_different": 5.0
+      },
+      "hero": {
+        "related_to_picks": 1.0
+      }
+    },
+    "5_picks": {
+      "visitors": 584,
+      "shelf_shown": {
+        "because_you_liked": 1.0,
+        "explore": 1.0,
+        "fan_favorites": 1.0,
+        "something_different": 1.0
+      },
+      "mean_titles_when_shown": {
+        "because_you_liked": 4.993150684931507,
+        "explore": 4.998287671232877,
+        "fan_favorites": 5.0,
+        "something_different": 5.0
+      },
+      "hero": {
+        "related_to_picks": 1.0
+      }
+    }
+  }
+}
