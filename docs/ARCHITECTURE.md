@@ -41,6 +41,7 @@ entry in `build_models`.
 | `models/torch_mf` | Matrix factorization in PyTorch, MSE and BPR. |
 | `models/two_tower` | Two-Tower model in PyTorch. `scores_from_history` scores a user from a list of liked films, without training. |
 | `models/calibration`, `models/hybrid` | Platt scaling and the hybrid. |
+| `models/gated_hybrid` | Rejected experiment: fixed hybrid and Two-Tower mixed by a gate. Not in `build_models`. |
 | `evaluation/metrics`, `evaluator`, `protocol` | Metrics, the T0 / T1 evaluation, what each model may see. |
 | `evaluation/rolling` | Monthly refits, daily eligibility, clustered errors. |
 | `evaluation/hybrid_tuning` | Calibration and weight search on the tuning window. |
@@ -70,6 +71,8 @@ entry in `build_models`.
 | `evaluate_rolling` | Rolling table, ablation and calibration check. |
 | `tune_two_tower` | Chooses the Two-Tower variant on the tuning window, writes `configs/two_tower.yaml`. |
 | `evaluate_picks` | Simulated onboarding: users known only by 1, 3 or 5 picks. |
+| `evaluate_gate` | Gated hybrid experiment, stage by stage, stops at the first failed stage. |
+| `plot_gate` | Its figures, from the saved numbers. |
 
 Heavy scripts go through `compute.run_jobs`: one job at a time in its own process, at most 2
 threads, low priority, a time limit, and a guard that stops a job on excess CPU or memory pressure.

@@ -130,6 +130,13 @@ pick the liked film out of all the films available at that moment. It is the bes
 the rolling evaluation below, but the hybrid is still better. A deeper version (MLP, dropout) did
 not help. For a user with only three picks it is weaker than the hybrid (0.471 against 0.522).
 
+**Gated hybrid (rejected experiment):** mixing the Two-Tower into the fixed hybrid, with a weight
+that depends on the film's popularity, raised NDCG@5 from 0.576 to 0.597 on a later window inside
+the training data. It failed two of the four rules set in advance: it was not reliably better than a
+constant weight, and it hurt simulated users with three picks (0.641 against 0.692). The experiment
+stopped there, without a validation run, and the fixed hybrid stays the default. Details:
+[docs/RESULTS.md](docs/RESULTS.md#gated-hybrid-rejected).
+
 **Rolling evaluation (closest to real use).** Models are refit every month on everything rated so
 far, and a new film can be recommended from its release day. A request is one user on one day they
 rated something: 2,737 requests, July 2021 to June 2022.
@@ -178,7 +185,8 @@ notebooks/          EDA only
 src/recsys/
   data/             loading, Marvel filtering, split
   features/         content / style vectors
-  models/           popularity, bias, content, item_knn, mf, torch_mf, two_tower, calibration, hybrid
+  models/           popularity, bias, content, item_knn, mf, torch_mf, two_tower, calibration, hybrid,
+                    gated_hybrid
   evaluation/       metrics, one evaluator for all models, rolling evaluation, hybrid tuning
   pipeline.py       shared setup: data, models, rolling steps
   compute.py        runs heavy jobs one at a time within CPU, memory and time limits
@@ -204,6 +212,7 @@ After building the data (see [Data](#data)), each command reads its settings and
 | Rolling table, ablation, calibration | `uv run python scripts/evaluate_rolling.py` | `configs/rolling.yaml` | 12 monthly fits per model |
 | Two-Tower steps, tuning window (after the hybrid row) | `uv run python scripts/tune_two_tower.py` | `configs/experiments/two_tower_tuning.yaml` | 10 variants, 12 monthly fits each |
 | Two-Tower steps, validation | `uv run python scripts/run_experiments.py two_tower` | `configs/experiments/two_tower.yaml` | 15 fits |
+| Gated hybrid (after the hybrid row) | `uv run python scripts/evaluate_gate.py`, then `plot_gate.py` | `configs/experiments/gated_hybrid.yaml` | 25 fits of the Two-Tower, 13 of the hybrid |
 | Users with 1, 3 or 5 picks | `uv run python scripts/evaluate_picks.py` | in the script | 7 models once |
 
 `run_experiments.py` saves every run's training history, draws the training curves and prints

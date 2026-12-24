@@ -1,8 +1,8 @@
 # Results
 
 **Every number on this page is a validation result** (July 2021 to June 2022), except the
-tuning numbers of the hybrid and the Two-Tower, which use an earlier window inside the training
-data. The test set has not been scored. The protocol is described in [METHODOLOGY.md](METHODOLOGY.md).
+tuning numbers of the hybrid and the Two-Tower and the gated hybrid experiment, which use earlier
+windows inside the training data. The test set has not been scored. The protocol is described in [METHODOLOGY.md](METHODOLOGY.md).
 
 ## Summary
 
@@ -31,6 +31,7 @@ data. The test set has not been scored. The protocol is described in [METHODOLOG
 - The Two-Tower is the best single model on T1 and rolling, but stays below the fixed hybrid
   (rolling -0.040 ± 0.008), and it is weak for users with only a few films
   (see [Two-Tower](#two-tower)).
+- Mixing the two with a gate was tried and rejected (see [Gated hybrid](#gated-hybrid-rejected)).
 
 ## T0: films released before the cutoff (validation, 771 users, 60 films)
 
@@ -229,6 +230,110 @@ it scores 0.553, so building a user vector without retraining works once there i
 
 Limits: these are experienced users with most of their history hidden, not true newcomers, and the
 picks are random liked films.
+
+## Gated hybrid (rejected)
+
+**Question:** does the fixed hybrid improve if the Two-Tower gets a weight g that grows with the
+user's history and the film's popularity? Formula, windows and rules:
+[METHODOLOGY.md](METHODOLOGY.md#gated-hybrid-experiment).
+
+**Answer: not under the rules set in advance.** The chosen gate failed two of four criteria on
+window B. The experiment stopped there: window C, validation and the test set were not used. The
+fixed hybrid stays the default.
+
+### Best gate of every form
+
+Chosen on window A, then applied unchanged to window B. Brackets: 95% bootstrap interval of the
+difference from the fixed hybrid.
+
+| Form | g_max | c_u | c_i | A, selection (4,043 requests) | B, confirmation (4,043 requests) | B, minus constant gate |
+|---|---|---|---|---|---|---|
+| Fixed hybrid (g = 0) | 0 | - | - | 0.5848 | 0.5759 | -0.0193 [-0.0234, -0.0153] |
+| Constant | 0.25 | 0 | 0 | 0.5963, +0.0115 [0.0071, 0.0159] | 0.5952, +0.0193 [0.0153, 0.0234] | - |
+| User | 0.5 | 20 | 0 | 0.5965, +0.0117 [0.0076, 0.0158] | 0.5949, +0.0190 [0.0152, 0.0228] | -0.0004 [-0.0022, 0.0016] |
+| **Item (chosen)** | 0.5 | 0 | 500 | **0.5989**, +0.0140 [0.0084, 0.0196] | 0.5970, +0.0211 [0.0159, 0.0263] | +0.0017 [-0.0014, 0.0049] |
+| Both | 1 | 20 | 500 | 0.5984, +0.0136 [0.0085, 0.0187] | 0.5992, +0.0233 [0.0186, 0.0282] | +0.0039 [0.0011, 0.0068] |
+| Two-Tower alone | - | - | - | 0.5400, -0.0448 [-0.0563, -0.0332] | 0.5368, -0.0391 [-0.0511, -0.0272] | -0.0584 [-0.0691, -0.0480] |
+
+![The gate of every form](../reports/figures/gated_hybrid_gate.png)
+
+### Criteria on window B
+
+| Criterion | Result | |
+|---|---|---|
+| Better than the fixed hybrid (2 standard errors, interval above 0) | +0.0211 ± 0.0026 | pass |
+| Better than a constant gate (interval above 0) | +0.0017 [-0.0014, 0.0049] | **fail** |
+| Recall on films with no ratings falls by at most 0.02 | -0.006 (0.989 against 0.994) | pass |
+| Not worse for simulated users with 3 picks | -0.0505 [-0.0626, -0.0380] | **fail** |
+
+### Why it was rejected although overall NDCG@5 improved
+
+The chosen gate raised NDCG@5 on window B from 0.576 to 0.597, and that gain is statistically clear.
+It was still rejected, for two reasons:
+
+1. **The average leaves out the users the app starts with.** Every request in the windows comes from
+   a user with at least 5 ratings. The app's first screen asks a new user for a few picks, and for
+   simulated users with 3 picks the gate lowers NDCG@5 from 0.692 to 0.641.
+2. **The gain is not shown to come from adapting.** A constant weight reaches 0.595. The remaining
+   0.002 could be chance, so the more complex model has not earned its place.
+
+Both rules were written before the run, so they were not relaxed after a good average. Requiring the
+whole interval above 0 against the constant gate is a strict reading of the plan, but the verdict
+does not depend on it: the picks criterion fails either way.
+
+### Users with only a few picks
+
+1,058 users known at the start of window B, their history replaced by 1, 3 or 5 films they had liked.
+
+| Gate (NDCG@5) | 1 pick | 3 picks | 5 picks |
+|---|---|---|---|
+| Fixed hybrid | 0.694 | 0.692 | 0.684 |
+| Constant | 0.644 | 0.668 | 0.670 |
+| User | 0.692 | 0.690 | 0.683 |
+| **Item (chosen)** | 0.603 | 0.641 | 0.657 |
+| Both | 0.694 | 0.692 | 0.684 |
+
+These numbers are not comparable with the 584 validation users above: other users, films and window.
+
+### By user history and film popularity
+
+| Ratings of the user | Requests in B | Fixed hybrid | Item gate | Two-Tower | Item gate minus fixed |
+|---|---|---|---|---|---|
+| 5-9 | 633 | 0.402 | 0.406 | 0.323 | +0.004 [-0.011, 0.019] |
+| 10-19 | 1,070 | 0.483 | 0.510 | 0.426 | +0.026 [0.014, 0.038] |
+| 20-49 | 2,301 | 0.661 | 0.685 | 0.641 | +0.023 [0.018, 0.029] |
+| 50 or more | 39 | 0.892 | 0.911 | 0.920 | +0.019 [0.000, 0.050] |
+
+| Ratings of the liked film | Liked films in B | Fixed hybrid | Item gate | Two-Tower | Item gate minus fixed |
+|---|---|---|---|---|---|
+| 0 | 359 | 0.994 | 0.989 | 0.649 | -0.006 [-0.017, 0.005] |
+| 50-499 | 822 | 0.788 | 0.799 | 0.693 | +0.011 [0.000, 0.022] |
+| 500-1,999 | 1,689 | 0.780 | 0.798 | 0.728 | +0.018 [0.007, 0.029] |
+| 2,000-4,999 | 1,764 | 0.578 | 0.616 | 0.622 | +0.038 [0.022, 0.054] |
+| 5,000 or more | 1,856 | 0.391 | 0.413 | 0.449 | +0.022 [0.007, 0.037] |
+
+NDCG@5 in the first table, recall@5 in the second. Window A is in the figures.
+
+![Performance by bucket](../reports/figures/gated_hybrid_performance.png)
+
+![Difference from the fixed hybrid by bucket](../reports/figures/gated_hybrid_difference.png)
+
+### What it shows
+
+- **Mixing the two models helps users with history.** Every gate beat the fixed hybrid by about
+  0.02 on window B, although the hybrid was calibrated on that window.
+- **Most of that gain is plain averaging.** A constant weight of 0.25 gives 0.0193 of the 0.0211.
+- **The chosen gate ignores the user's history,** so for a popular film it trusts the Two-Tower as
+  much after 3 picks as after 40 ratings. That is where the Two-Tower is weakest.
+- **The selection could not see this.** No request in window A has a user with fewer than 5 ratings.
+  The picks criterion caught it.
+- **Hypothesis, not a result:** the gate on both counts was better than a constant gate on window B
+  and about level with the fixed hybrid on picks (-0.0003 [-0.0052, 0.0046] at 3 picks, still below
+  0). It was not the gate chosen in advance, and switching to it now would be choosing on window B.
+  Testing it needs data this experiment has not used.
+
+Limits: the fixed hybrid's settings and the Two-Tower's design were chosen on window B. The idea of
+the gate came from validation results by film popularity.
 
 ## Limitations
 

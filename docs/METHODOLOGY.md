@@ -127,6 +127,28 @@ $n_i$ and $n_u$ are rating counts; $t_i = 0$ for a film with no ratings.
 2018 to June 2019, with monthly refits, inside the training data. Validation played no part in it,
 and the settings were not changed after the validation results were seen.
 
+### Gated hybrid (experiment)
+
+$$P_{ui} = (1-g_{ui})\,P^{hybrid}_{ui} + g_{ui}\,P^{TT}_{ui}, \qquad g_{ui} = g_{max}\; t(n_u, c_u)\; t(n_i, c_i)$$
+
+$$t(n, c) = 0 \text{ if } n = 0, \text{ otherwise } \frac{n}{n+c}$$
+
+- **c = 0** switches a count off: t = 1 for every n > 0. The case 0/0 never occurs, and t(0, 0) = 0
+  is the limit of n/(n+c) at n = 0.
+- **A film or a user with no ratings** has g = 0 for any c, so the fixed hybrid decides alone.
+- **g_max = 0** is exactly the fixed hybrid.
+- $P^{TT}$ is the Two-Tower's score after the same per-user z-score and Platt curve as in step 1-2.
+
+**Protocol.** The grid (37 gates), the selection rule and the acceptance criteria are in
+`configs/experiments/gated_hybrid.yaml` and were written before the first run. Four stages follow
+in time order, each only if the one before passed: A (2017-07 to 2018-06) fits the curve and chooses
+the gate; B (2018-07 to 2019-06) confirms it unchanged; C (2019-07 to 2021-06) checks for losses on
+established films; then one validation run. A, B and C are inside the training data.
+
+**Confidence intervals.** 95% percentile bootstrap, 10,000 resamples of whole users, on the paired
+difference of the two models. All requests of a drawn user are taken together. For recall the
+statistic is (hits of a - hits of b) / liked films.
+
 ## 6. Selection and test policy
 
 - Search grids were fixed before running. When settings are within one standard error, the simpler
@@ -163,6 +185,8 @@ uv run python scripts/evaluate_rolling.py                  # rolling evaluation 
 uv run python scripts/tune_two_tower.py                    # Two-Tower steps, tuning window
 uv run python scripts/run_experiments.py two_tower         # Two-Tower steps, validation, 3 seeds
 uv run python scripts/evaluate_picks.py                    # users with only 1, 3 or 5 picks
+uv run python scripts/evaluate_gate.py                     # gated hybrid, stops where it fails
+uv run python scripts/plot_gate.py                         # its figures
 ```
 
 `tune_two_tower.py` also prints the fixed hybrid's score, so it needs `tune_hybrid.py` first. All of
