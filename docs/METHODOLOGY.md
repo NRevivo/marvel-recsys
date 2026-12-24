@@ -31,8 +31,8 @@ One global time cutoff:
 | Part | Period | Use |
 |---|---|---|
 | Train | before 2021-07-01 | fitting |
-| Validation | 2021-07-01 to 2022-06-30 | model selection and every result reported so far |
-| Test | from 2022-07-01 | one final run, **not done yet** |
+| Validation | 2021-07-01 to 2022-06-30 | model selection, and every result except the final one |
+| Test | 2022-07-01 to 2023-10-13 | scored once, at the end ([results](FINAL_RESULTS.md)) |
 
 A split per user would let a model learn from ratings given after another user's test ratings.
 The activity rules (users with ≥ 5 ratings, films with ≥ 50, repeated until both hold) use the
@@ -181,7 +181,7 @@ statistic is (hits of a - hits of b) / liked films.
 ## 8. Reproducibility
 
 Settings and seeds are in `configs/`; the reported numbers of the MF experiments are in
-`reports/reference/`. After preparing the data (see the [README](../README.md#data)):
+`reports/reference/`. After preparing the data (see [DATA.md](DATA.md)):
 
 ```bash
 uv sync

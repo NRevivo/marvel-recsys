@@ -16,11 +16,12 @@ flowchart TD
   models --> export["export: model file"] --> serving["serving/: picks in, titles out"] --> api["api/: FastAPI"]
   models --> t0t1["evaluation/evaluator: T0, T1"]
   models --> rolling["evaluation/rolling: monthly refits"]
-  data --> app["frontend/: catalog and artwork"]
+  data --> api
+  api --> app["frontend/: React app"]
 ```
 
-The app shows mock recommendations for now. The model file and the inference module are ready
-([SERVING.md](SERVING.md)); the API over them is in [API.md](API.md). The app is not connected yet.
+The app gets every title and recommendation from the API ([API.md](API.md)), which runs the inference module
+on the model file ([SERVING.md](SERVING.md)).
 
 ## Main idea: one interface
 
