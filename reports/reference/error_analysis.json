@@ -1,0 +1,1297 @@
+{
+ "note": "Validation results, 2021-07 to 2022-06. Not the test set.",
+ "users": {
+  "by_history": {
+   "5-9": {
+    "Hybrid (fixed)": {
+     "users": 163,
+     "mean": 0.4572,
+     "low": 0.3999,
+     "high": 0.5149
+    },
+    "MF NumPy (ALS)": {
+     "users": 163,
+     "mean": 0.4611,
+     "low": 0.4053,
+     "high": 0.5189
+    },
+    "Popularity (liked count)": {
+     "users": 163,
+     "mean": 0.2579,
+     "low": 0.212,
+     "high": 0.3073
+    },
+    "Random order": {
+     "users": 163,
+     "mean": 0.0886,
+     "low": 0.078,
+     "high": 0.1015
+    },
+    "hybrid_minus_als": {
+     "users": 163,
+     "mean": -0.0039,
+     "low": -0.0173,
+     "high": 0.0085
+    }
+   },
+   "10-19": {
+    "Hybrid (fixed)": {
+     "users": 219,
+     "mean": 0.4445,
+     "low": 0.3977,
+     "high": 0.4903
+    },
+    "MF NumPy (ALS)": {
+     "users": 219,
+     "mean": 0.4419,
+     "low": 0.3949,
+     "high": 0.4888
+    },
+    "Popularity (liked count)": {
+     "users": 219,
+     "mean": 0.2377,
+     "low": 0.1978,
+     "high": 0.2792
+    },
+    "Random order": {
+     "users": 219,
+     "mean": 0.0919,
+     "low": 0.0852,
+     "high": 0.0996
+    },
+    "hybrid_minus_als": {
+     "users": 219,
+     "mean": 0.0026,
+     "low": -0.0107,
+     "high": 0.0158
+    }
+   },
+   "20-29": {
+    "Hybrid (fixed)": {
+     "users": 178,
+     "mean": 0.5303,
+     "low": 0.4785,
+     "high": 0.5817
+    },
+    "MF NumPy (ALS)": {
+     "users": 178,
+     "mean": 0.5079,
+     "low": 0.4569,
+     "high": 0.5589
+    },
+    "Popularity (liked count)": {
+     "users": 178,
+     "mean": 0.3629,
+     "low": 0.3149,
+     "high": 0.4116
+    },
+    "Random order": {
+     "users": 178,
+     "mean": 0.1172,
+     "low": 0.1084,
+     "high": 0.1276
+    },
+    "hybrid_minus_als": {
+     "users": 178,
+     "mean": 0.0225,
+     "low": 0.0088,
+     "high": 0.0374
+    }
+   },
+   "30-39": {
+    "Hybrid (fixed)": {
+     "users": 121,
+     "mean": 0.6062,
+     "low": 0.5483,
+     "high": 0.6649
+    },
+    "MF NumPy (ALS)": {
+     "users": 121,
+     "mean": 0.6031,
+     "low": 0.5452,
+     "high": 0.6615
+    },
+    "Popularity (liked count)": {
+     "users": 121,
+     "mean": 0.4619,
+     "low": 0.4076,
+     "high": 0.5151
+    },
+    "Random order": {
+     "users": 121,
+     "mean": 0.144,
+     "low": 0.1357,
+     "high": 0.1531
+    },
+    "hybrid_minus_als": {
+     "users": 121,
+     "mean": 0.0031,
+     "low": -0.0088,
+     "high": 0.0156
+    }
+   },
+   "40+": {
+    "Hybrid (fixed)": {
+     "users": 90,
+     "mean": 0.7461,
+     "low": 0.6809,
+     "high": 0.8102
+    },
+    "MF NumPy (ALS)": {
+     "users": 90,
+     "mean": 0.7383,
+     "low": 0.6744,
+     "high": 0.8003
+    },
+    "Popularity (liked count)": {
+     "users": 90,
+     "mean": 0.6657,
+     "low": 0.6032,
+     "high": 0.7257
+    },
+    "Random order": {
+     "users": 90,
+     "mean": 0.2573,
+     "low": 0.2343,
+     "high": 0.2829
+    },
+    "hybrid_minus_als": {
+     "users": 90,
+     "mean": 0.0079,
+     "low": -0.0103,
+     "high": 0.0268
+    }
+   }
+  },
+  "by_diversity": {
+   "narrow": {
+    "Hybrid (fixed)": {
+     "users": 242,
+     "mean": 0.5425,
+     "low": 0.4956,
+     "high": 0.589
+    },
+    "MF NumPy (ALS)": {
+     "users": 242,
+     "mean": 0.5366,
+     "low": 0.49,
+     "high": 0.5817
+    },
+    "Popularity (liked count)": {
+     "users": 242,
+     "mean": 0.3626,
+     "low": 0.3213,
+     "high": 0.404
+    },
+    "Random order": {
+     "users": 242,
+     "mean": 0.1196,
+     "low": 0.11,
+     "high": 0.1301
+    },
+    "average_diversity": 0.7752,
+    "average_history": 21.8182
+   },
+   "middle": {
+    "Hybrid (fixed)": {
+     "users": 241,
+     "mean": 0.5247,
+     "low": 0.4791,
+     "high": 0.5686
+    },
+    "MF NumPy (ALS)": {
+     "users": 241,
+     "mean": 0.5142,
+     "low": 0.4688,
+     "high": 0.5593
+    },
+    "Popularity (liked count)": {
+     "users": 241,
+     "mean": 0.3862,
+     "low": 0.342,
+     "high": 0.4302
+    },
+    "Random order": {
+     "users": 241,
+     "mean": 0.1311,
+     "low": 0.1205,
+     "high": 0.1423
+    },
+    "average_diversity": 0.8774,
+    "average_history": 22.6141
+   },
+   "broad": {
+    "Hybrid (fixed)": {
+     "users": 242,
+     "mean": 0.5391,
+     "low": 0.4945,
+     "high": 0.5856
+    },
+    "MF NumPy (ALS)": {
+     "users": 242,
+     "mean": 0.5321,
+     "low": 0.4883,
+     "high": 0.5777
+    },
+    "Popularity (liked count)": {
+     "users": 242,
+     "mean": 0.3517,
+     "low": 0.3088,
+     "high": 0.3966
+    },
+    "Random order": {
+     "users": 242,
+     "mean": 0.1329,
+     "low": 0.1204,
+     "high": 0.1466
+    },
+    "average_diversity": 0.9466,
+    "average_history": 22.6446
+   }
+  },
+  "without_a_hit": 0.2179
+ },
+ "slots": {
+  "slots": 3851,
+  "liked": 0.2672,
+  "rated_lower": 0.0909,
+  "not_rated": 0.6419
+ },
+ "films": [
+  {
+   "movie_id": 2167,
+   "available": 586,
+   "shown": 60,
+   "liked": 27,
+   "hits": 5,
+   "title": "Blade",
+   "ratings": 8668,
+   "average": 3.3986,
+   "age": 22.8611
+  },
+  {
+   "movie_id": 2450,
+   "available": 733,
+   "shown": 0,
+   "liked": 3,
+   "hits": 0,
+   "title": "Howard the Duck",
+   "ratings": 1728,
+   "average": 2.1837,
+   "age": 34.9158
+  },
+  {
+   "movie_id": 3793,
+   "available": 349,
+   "shown": 42,
+   "liked": 27,
+   "hits": 9,
+   "title": "X-Men",
+   "ratings": 21055,
+   "average": 3.5838,
+   "age": 20.9665
+  },
+  {
+   "movie_id": 4636,
+   "available": 755,
+   "shown": 2,
+   "liked": 0,
+   "hits": 0,
+   "title": "The Punisher",
+   "ratings": 589,
+   "average": 2.3947,
+   "age": 31.7372
+  },
+  {
+   "movie_id": 5254,
+   "available": 638,
+   "shown": 16,
+   "liked": 12,
+   "hits": 0,
+   "title": "Blade II",
+   "ratings": 6720,
+   "average": 3.1414,
+   "age": 19.2772
+  },
+  {
+   "movie_id": 5349,
+   "available": 333,
+   "shown": 41,
+   "liked": 66,
+   "hits": 17,
+   "title": "Spider-Man",
+   "ratings": 21405,
+   "average": 3.4992,
+   "age": 19.1677
+  },
+  {
+   "movie_id": 6157,
+   "available": 622,
+   "shown": 0,
+   "liked": 2,
+   "hits": 0,
+   "title": "Daredevil",
+   "ratings": 6803,
+   "average": 2.4838,
+   "age": 18.3765
+  },
+  {
+   "movie_id": 6333,
+   "available": 423,
+   "shown": 28,
+   "liked": 16,
+   "hits": 1,
+   "title": "X2",
+   "ratings": 17004,
+   "average": 3.5831,
+   "age": 18.1793
+  },
+  {
+   "movie_id": 6534,
+   "available": 592,
+   "shown": 3,
+   "liked": 3,
+   "hits": 1,
+   "title": "Hulk",
+   "ratings": 7209,
+   "average": 2.6313,
+   "age": 18.0342
+  },
+  {
+   "movie_id": 7439,
+   "available": 684,
+   "shown": 15,
+   "liked": 7,
+   "hits": 2,
+   "title": "The Punisher",
+   "ratings": 2684,
+   "average": 3.0436,
+   "age": 17.2101
+  },
+  {
+   "movie_id": 8636,
+   "available": 383,
+   "shown": 32,
+   "liked": 61,
+   "hits": 15,
+   "title": "Spider-Man 2",
+   "ratings": 17754,
+   "average": 3.4513,
+   "age": 17.0157
+  },
+  {
+   "movie_id": 8985,
+   "available": 689,
+   "shown": 3,
+   "liked": 3,
+   "hits": 0,
+   "title": "Blade: Trinity",
+   "ratings": 3780,
+   "average": 2.9225,
+   "age": 16.5613
+  },
+  {
+   "movie_id": 26764,
+   "available": 766,
+   "shown": 24,
+   "liked": 0,
+   "hits": 0,
+   "title": "Captain America",
+   "ratings": 87,
+   "average": 1.9943,
+   "age": 30.5462
+  },
+  {
+   "movie_id": 31221,
+   "available": 701,
+   "shown": 1,
+   "liked": 1,
+   "hits": 0,
+   "title": "Elektra",
+   "ratings": 2011,
+   "average": 2.3672,
+   "age": 16.4627
+  },
+  {
+   "movie_id": 34150,
+   "available": 556,
+   "shown": 0,
+   "liked": 6,
+   "hits": 0,
+   "title": "Fantastic Four",
+   "ratings": 7463,
+   "average": 2.682,
+   "age": 16.0055
+  },
+  {
+   "movie_id": 45499,
+   "available": 468,
+   "shown": 10,
+   "liked": 13,
+   "hits": 2,
+   "title": "X-Men: The Last Stand",
+   "ratings": 11692,
+   "average": 3.2309,
+   "age": 15.1047
+  },
+  {
+   "movie_id": 51077,
+   "available": 673,
+   "shown": 0,
+   "liked": 5,
+   "hits": 0,
+   "title": "Ghost Rider",
+   "ratings": 3533,
+   "average": 2.4632,
+   "age": 14.4586
+  },
+  {
+   "movie_id": 52722,
+   "available": 490,
+   "shown": 2,
+   "liked": 20,
+   "hits": 0,
+   "title": "Spider-Man 3",
+   "ratings": 9081,
+   "average": 2.8623,
+   "age": 14.1684
+  },
+  {
+   "movie_id": 53464,
+   "available": 605,
+   "shown": 0,
+   "liked": 2,
+   "hits": 0,
+   "title": "Fantastic Four: Rise of the Silver Surfer",
+   "ratings": 4352,
+   "average": 2.6001,
+   "age": 14.0507
+  },
+  {
+   "movie_id": 59315,
+   "available": 171,
+   "shown": 108,
+   "liked": 54,
+   "hits": 37,
+   "title": "Iron Man",
+   "ratings": 23430,
+   "average": 3.8833,
+   "age": 13.1691
+  },
+  {
+   "movie_id": 60040,
+   "available": 513,
+   "shown": 9,
+   "liked": 12,
+   "hits": 0,
+   "title": "The Incredible Hulk",
+   "ratings": 6589,
+   "average": 3.1328,
+   "age": 13.0513
+  },
+  {
+   "movie_id": 64231,
+   "available": 744,
+   "shown": 6,
+   "liked": 0,
+   "hits": 0,
+   "title": "Punisher: War Zone",
+   "ratings": 483,
+   "average": 2.7754,
+   "age": 12.5695
+  },
+  {
+   "movie_id": 68319,
+   "available": 508,
+   "shown": 8,
+   "liked": 15,
+   "hits": 0,
+   "title": "X-Men Origins: Wolverine",
+   "ratings": 8424,
+   "average": 3.15,
+   "age": 12.1752
+  },
+  {
+   "movie_id": 77561,
+   "available": 326,
+   "shown": 19,
+   "liked": 20,
+   "hits": 2,
+   "title": "Iron Man 2",
+   "ratings": 13650,
+   "average": 3.4618,
+   "age": 11.1759
+  },
+  {
+   "movie_id": 86332,
+   "available": 354,
+   "shown": 16,
+   "liked": 24,
+   "hits": 5,
+   "title": "Thor",
+   "ratings": 11435,
+   "average": 3.3763,
+   "age": 10.1793
+  },
+  {
+   "movie_id": 87232,
+   "available": 403,
+   "shown": 93,
+   "liked": 28,
+   "hits": 10,
+   "title": "X-Men: First Class",
+   "ratings": 12472,
+   "average": 3.729,
+   "age": 10.0835
+  },
+  {
+   "movie_id": 88140,
+   "available": 326,
+   "shown": 9,
+   "liked": 20,
+   "hits": 3,
+   "title": "Captain America: The First Avenger",
+   "ratings": 11253,
+   "average": 3.5223,
+   "age": 9.9439
+  },
+  {
+   "movie_id": 89745,
+   "available": 213,
+   "shown": 99,
+   "liked": 46,
+   "hits": 34,
+   "title": "The Avengers",
+   "ratings": 18877,
+   "average": 3.8233,
+   "age": 9.1828
+  },
+  {
+   "movie_id": 92938,
+   "available": 730,
+   "shown": 0,
+   "liked": 3,
+   "hits": 0,
+   "title": "Ghost Rider: Spirit of Vengeance",
+   "ratings": 929,
+   "average": 2.2578,
+   "age": 9.5578
+  },
+  {
+   "movie_id": 95510,
+   "available": 519,
+   "shown": 21,
+   "liked": 28,
+   "hits": 4,
+   "title": "The Amazing Spider-Man",
+   "ratings": 7299,
+   "average": 3.2498,
+   "age": 9.0212
+  },
+  {
+   "movie_id": 102125,
+   "available": 367,
+   "shown": 12,
+   "liked": 29,
+   "hits": 5,
+   "title": "Iron Man 3",
+   "ratings": 10533,
+   "average": 3.4925,
+   "age": 8.2026
+  },
+  {
+   "movie_id": 103772,
+   "available": 593,
+   "shown": 18,
+   "liked": 14,
+   "hits": 1,
+   "title": "The Wolverine",
+   "ratings": 4093,
+   "average": 3.2231,
+   "age": 7.937
+  },
+  {
+   "movie_id": 106072,
+   "available": 472,
+   "shown": 11,
+   "liked": 16,
+   "hits": 3,
+   "title": "Thor: The Dark World",
+   "ratings": 6861,
+   "average": 3.2582,
+   "age": 7.6687
+  },
+  {
+   "movie_id": 110102,
+   "available": 357,
+   "shown": 48,
+   "liked": 45,
+   "hits": 15,
+   "title": "Captain America: The Winter Soldier",
+   "ratings": 11310,
+   "average": 3.7272,
+   "age": 7.2827
+  },
+  {
+   "movie_id": 110553,
+   "available": 627,
+   "shown": 23,
+   "liked": 25,
+   "hits": 3,
+   "title": "The Amazing Spider-Man 2",
+   "ratings": 3458,
+   "average": 3.022,
+   "age": 7.2088
+  },
+  {
+   "movie_id": 111362,
+   "available": 419,
+   "shown": 141,
+   "liked": 36,
+   "hits": 12,
+   "title": "X-Men: Days of Future Past",
+   "ratings": 10861,
+   "average": 3.7312,
+   "age": 7.1294
+  },
+  {
+   "movie_id": 112852,
+   "available": 185,
+   "shown": 159,
+   "liked": 58,
+   "hits": 55,
+   "title": "Guardians of the Galaxy",
+   "ratings": 18294,
+   "average": 3.9759,
+   "age": 6.9213
+  },
+  {
+   "movie_id": 115617,
+   "available": 433,
+   "shown": 238,
+   "liked": 40,
+   "hits": 22,
+   "title": "Big Hero 6",
+   "ratings": 10284,
+   "average": 3.8558,
+   "age": 6.6858
+  },
+  {
+   "movie_id": 122892,
+   "available": 369,
+   "shown": 39,
+   "liked": 28,
+   "hits": 8,
+   "title": "Avengers: Age of Ultron",
+   "ratings": 10032,
+   "average": 3.5353,
+   "age": 6.193
+  },
+  {
+   "movie_id": 122900,
+   "available": 418,
+   "shown": 21,
+   "liked": 45,
+   "hits": 6,
+   "title": "Ant-Man",
+   "ratings": 8548,
+   "average": 3.5791,
+   "age": 5.9658
+  },
+  {
+   "movie_id": 122902,
+   "available": 704,
+   "shown": 1,
+   "liked": 0,
+   "hits": 0,
+   "title": "Fantastic Four",
+   "ratings": 1381,
+   "average": 2.1702,
+   "age": 5.9055
+  },
+  {
+   "movie_id": 122904,
+   "available": 252,
+   "shown": 186,
+   "liked": 66,
+   "hits": 46,
+   "title": "Deadpool",
+   "ratings": 14900,
+   "average": 3.921,
+   "age": 5.3908
+  },
+  {
+   "movie_id": 122906,
+   "available": 431,
+   "shown": 48,
+   "liked": 66,
+   "hits": 15,
+   "title": "Black Panther",
+   "ratings": 6234,
+   "average": 3.6634,
+   "age": 3.3785
+  },
+  {
+   "movie_id": 122910,
+   "available": 531,
+   "shown": 15,
+   "liked": 38,
+   "hits": 4,
+   "title": "Captain Marvel",
+   "ratings": 2943,
+   "average": 3.3508,
+   "age": 2.3217
+  },
+  {
+   "movie_id": 122912,
+   "available": 310,
+   "shown": 259,
+   "liked": 103,
+   "hits": 98,
+   "title": "Avengers: Infinity War",
+   "ratings": 9470,
+   "average": 3.9888,
+   "age": 3.1841
+  },
+  {
+   "movie_id": 122914,
+   "available": 353,
+   "shown": 288,
+   "liked": 108,
+   "hits": 100,
+   "title": "Avengers: Endgame",
+   "ratings": 7063,
+   "average": 3.9642,
+   "age": 2.1875
+  },
+  {
+   "movie_id": 122916,
+   "available": 326,
+   "shown": 197,
+   "liked": 96,
+   "hits": 74,
+   "title": "Thor: Ragnarok",
+   "ratings": 9198,
+   "average": 3.9509,
+   "age": 3.6851
+  },
+  {
+   "movie_id": 122918,
+   "available": 324,
+   "shown": 89,
+   "liked": 52,
+   "hits": 16,
+   "title": "Guardians of the Galaxy Vol. 2",
+   "ratings": 9629,
+   "average": 3.8643,
+   "age": 4.1834
+  },
+  {
+   "movie_id": 122920,
+   "available": 391,
+   "shown": 89,
+   "liked": 46,
+   "hits": 26,
+   "title": "Captain America: Civil War",
+   "ratings": 8730,
+   "average": 3.7448,
+   "age": 5.1773
+  },
+  {
+   "movie_id": 122922,
+   "available": 348,
+   "shown": 67,
+   "liked": 65,
+   "hits": 18,
+   "title": "Doctor Strange",
+   "ratings": 9265,
+   "average": 3.7882,
+   "age": 4.6817
+  },
+  {
+   "movie_id": 122924,
+   "available": 577,
+   "shown": 10,
+   "liked": 11,
+   "hits": 2,
+   "title": "X-Men: Apocalypse",
+   "ratings": 3919,
+   "average": 3.2282,
+   "age": 5.1198
+  },
+  {
+   "movie_id": 122926,
+   "available": 452,
+   "shown": 146,
+   "liked": 80,
+   "hits": 48,
+   "title": "Spider-Man: Homecoming",
+   "ratings": 6563,
+   "average": 3.8117,
+   "age": 3.989
+  },
+  {
+   "movie_id": 168252,
+   "available": 399,
+   "shown": 301,
+   "liked": 81,
+   "hits": 60,
+   "title": "Logan",
+   "ratings": 8917,
+   "average": 3.9362,
+   "age": 4.3368
+  },
+  {
+   "movie_id": 187593,
+   "available": 428,
+   "shown": 135,
+   "liked": 72,
+   "hits": 31,
+   "title": "Deadpool 2",
+   "ratings": 6731,
+   "average": 3.8193,
+   "age": 3.1294
+  },
+  {
+   "movie_id": 188301,
+   "available": 543,
+   "shown": 25,
+   "liked": 33,
+   "hits": 6,
+   "title": "Ant-Man and the Wasp",
+   "ratings": 3495,
+   "average": 3.5176,
+   "age": 2.9925
+  },
+  {
+   "movie_id": 192389,
+   "available": 623,
+   "shown": 27,
+   "liked": 34,
+   "hits": 5,
+   "title": "Venom",
+   "ratings": 2127,
+   "average": 3.267,
+   "age": 2.757
+  },
+  {
+   "movie_id": 195159,
+   "available": 449,
+   "shown": 438,
+   "liked": 158,
+   "hits": 155,
+   "title": "Spider-Man: Into the Spider-Verse",
+   "ratings": 5945,
+   "average": 4.2294,
+   "age": 2.5681
+  },
+  {
+   "movie_id": 200822,
+   "available": 702,
+   "shown": 15,
+   "liked": 7,
+   "hits": 1,
+   "title": "Dark Phoenix",
+   "ratings": 790,
+   "average": 2.7209,
+   "age": 2.0726
+  },
+  {
+   "movie_id": 201773,
+   "available": 532,
+   "shown": 130,
+   "liked": 95,
+   "hits": 46,
+   "title": "Spider-Man: Far From Home",
+   "ratings": 3574,
+   "average": 3.745,
+   "age": 2.0096
+  },
+  {
+   "movie_id": 212371,
+   "available": 740,
+   "shown": 8,
+   "liked": 5,
+   "hits": 1,
+   "title": "The New Mutants",
+   "ratings": 195,
+   "average": 2.7308,
+   "age": 0.846
+  }
+ ],
+ "groups": {
+  "ratings": {
+   "under 3,500": {
+    "films": 14,
+    "available": 0.3248,
+    "shown": 0.0421,
+    "liked": 0.0751,
+    "recall": 0.141,
+    "low": 0.0854,
+    "high": 0.2059
+   },
+   "3,500-7,500": {
+    "films": 18,
+    "available": 0.3285,
+    "shown": 0.3313,
+    "liked": 0.3338,
+    "recall": 0.5859,
+    "low": 0.5422,
+    "high": 0.6316
+   },
+   "7,500-11,000": {
+    "films": 14,
+    "available": 0.1928,
+    "shown": 0.3955,
+    "liked": 0.329,
+    "recall": 0.5124,
+    "low": 0.4726,
+    "high": 0.5543
+   },
+   "over 11,000": {
+    "films": 14,
+    "available": 0.154,
+    "shown": 0.2311,
+    "liked": 0.262,
+    "recall": 0.4614,
+    "low": 0.4135,
+    "high": 0.51
+   }
+  },
+  "age": {
+   "under 3": {
+    "films": 8,
+    "available": 0.1516,
+    "shown": 0.2457,
+    "liked": 0.2303,
+    "recall": 0.6653,
+    "low": 0.6197,
+    "high": 0.7117
+   },
+   "3 to 6": {
+    "films": 13,
+    "available": 0.1816,
+    "shown": 0.4022,
+    "liked": 0.3772,
+    "recall": 0.5619,
+    "low": 0.5241,
+    "high": 0.6025
+   },
+   "6 to 11": {
+    "films": 15,
+    "available": 0.2158,
+    "shown": 0.2407,
+    "liked": 0.2119,
+    "recall": 0.4091,
+    "low": 0.3554,
+    "high": 0.4657
+   },
+   "over 11": {
+    "films": 24,
+    "available": 0.451,
+    "shown": 0.1114,
+    "liked": 0.1806,
+    "recall": 0.2427,
+    "low": 0.1968,
+    "high": 0.2922
+   }
+  }
+ },
+ "popularity_bias": {
+  "spearman": {
+   "shown": {
+    "ratings": 0.5707,
+    "average": 0.9527
+   },
+   "liked": {
+    "ratings": 0.6408,
+    "average": 0.9501
+   }
+  },
+  "ten_most_shown": {
+   "shown": 0.611,
+   "liked": 0.3979
+  },
+  "films_shared_with": {
+   "Bias baseline": 3.8794,
+   "Popularity (liked count)": 2.3606,
+   "MF NumPy (ALS)": 4.6304
+  },
+  "different_lists": 754
+ },
+ "old_spider_man": {
+  "2018-07 to 2021-06": 0.0489,
+  "2021-07 to 2021-11": 0.0783,
+  "2021-12": 0.1921,
+  "2022-01 to 2022-06": 0.0925
+ },
+ "als": {
+  "hybrid_better": {
+   "users": 106,
+   "average": 0.1479,
+   "only_order": 66
+  },
+  "als_better": {
+   "users": 68,
+   "average": 0.1569,
+   "only_order": 40
+  },
+  "equal": 597,
+  "same_five_films": 0.655,
+  "added": {
+   "slots": 281,
+   "hits": 46,
+   "films": [
+    {
+     "title": "Spider-Man: Homecoming",
+     "slots": 36,
+     "hits": 7
+    },
+    {
+     "title": "Captain America",
+     "slots": 22,
+     "hits": 0
+    },
+    {
+     "title": "Spider-Man: Far From Home",
+     "slots": 22,
+     "hits": 4
+    },
+    {
+     "title": "The Amazing Spider-Man 2",
+     "slots": 18,
+     "hits": 3
+    },
+    {
+     "title": "Avengers: Age of Ultron",
+     "slots": 18,
+     "hits": 2
+    },
+    {
+     "title": "Captain America: Civil War",
+     "slots": 17,
+     "hits": 3
+    },
+    {
+     "title": "X-Men: Days of Future Past",
+     "slots": 14,
+     "hits": 0
+    },
+    {
+     "title": "The Avengers",
+     "slots": 12,
+     "hits": 4
+    }
+   ]
+  },
+  "dropped": {
+   "slots": 281,
+   "hits": 34,
+   "films": [
+    {
+     "title": "Big Hero 6",
+     "slots": 30,
+     "hits": 0
+    },
+    {
+     "title": "Thor: Ragnarok",
+     "slots": 16,
+     "hits": 2
+    },
+    {
+     "title": "Deadpool 2",
+     "slots": 16,
+     "hits": 1
+    },
+    {
+     "title": "Deadpool",
+     "slots": 14,
+     "hits": 6
+    },
+    {
+     "title": "The Punisher",
+     "slots": 13,
+     "hits": 0
+    },
+    {
+     "title": "Black Panther",
+     "slots": 13,
+     "hits": 2
+    },
+    {
+     "title": "Doctor Strange",
+     "slots": 13,
+     "hits": 3
+    },
+    {
+     "title": "X-Men: First Class",
+     "slots": 12,
+     "hits": 0
+    }
+   ]
+  }
+ },
+ "new_films": {
+  "users": 1357,
+  "share_of_slots": 0.7213,
+  "share_of_likes": 0.4026,
+  "films": [
+   {
+    "title": "Black Widow",
+    "released": "2021-07-07",
+    "shown": 0.9219,
+    "liked": 0.1481,
+    "recall": 0.9403
+   },
+   {
+    "title": "Spider-Man: No Way Home",
+    "released": "2021-12-15",
+    "shown": 0.8806,
+    "liked": 0.493,
+    "recall": 0.9731
+   },
+   {
+    "title": "Doctor Strange in the Multiverse of Madness",
+    "released": "2022-05-04",
+    "shown": 0.7915,
+    "liked": 0.0693,
+    "recall": 0.9149
+   },
+   {
+    "title": "Shang-Chi and the Legend of the Ten Rings",
+    "released": "2021-09-01",
+    "shown": 0.5549,
+    "liked": 0.227,
+    "recall": 0.6461
+   },
+   {
+    "title": "Venom: Let There Be Carnage",
+    "released": "2021-09-30",
+    "shown": 0.4282,
+    "liked": 0.031,
+    "recall": 0.8333
+   },
+   {
+    "title": "Eternals",
+    "released": "2021-11-03",
+    "shown": 0.0295,
+    "liked": 0.0538,
+    "recall": 0.0274
+   },
+   {
+    "title": "Morbius",
+    "released": "2022-03-30",
+    "shown": 0.0,
+    "liked": 0.0088,
+    "recall": 0.0
+   }
+  ]
+ },
+ "examples": {
+  "users_to_choose_from": 95,
+  "chosen": {
+   "best against popularity": {
+    "history": 19,
+    "some_favorites": [
+     "Thor: Ragnarok",
+     "Guardians of the Galaxy",
+     "Iron Man 3",
+     "Guardians of the Galaxy Vol. 2"
+    ],
+    "liked_later": [
+     "Avengers: Endgame",
+     "Spider-Man: Homecoming",
+     "Spider-Man: Far From Home"
+    ],
+    "ndcg": {
+     "Hybrid (fixed)": 1.0,
+     "MF NumPy (ALS)": 1.0,
+     "Popularity (liked count)": 0.0
+    },
+    "hybrid": [
+     "Avengers: Endgame (liked)",
+     "Spider-Man: Homecoming (liked)",
+     "Spider-Man: Far From Home (liked)",
+     "Spider-Man: Into the Spider-Verse",
+     "Captain America: Civil War"
+    ],
+    "als": [
+     "Avengers: Endgame (liked)",
+     "Spider-Man: Homecoming (liked)",
+     "Spider-Man: Far From Home (liked)",
+     "Spider-Man: Into the Spider-Verse",
+     "Captain America: Civil War"
+    ]
+   },
+   "no hit, most likes missed": {
+    "history": 25,
+    "some_favorites": [
+     "Spider-Man: Far From Home",
+     "Avengers: Endgame",
+     "Captain Marvel",
+     "Spider-Man: Into the Spider-Verse"
+    ],
+    "liked_later": [
+     "Spider-Man",
+     "Spider-Man 2",
+     "Spider-Man 3",
+     "The Amazing Spider-Man",
+     "The Amazing Spider-Man 2",
+     "Venom"
+    ],
+    "ndcg": {
+     "Hybrid (fixed)": 0.0,
+     "MF NumPy (ALS)": 0.0,
+     "Popularity (liked count)": 0.3008
+    },
+    "hybrid": [
+     "Deadpool",
+     "Logan",
+     "Deadpool 2",
+     "X-Men: First Class",
+     "X-Men: Days of Future Past"
+    ],
+    "als": [
+     "Deadpool",
+     "Logan",
+     "Deadpool 2",
+     "X-Men: First Class",
+     "X-Men: Days of Future Past"
+    ]
+   },
+   "best for ALS against hybrid": {
+    "history": 18,
+    "some_favorites": [
+     "Avengers: Endgame",
+     "Black Panther",
+     "Captain America: Civil War",
+     "Avengers: Infinity War"
+    ],
+    "liked_later": [
+     "Iron Man",
+     "Avengers: Age of Ultron",
+     "Captain Marvel"
+    ],
+    "ndcg": {
+     "Hybrid (fixed)": 0.7654,
+     "MF NumPy (ALS)": 0.9469,
+     "Popularity (liked count)": 0.4693
+    },
+    "hybrid": [
+     "Avengers: Age of Ultron (liked)",
+     "Iron Man (liked)",
+     "Spider-Man: Far From Home",
+     "Doctor Strange",
+     "Iron Man 2"
+    ],
+    "als": [
+     "Avengers: Age of Ultron (liked)",
+     "Iron Man (liked)",
+     "Spider-Man: Far From Home",
+     "Doctor Strange",
+     "Captain Marvel (liked)"
+    ]
+   }
+  }
+ }
+}
