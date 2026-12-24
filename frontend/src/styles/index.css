@@ -58,6 +58,53 @@
     0 10px 30px rgb(0 0 0 / 0.35);
 }
 
+/*
+ * The picture behind the main recommendation, out of the way of the text: the upper part on a phone,
+ * moved to the right from md up. The edge toward the text is masked, so it melts into the blur behind it.
+ */
+@utility hero-picture {
+  left: 0;
+  width: 100%;
+  height: 430px;
+  object-position: 50% 0;
+  mask-image: linear-gradient(#000 55%, transparent);
+  @variant md {
+    left: 15%;
+    height: 100%;
+    object-position: 50% 12%;
+    mask-image: linear-gradient(90deg, transparent, #000 30%);
+  }
+}
+
+/*
+ * Darkness only where text is, in many small steps so no edge shows. Behind the text it stays above 0.7:
+ * that keeps small text over 4.5:1 even on a white picture. The top strip does the same for the menu.
+ */
+@utility hero-shade {
+  background: linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.22) 60px, transparent 130px);
+  @variant md {
+    background:
+      linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.25) 64px, transparent 150px),
+      linear-gradient(to top, #000, rgb(0 0 0 / 0.86) 50px, rgb(0 0 0 / 0.5) 110px, rgb(0 0 0 / 0.18) 190px, transparent 280px),
+      linear-gradient(90deg, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.82) 300px, rgb(0 0 0 / 0.72) 500px, rgb(0 0 0 / 0.5) 620px, rgb(0 0 0 / 0.24) 760px, rgb(0 0 0 / 0.07) 880px, transparent 980px);
+  }
+}
+
+/* On a phone the darkness belongs to the text, so it rises with a title of three lines. */
+@utility hero-text {
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -120px -20px -28px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.3) 50px, rgb(0 0 0 / 0.66) 100px, rgb(0 0 0 / 0.82) 150px, rgb(0 0 0 / 0.94) 270px, #000 420px);
+    @variant md {
+      content: none;
+    }
+  }
+}
+
 /* Soft blur that fades out downward, used as the scroll-edge bar. */
 @utility scroll-edge {
   backdrop-filter: blur(14px);

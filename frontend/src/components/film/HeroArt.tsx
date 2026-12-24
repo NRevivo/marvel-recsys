@@ -3,28 +3,36 @@ import type { Film } from '../../types'
 
 interface HeroArtProps {
   film: Film
-  /** responsive: glow centered on mobile, on the right from md up. centered: always centered (detail sheet). */
-  layout?: 'responsive' | 'centered'
+  /**
+   * Text lies over the picture: below it on a phone, on its left from md up. Most pictures have their
+   * faces in the middle, so the picture moves out of the way and its own blur fills what it leaves.
+   */
+  besideText?: boolean
 }
 
 /**
- * Backdrop for the hero and the detail sheet. Shows the TMDB backdrop (on the film's color
+ * Backdrop for the hero and the title page. Shows the TMDB backdrop (on the film's color
  * while it loads), otherwise an abstract composition in the film's color.
  */
-export function HeroArt({ film, layout = 'responsive' }: HeroArtProps) {
+export function HeroArt({ film, besideText = false }: HeroArtProps) {
   const backdrop = useImageFallback(film.backdropUrl)
   if (backdrop.src) {
     return (
-      <div aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: film.color }}>
-        <img src={backdrop.src} onError={backdrop.onError} alt="" className="size-full object-cover object-[50%_22%]" />
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden" style={{ backgroundColor: film.color }}>
+        {besideText && <img src={backdrop.src} alt="" className="absolute inset-0 size-full scale-110 object-cover blur-[40px]" />}
+        <img
+          src={backdrop.src}
+          onError={backdrop.onError}
+          alt=""
+          className={besideText ? 'hero-picture absolute top-0 object-cover' : 'size-full object-cover object-[50%_22%]'}
+        />
       </div>
     )
   }
 
-  const responsive = layout === 'responsive'
-  // Each layer: mobile position, plus a desktop position when responsive.
+  // Each layer: centered on a phone, on the right from md up.
   const layer = (mobile: string, desktop: string) =>
-    `absolute left-1/2 -translate-x-1/2 rounded-full ${mobile} ${responsive ? `md:left-auto md:translate-x-0 ${desktop}` : ''}`
+    `absolute left-1/2 -translate-x-1/2 rounded-full ${mobile} md:left-auto md:translate-x-0 ${desktop}`
   const glow = `radial-gradient(circle, color-mix(in oklab, ${film.color} 45%, #ff8a4c) 0%, color-mix(in oklab, ${film.color} 75%, #ff8a4c) 38%, transparent 70%)`
 
   return (
