@@ -53,11 +53,27 @@ Every action returns the earlier entries, and Undo puts exactly those back. The 
 once, without ratings, and deleted only after the new entry was read back. Version 2 has its own key because a tab
 that still runs version 1 would save over the ratings.
 
+## Title controls
+
+Every screen uses the same controls from `components/title/`, and all of them take their words, icons and
+actions from `data/titleActions.ts`. A screen never defines a library action of its own.
+
+| Control | Where | What it shows |
+|---|---|---|
+| `TitleBar` | main recommendation, title page | next step, the other moves, stars, heart |
+| `TitleCard` | every grid and shelf | poster, name, one line, one `TitleButton`; nothing on the artwork |
+| `TitleButton` | cards and lists | the title's state; opens the quick panel |
+| `LeadButton` | lists, Watchlist banner, top pick | only the next step, e.g. Mark as watched |
+| `QuickPanel` | one for the whole app | stars, the four switches, Details, Undo. Next to the button on a wide screen, a sheet on a phone |
+
+- An answered recommendation stays on screen with its new state. "Next pick" (or "Update my picks" after an answer on a shelf) lets the new page in. Removing a favorite that the page was built on lets it in at once.
+- Icons: bookmark = Watchlist, check = Watched, red heart = Favorite, crossed circle = Not interested.
+
 ## Structure
 
 ```
 src/
-  styles/index.css        design tokens (@theme) and shared utilities: glass, glass-tint, scroll-edge, skeleton
+  styles/index.css        design tokens (@theme) and shared utilities: glass, scroll-edge, skeleton
   api/
     schema.d.ts           generated from openapi.json; never edited by hand
     client.ts             the only file that calls the API: timeout, cancelling, kinds of errors
@@ -66,17 +82,20 @@ src/
     CatalogProvider.tsx   loads the catalog once; useCatalog() gives it to the screens
     LibraryProvider.tsx   useLibrary(): marks, actions, Undo; follows other tabs
     library.ts            the rules of the library, without React
+    titleActions.ts       what a title offers in each state: words, icons, order, next step
     libraryStorage.ts     saving, loading and moving the old keys
     catalog.ts            films, series and lookup by id
     feed.ts               the API's page as hero, top pick and shelves
     reasons.ts            the API's facts as sentences
   hooks/
     useForYouFeed.ts      loading / error / empty / ready + retry; quiet refresh after an action
+    useSteady.ts          keeps the page on screen still until the visitor moves on
     usePageTitle.ts, useImageFallback.ts
   components/
     ui/                   building blocks: buttons, chips, posters, lists, messages, UndoNotice
     layout/               TabBar (mobile), TopNav (desktop), MobileHeader, BackButton
-    film/                 Hero, shelves, grid, TitleActions (every library button), StarRating, MarkBadge
+    film/                 Hero, shelves, grid, StarRating
+    title/                every library control: TitleBar, TitleCard, TitleButton, QuickPanel
   screens/
     WelcomeScreen         works before the catalog is loaded
     CatalogGate           placeholder or error until the catalog is loaded
@@ -89,7 +108,7 @@ src/
 Rules the code follows:
 
 - One button component (`GlassButton`), one chip (`Chip`) and one icon set (`Icon`) for the whole app.
-- Liquid glass only over content (hero, posters). Red-tinted glass only for the primary action.
+- Liquid glass only over content (hero, posters). The main action is ivory; red is kept for favorites.
 - Types: after a change in the API, run `uv run python scripts/export_openapi.py` in the main folder and `npm run api:types` here. `npm run api:check` tells whether the types match `openapi.json`.
 - Artwork: the API serves it. `Poster` and `HeroArt` show the color card when a title has no image or it fails to load (`hooks/useImageFallback.ts`). The TMDB credit in Profile > Data appears only when the catalog has TMDB content.
 - No ranking in the frontend. The order comes from the API; only the sentences are written here, from the API's facts. After an action, the next hero follows the API's own rule until the new page arrives.
