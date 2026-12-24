@@ -38,6 +38,14 @@ export async function getCatalog(signal?: AbortSignal) {
   return body
 }
 
+/** The main characters of a title and the titles related to it. Rejects like getCatalog. */
+export async function getTitleDetails(id: string, signal?: AbortSignal) {
+  const path = '/api/v1/titles/{title_id}' satisfies keyof paths
+  const body = await request<Body<paths[typeof path]['get']>>(path.replace('{title_id}', encodeURIComponent(id)), { signal })
+  if (!Array.isArray(body?.cast) || !Array.isArray(body.related?.titleIds)) throw new ApiError('invalid')
+  return body
+}
+
 /** The For you page. Rejects like getCatalog. */
 export async function getRecommendations(picks: Schemas['PicksRequest'], signal?: AbortSignal) {
   const path = '/api/v1/recommendations/from-picks' satisfies keyof paths

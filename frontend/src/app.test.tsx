@@ -25,6 +25,14 @@ const answer = ({ picks, hidden }: { picks: string[]; hidden: string[] }) => {
   }
 }
 
+const details = {
+  cast: [
+    { name: 'Tony Stark', actor: 'Robert Downey Jr.', characterId: 'tony-stark', portraitUrl: '/artwork/portraits/1.jpg' },
+    { name: 'Groot', actor: 'Vin Diesel', characterId: 'groot', portraitUrl: null },
+  ],
+  related: { basis: 'characters', titleIds: ['tt7', 'tt1', 'tt99'] },
+}
+
 let isOffline = false
 beforeEach(() => {
   isOffline = false
@@ -35,8 +43,11 @@ beforeEach(() => {
   // jsdom has no modal dialogs; the browser's own part (Escape, focus inside) is checked in a browser.
   HTMLDialogElement.prototype.showModal = function () { this.open = true }
   HTMLDialogElement.prototype.close = function () { this.open = false }
-  vi.stubGlobal('fetch', async (_: string, init?: RequestInit) => {
+  vi.stubGlobal('fetch', async (path: string, init?: RequestInit) => {
     if (init?.body && isOffline) throw new TypeError('offline')
+    if (path === '/api/v1/titles/tt5') return Response.json(details)
+    if (path === '/api/v1/titles/tt6') return Response.json({ cast: [], related: { basis: 'style', titleIds: ['tt7'] } })
+    if (path.startsWith('/api/v1/titles/')) throw new TypeError('offline')
     return Response.json(init?.body ? answer(JSON.parse(String(init.body))) : { usesTmdb: false, items: catalog })
   })
 })
@@ -186,6 +197,34 @@ test('after an answer from the keyboard the focus stays on the main button', asy
   await user.keyboard('{Enter}')
   await settle()
   expect(document.activeElement).toBe(inHero('Next pick'))
+})
+
+// ------------------------------------------------------------------ the page of a title
+test('a title page shows its characters and the titles related to it, favorites included', async () => {
+  await open('/title/tt5')
+  const cast = (await screen.findByRole('heading', { name: 'Main characters' })).closest('section')!
+  expect(within(cast).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Tony StarkRobert Downey Jr.', 'GGrootVin Diesel'])
+  // A picture that does not load becomes the initials.
+  fireEvent.error(cast.querySelector('img')!)
+  expect(cast.querySelector('img')).toBeNull()
+  expect(cast.textContent).toContain('TS')
+
+  const related = screen.getByRole('heading', { name: 'Related titles' }).closest('section')!
+  expect(within(related).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/title/tt7', '/title/tt1'])
+})
+
+test('a title that shares no character says so, and shows no empty section', async () => {
+  await open('/title/tt6')
+  expect(await screen.findByRole('heading', { name: 'Similar in style' })).toBeTruthy()
+  expect(screen.queryByRole('heading', { name: 'Main characters' })).toBeNull()
+})
+
+test('a title page works without its details', async () => {
+  const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+  await open('/title/tt8')
+  await waitFor(() => expect(logged).toHaveBeenCalled())
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Hotel')
+  expect(screen.queryByRole('heading', { name: 'Related titles' })).toBeNull()
 })
 
 // ------------------------------------------------------------------ in sync, and Undo

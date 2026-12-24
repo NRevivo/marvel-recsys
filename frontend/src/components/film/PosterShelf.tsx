@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Recommendation } from '../../types'
+import type { Film } from '../../types'
 import { TitleCard } from '../title/TitleCard'
 import { SectionHeader } from '../ui/SectionHeader'
 
@@ -7,7 +7,8 @@ interface PosterShelfProps {
   title: string
   subtitle?: string
   action?: ReactNode
-  items: Recommendation[]
+  /** A recommendation has a reason; a related title has none. */
+  items: { film: Film; reason?: string }[]
 }
 
 /**

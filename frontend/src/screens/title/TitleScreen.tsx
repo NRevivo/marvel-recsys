@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react'
 import { useParams } from 'react-router'
+import { CharacterShelf } from '../../components/film/CharacterShelf'
 import { HeroArt } from '../../components/film/HeroArt'
 import { PosterShelf } from '../../components/film/PosterShelf'
 import { TitleBar } from '../../components/title/TitleBar'
 import { BackButton } from '../../components/layout/BackButton'
 import { useCatalog } from '../../data/CatalogProvider'
 import { usePageTitle } from '../../hooks/usePageTitle'
-import { useSteady } from '../../hooks/useSteady'
+import { useTitleDetails } from '../../hooks/useTitleDetails'
 import type { Film } from '../../types'
 import { NotFound } from '../NotFound'
 import { useShell } from '../Shell'
@@ -17,16 +18,14 @@ export function TitleScreen() {
   return film ? <TitlePage key={film.id} film={film} /> : <NotFound what="title" />
 }
 
-/** One title: its picture, its place in your library, and why it is recommended when it is. */
+/** One title: its picture, its place in your library, and why it is recommended when it is, who is in it and what is close to it. */
 function TitlePage({ film }: { film: Film }) {
   usePageTitle(film.title)
-  const { state, inLibrary, isSettled } = useShell()
+  const { state } = useShell()
+  const { byId } = useCatalog()
+  const details = useTitleDetails(film.id)
   const recommendation = state.status === 'ready' ? state.seen.get(film.id) : undefined
-  const latest = state.status === 'ready'
-    ? state.feed.shelves[0]?.items.filter((r) => r.film.id !== film.id && !inLibrary.has(r.film.id)) ?? []
-    : undefined
-  // Stays the same while the visitor answers, so a card does not leave from under the finger.
-  const [more = []] = useSteady(latest, isSettled)
+  const related = (details?.related.titleIds ?? []).flatMap((id) => byId.get(id) ?? []).map((film) => ({ film }))
 
   return (
     <main className="pb-16 md:pb-24">
@@ -52,8 +51,13 @@ function TitlePage({ film }: { film: Film }) {
         {film.blurb && <TextBlock title="The story">{film.blurb}</TextBlock>}
       </div>
 
-      {more.length > 0 && (
-        <div className="mt-12 md:mt-16"><PosterShelf title="More for you" items={more} /></div>
+      {details && details.cast.length > 0 && (
+        <div className="mt-12 md:mt-16"><CharacterShelf cast={details.cast} /></div>
+      )}
+      {details && related.length > 0 && (
+        <div className="mt-12 md:mt-16">
+          <PosterShelf title={details.related.basis === 'characters' ? 'Related titles' : 'Similar in style'} items={related} />
+        </div>
       )}
     </main>
   )
