@@ -16,12 +16,13 @@ model is measured on the same split with the same metrics:
 | 6 | Hybrid (content + CF): fixed and adaptive weights | ✅ |
 | 7 | Two-Tower model (PyTorch) | ✅ |
 
-Models are served through **FastAPI** and a **mobile-first React app** where a new user
+Models will be served through **FastAPI** and a **mobile-first React app** where a new user
 picks a few heroes or films and gets recommendations immediately (cold start via onboarding).
 
 > 🚧 **In progress:** stages 0-7 are built and measured on validation (catalog, evaluation
 > framework, popularity, content, bias baseline, item-based CF, matrix factorization in NumPy and
-> PyTorch, hybrid, Two-Tower). Next: the API (stage 8). The test set has not been scored yet.
+> PyTorch, hybrid, Two-Tower). Stage 8 has started: the model file and the inference module are
+> ready ([docs/SERVING.md](docs/SERVING.md)), the API is next. The test set has not been scored yet.
 
 ## Results (validation set)
 
@@ -179,7 +180,7 @@ definitions: [docs/METHODOLOGY.md](docs/METHODOLOGY.md). Code map:
 ```
 configs/            experiment configs (YAML): model, hyperparameters, K, α
 data/               raw + processed data (not in git)
-docs/               results, methodology, architecture
+docs/               results, methodology, architecture, serving
 resources/marvel/   curated: film and series lists, characters, style scores, release dates
 notebooks/          EDA only
 src/recsys/
@@ -188,10 +189,13 @@ src/recsys/
   models/           popularity, bias, content, item_knn, mf, torch_mf, two_tower, calibration, hybrid,
                     gated_hybrid
   evaluation/       metrics, one evaluator for all models, rolling evaluation, hybrid tuning
+  serving/          model file and inference, NumPy only
+  export.py         fitted models -> model file
   pipeline.py       shared setup: data, models, rolling steps
   compute.py        runs heavy jobs one at a time within CPU, memory and time limits
 frontend/           React + Vite, mobile-first
-scripts/            evaluate.py, evaluate_rolling.py, run_experiments.py, tune_*.py, evaluate_picks.py, data builders
+scripts/            evaluate.py, evaluate_rolling.py, run_experiments.py, tune_*.py, evaluate_picks.py, export_model.py,
+                    check_serving_parity.py, benchmark_serving.py, data builders
 reports/            reported numbers of the experiments (reference) and figures
 tests/              pytest
 ```
@@ -214,6 +218,8 @@ After building the data (see [Data](#data)), each command reads its settings and
 | Two-Tower steps, validation | `uv run python scripts/run_experiments.py two_tower` | `configs/experiments/two_tower.yaml` | 15 fits |
 | Gated hybrid (after the hybrid row) | `uv run python scripts/evaluate_gate.py`, then `plot_gate.py` | `configs/experiments/gated_hybrid.yaml` | 25 fits of the Two-Tower, 13 of the hybrid |
 | Users with 1, 3 or 5 picks | `uv run python scripts/evaluate_picks.py` | in the script | 7 models once |
+| Model file for serving | `uv run python scripts/export_model.py` (parity also needs `--cutoff 2021-07-01`) | `configs/hybrid.yaml`, `configs/mf.yaml` | 1 fit each |
+| Serving parity, speed and size | `uv run python scripts/check_serving_parity.py`, then `benchmark_serving.py` | in the scripts | 2 fits |
 
 `run_experiments.py` saves every run's training history, draws the training curves and prints
 the difference from the reported numbers (`reports/reference/`). `--only k32_l0.1` runs a

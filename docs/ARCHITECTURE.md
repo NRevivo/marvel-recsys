@@ -13,12 +13,14 @@ flowchart TD
   curated --> features["features/: content vectors"]
   protocol --> models["models/: fit, recommend"]
   features --> models
+  models --> export["export: model file"] --> serving["serving/: picks in, titles out"]
   models --> t0t1["evaluation/evaluator: T0, T1"]
   models --> rolling["evaluation/rolling: monthly refits"]
   data --> app["frontend/: catalog and artwork"]
 ```
 
-The app shows mock recommendations for now. Serving the models through an API is a later stage.
+The app shows mock recommendations for now. The model file and the inference module are ready
+([SERVING.md](SERVING.md)); the API that connects them to the app is not built yet.
 
 ## Main idea: one interface
 
@@ -45,6 +47,8 @@ entry in `build_models`.
 | `evaluation/metrics`, `evaluator`, `protocol` | Metrics, the T0 / T1 evaluation, what each model may see. |
 | `evaluation/rolling` | Monthly refits, daily eligibility, clustered errors. |
 | `evaluation/hybrid_tuning` | Calibration and weight search on the tuning window. |
+| `export` | Fitted hybrid → model file. Refuses a training cutoff inside the test set. |
+| `serving/artifact`, `serving/scorer` | Model file format and inference for picks. NumPy only, imports nothing else from the project. |
 | `pipeline` | Shared setup: data, model registry, rolling steps. Refuses a rolling window that reaches the test set. |
 | `compute` | Runs heavy jobs within limits. |
 
@@ -52,8 +56,9 @@ entry in `build_models`.
 
 - `HybridComponents` holds MF (ALS), bias, content and popularity, fitted once on the same table
   and shared by every hybrid variant.
-- `blend` computes the score as named parts that add up to the total. Tuning and serving use the
-  same function.
+- `blend` computes the score as named parts that add up to the total. Tuning and evaluation use
+  the same function. `serving/scorer` repeats the formula in NumPy so it needs no training code; a
+  test and the parity script keep the two equal.
 - `HybridRecommender.contributions(user_id)` returns those parts per film: the explanation of a
   recommendation.
 - `configs/hybrid.yaml` is written by `scripts/tune_hybrid.py`.
@@ -73,6 +78,9 @@ entry in `build_models`.
 | `evaluate_picks` | Simulated onboarding: users known only by 1, 3 or 5 picks. |
 | `evaluate_gate` | Gated hybrid experiment, stage by stage, stops at the first failed stage. |
 | `plot_gate` | Its figures, from the saved numbers. |
+| `export_model` | Trains the fixed hybrid and writes the model file. |
+| `check_serving_parity` | Inference against the offline hybrid, and fold-in against retraining. |
+| `benchmark_serving` | Latency, size, loading time and memory of the inference. |
 
 Heavy scripts go through `compute.run_jobs`: one job at a time in its own process, at most 2
 threads, low priority, a time limit, and a guard that stops a job on excess CPU or memory pressure.
@@ -90,4 +98,4 @@ file that fetches recommendations. The frontend does no ranking. Artwork is serv
 
 `tests/` covers the metrics on hand-computed cases, leakage rules (split, availability, rolling
 eligibility), gradients against finite differences, convergence, the hybrid's formula and fallbacks,
-the resource limits, and agreement between configs and reported results.
+the resource limits, serving parity and cold-start cases, and agreement between configs and reported results.

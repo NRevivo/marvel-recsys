@@ -187,6 +187,7 @@ uv run python scripts/run_experiments.py two_tower         # Two-Tower steps, va
 uv run python scripts/evaluate_picks.py                    # users with only 1, 3 or 5 picks
 uv run python scripts/evaluate_gate.py                     # gated hybrid, stops where it fails
 uv run python scripts/plot_gate.py                         # its figures
+uv run python scripts/export_model.py                      # model file for serving
 ```
 
 `tune_two_tower.py` also prints the fixed hybrid's score, so it needs `tune_hybrid.py` first. All of
