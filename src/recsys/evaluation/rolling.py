@@ -185,3 +185,38 @@ def clustered_difference(a: np.ndarray, b: np.ndarray, user_ids: np.ndarray) -> 
     sums = np.bincount(groups, weights=difference - mean)
     correction = len(sums) / (len(sums) - 1)
     return mean, float(np.sqrt(correction * (sums**2).sum()) / len(difference))
+
+
+def clustered_bootstrap(
+    numerator: np.ndarray,
+    denominator: np.ndarray,
+    user_ids: np.ndarray,
+    resamples: int = 10_000,
+    confidence: float = 0.95,
+    seed: int = 42,
+) -> tuple[float, float]:
+    """Percentile bootstrap interval of sum(numerator) / sum(denominator), over whole users.
+
+    Every resample draws as many users as there are, with replacement, and takes all requests of
+    each drawn user, so requests of one user stay together. For a paired comparison of two models
+    the numerator is their difference on each request:
+        NDCG:   a - b                over 1
+        recall: hits of a - hits of b over the number of liked films
+    """
+    _, groups = np.unique(user_ids, return_inverse=True)
+    top = np.bincount(groups, weights=np.asarray(numerator, dtype=float))
+    bottom = np.bincount(groups, weights=np.asarray(denominator, dtype=float))
+    if bottom.sum() == 0:
+        return float("nan"), float("nan")
+    rng, num_users, ratios = np.random.default_rng(seed), len(top), []
+    for size in _chunks(resamples, 500):  # 500 at a time keeps memory small
+        drawn = rng.integers(num_users, size=(size, num_users))
+        with np.errstate(invalid="ignore", divide="ignore"):
+            ratios.append(top[drawn].sum(axis=1) / bottom[drawn].sum(axis=1))
+    tail = 100 * (1 - confidence) / 2
+    low, high = np.nanpercentile(np.concatenate(ratios), [tail, 100 - tail])
+    return float(low), float(high)
+
+
+def _chunks(total: int, size: int) -> list[int]:
+    return [min(size, total - done) for done in range(0, total, size)]
