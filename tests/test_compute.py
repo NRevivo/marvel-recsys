@@ -53,7 +53,8 @@ def test_a_job_gets_two_threads_and_low_priority(tmp_path):
     *threads, priority = (tmp_path / "limits").read_text().split()
     assert MAX_CORES == 2
     assert set(threads) == {"2"}
-    assert int(priority) >= 10
+    # 10 steps below this process, wherever it starts: CI machines may start above 0. The floor is 19.
+    assert int(priority) >= min(os.nice(0) + 10, 19)
 
 
 def test_jobs_never_overlap(tmp_path):
