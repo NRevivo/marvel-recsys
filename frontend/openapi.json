@@ -149,6 +149,60 @@
         }
       }
     },
+    "/api/v1/titles/{title_id}": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Title",
+        "description": "The main characters of a title and the titles related to it, for its own page.\n\nRelated titles are the same for every visitor; they are not recommendations.",
+        "operationId": "title_api_v1_titles__title_id__get",
+        "parameters": [
+          {
+            "name": "title_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^tt\\d{7,10}$",
+              "title": "Title Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TitleDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such title",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/heroes": {
       "get": {
         "tags": [
@@ -229,7 +283,7 @@
           "catalog"
         ],
         "summary": "Artwork",
-        "description": "The images behind `posterUrl` and `backdropUrl`.",
+        "description": "The images behind `posterUrl`, `backdropUrl` and `portraitUrl`.",
         "operationId": "artwork_artwork__kind___file_name__get",
         "parameters": [
           {
@@ -239,7 +293,8 @@
             "schema": {
               "enum": [
                 "posters",
-                "backdrops"
+                "backdrops",
+                "portraits"
               ],
               "type": "string",
               "title": "Kind"
@@ -285,6 +340,51 @@
   },
   "components": {
     "schemas": {
+      "CastMember": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The character"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "characterId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Characterid",
+            "description": "The id used in `/heroes`, when it is a character the model knows"
+          },
+          "portraitUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portraiturl",
+            "description": "A photo of the actor. Null: none, or the actor is only a voice"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "actor",
+          "characterId",
+          "portraitUrl"
+        ],
+        "title": "CastMember"
+      },
       "CatalogResponse": {
         "properties": {
           "usesTmdb": {
@@ -800,6 +900,33 @@
         ],
         "title": "RecommendedTitle"
       },
+      "RelatedTitles": {
+        "properties": {
+          "basis": {
+            "type": "string",
+            "enum": [
+              "characters",
+              "style"
+            ],
+            "title": "Basis",
+            "description": "style: no other title shares a character with this one"
+          },
+          "titleIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Titleids",
+            "description": "IMDb ids, closest first"
+          }
+        },
+        "type": "object",
+        "required": [
+          "basis",
+          "titleIds"
+        ],
+        "title": "RelatedTitles"
+      },
       "Scenario": {
         "type": "string",
         "enum": [
@@ -951,6 +1078,27 @@
           "tone"
         ],
         "title": "Taste"
+      },
+      "TitleDetails": {
+        "properties": {
+          "cast": {
+            "items": {
+              "$ref": "#/components/schemas/CastMember"
+            },
+            "type": "array",
+            "title": "Cast",
+            "description": "Main characters, in billing order. May be empty"
+          },
+          "related": {
+            "$ref": "#/components/schemas/RelatedTitles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cast",
+          "related"
+        ],
+        "title": "TitleDetails"
       }
     }
   }

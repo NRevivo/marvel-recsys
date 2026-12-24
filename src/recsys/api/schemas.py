@@ -42,6 +42,29 @@ class Film(ApiModel):
     backdrop_url: str | None = None
 
 
+class CastMember(ApiModel):
+    name: str = Field(description="The character")
+    actor: str
+    character_id: str | None = Field(
+        description="The id used in `/heroes`, when it is a character the model knows"
+    )
+    portrait_url: str | None = Field(
+        description="A photo of the actor. Null: none, or the actor is only a voice"
+    )
+
+
+class RelatedTitles(ApiModel):
+    basis: Literal["characters", "style"] = Field(
+        description="style: no other title shares a character with this one"
+    )
+    title_ids: list[str] = Field(description="IMDb ids, closest first")
+
+
+class TitleDetails(ApiModel):
+    cast: list[CastMember] = Field(description="Main characters, in billing order. May be empty")
+    related: RelatedTitles
+
+
 class CatalogResponse(ApiModel):
     uses_tmdb: bool = Field(description="Show the TMDB credit: images and texts come from TMDB")
     items: list[Film]

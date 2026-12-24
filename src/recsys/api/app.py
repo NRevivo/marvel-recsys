@@ -166,6 +166,22 @@ def _add_routes(app: FastAPI, settings: Settings) -> None:
         """Search titles. No match gives an empty list."""
         return schemas.SearchResponse(query=q, items=service().catalog.search(q, kind, limit))
 
+    @app.get(
+        f"{PREFIX}/titles/{{title_id}}",
+        tags=["catalog"],
+        responses={404: {"model": schemas.ErrorResponse, "description": "No such title"}},
+    )
+    async def title(title_id: schemas.TitleId, response: Response) -> schemas.TitleDetails:
+        """The main characters of a title and the titles related to it, for its own page.
+
+        Related titles are the same for every visitor; they are not recommendations.
+        """
+        details = service().catalog.details(title_id)
+        if details is None:
+            raise HTTPException(404, "No such title")
+        response.headers["Cache-Control"] = "public, max-age=3600"
+        return schemas.TitleDetails.model_validate(details)
+
     @app.get(f"{PREFIX}/heroes", tags=["catalog"])
     async def heroes(response: Response) -> schemas.HeroesResponse:
         """Characters and the titles they have a lead or major role in."""
@@ -210,15 +226,15 @@ def _add_routes(app: FastAPI, settings: Settings) -> None:
         response_class=FileResponse,
         responses={404: {"model": schemas.ErrorResponse, "description": "No such image"}},
     )
-    async def artwork(kind: Literal["posters", "backdrops"], file_name: str) -> FileResponse:
-        """The images behind `posterUrl` and `backdropUrl`."""
-        title_id, _, extension = file_name.partition(".")
+    async def artwork(
+        kind: Literal["posters", "backdrops", "portraits"], file_name: str
+    ) -> FileResponse:
+        """The images behind `posterUrl`, `backdropUrl` and `portraitUrl`."""
         path = settings.images_dir / kind / file_name
-        catalog = service().catalog
-        # Only names of known titles reach the disk, so a path cannot leave the folder. With the
-        # catalog without TMDB, images that happen to be in the folder are not served either.
-        known = extension == "jpg" and title_id in catalog.by_id
-        if not (known and catalog.uses_tmdb and path.is_file()):
+        # Only addresses that the catalog gives reach the disk, so a path cannot leave the folder.
+        # With the catalog without TMDB, images that happen to be there are not served either.
+        known = f"/artwork/{kind}/{file_name}" in service().catalog.images
+        if not (known and path.is_file()):
             raise HTTPException(404, "No such image")
         headers = {"Cache-Control": f"public, max-age={DAY}"}
         return FileResponse(path, media_type="image/jpeg", headers=headers)

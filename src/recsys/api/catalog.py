@@ -18,6 +18,16 @@ class Catalog:
         self.by_id = {film["id"]: film for film in films}
         # The export without TMDB gives no title an image (scripts/export_app_catalog.py).
         self.uses_tmdb = any("posterUrl" in film for film in films)
+        self.images = {
+            url
+            for film in films
+            for url in (
+                film.get("posterUrl"),
+                film.get("backdropUrl"),
+                *(member["portraitUrl"] for member in film["cast"]),
+            )
+            if url
+        }
         self.heroes = _heroes(characters, set(self.by_id))
         self._search_index = [
             (film, (words := _words(f"{film['title']} {film['year']}")), "".join(words))
@@ -46,6 +56,14 @@ class Catalog:
         found.sort(key=lambda match: match[0])  # stable: keeps the order by votes
         return [film for _, film in found[:limit]]
 
+    def details(self, title_id: str) -> dict | None:
+        """The main characters of a title and the titles related to it, both made offline."""
+        film = self.by_id.get(title_id)
+        if film is None:
+            return None
+        related = [t for t in film["related"]["titleIds"] if t in self.by_id]
+        return {"cast": film["cast"], "related": film["related"] | {"titleIds": related}}
+
     def tone(self, title_ids: list[str]) -> float | None:
         """Mean light-to-dark tone of the titles (0 to 1)."""
         tones = [self.by_id[t]["tone"] for t in title_ids]
@@ -68,6 +86,8 @@ def load_catalog(
         ) from error
     if different := sorted({film["id"] for film in films} ^ set(title_ids)):
         raise RuntimeError(f"The catalog and the model have different titles: {different[:5]}")
+    if any("related" not in film or "cast" not in film for film in films):
+        raise RuntimeError("The catalog is too old. Run scripts/export_app_catalog.py again")
     return Catalog([film for film in films if film["id"] not in hidden], characters)
 
 

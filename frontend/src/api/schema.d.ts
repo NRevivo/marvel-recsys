@@ -64,6 +64,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/titles/{title_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Title
+         * @description The main characters of a title and the titles related to it, for its own page.
+         *
+         *     Related titles are the same for every visitor; they are not recommendations.
+         */
+        get: operations["title_api_v1_titles__title_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/heroes": {
         parameters: {
             query?: never;
@@ -113,7 +135,7 @@ export interface paths {
         };
         /**
          * Artwork
-         * @description The images behind `posterUrl` and `backdropUrl`.
+         * @description The images behind `posterUrl`, `backdropUrl` and `portraitUrl`.
          */
         get: operations["artwork_artwork__kind___file_name__get"];
         put?: never;
@@ -128,6 +150,26 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** CastMember */
+        CastMember: {
+            /**
+             * Name
+             * @description The character
+             */
+            name: string;
+            /** Actor */
+            actor: string;
+            /**
+             * Characterid
+             * @description The id used in `/heroes`, when it is a character the model knows
+             */
+            characterId: string | null;
+            /**
+             * Portraiturl
+             * @description A photo of the actor. Null: none, or the actor is only a voice
+             */
+            portraitUrl: string | null;
+        };
         /** CatalogResponse */
         CatalogResponse: {
             /**
@@ -356,6 +398,20 @@ export interface components {
             score: components["schemas"]["Score"];
             explanation: components["schemas"]["Explanation"];
         };
+        /** RelatedTitles */
+        RelatedTitles: {
+            /**
+             * Basis
+             * @description style: no other title shares a character with this one
+             * @enum {string}
+             */
+            basis: "characters" | "style";
+            /**
+             * Titleids
+             * @description IMDb ids, closest first
+             */
+            titleIds: string[];
+        };
         /**
          * Scenario
          * @enum {string}
@@ -422,6 +478,15 @@ export interface components {
              * @description Mean tone of the picks; null without picks
              */
             tone: number | null;
+        };
+        /** TitleDetails */
+        TitleDetails: {
+            /**
+             * Cast
+             * @description Main characters, in billing order. May be empty
+             */
+            cast: components["schemas"]["CastMember"][];
+            related: components["schemas"]["RelatedTitles"];
         };
     };
     responses: never;
@@ -524,6 +589,46 @@ export interface operations {
             };
         };
     };
+    title_api_v1_titles__title_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                title_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TitleDetails"];
+                };
+            };
+            /** @description No such title */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     heroes_api_v1_heroes_get: {
         parameters: {
             query?: never;
@@ -591,7 +696,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "posters" | "backdrops";
+                kind: "posters" | "backdrops" | "portraits";
                 file_name: string;
             };
             cookie?: never;

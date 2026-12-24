@@ -181,6 +181,9 @@ def test_a_hidden_title_appears_nowhere(settings):
         texts.append(post(client, picks=ids(1, 3), shelfSize=10).text)
         assert client.get("/health").json()["titles"] == TITLES - 1
         assert client.get(f"/artwork/posters/{title_id(0)}.jpg").status_code == 404
+        assert client.get(f"/api/v1/titles/{title_id(0)}").status_code == 404
+        related = client.get(f"/api/v1/titles/{title_id(2)}").json()["related"]
+        assert related["titleIds"] == ids(4)
         for body in ({"picks": ids(0, 1)}, {"picks": ids(1), "hidden": ids(0)}):
             assert post(client, **body).json()["error"]["code"] == "unknown_title"
     assert all(title_id(1) in text and title_id(0) not in text for text in texts[:2])
@@ -194,6 +197,19 @@ def test_heroes_keep_lead_and_major_roles_only(client):
         {"id": "odd", "name": "Odd", "kind": "mantle",
          "titles": [{"id": title_id(1), "role": "major"}]},
     ]  # fmt: skip
+
+
+def test_title_details(client):
+    details = client.get(f"/api/v1/titles/{title_id(2)}").json()
+    assert details["related"] == {"basis": "characters", "titleIds": ids(4, 0)}
+    assert details["cast"] == [
+        {"name": "Even", "actor": "A", "characterId": "even",
+         "portraitUrl": "/artwork/portraits/7.jpg"},
+        {"name": "A Voice", "actor": "B", "characterId": None, "portraitUrl": None},
+    ]  # fmt: skip
+    missing = client.get("/api/v1/titles/tt9999999")
+    assert missing.status_code == 404 and missing.json()["error"]["code"] == "not_found"
+    assert client.get("/api/v1/titles/59315").status_code == 422
 
 
 def test_catalog_without_tmdb_serves_no_artwork(settings, tmp_path):
@@ -213,7 +229,9 @@ def test_catalog_without_tmdb_serves_no_artwork(settings, tmp_path):
 def test_artwork_serves_known_posters_only(client):
     image = client.get(f"/artwork/posters/{title_id(0)}.jpg")
     assert image.content == b"jpeg" and image.headers["content-type"] == "image/jpeg"
+    assert client.get("/artwork/portraits/7.jpg").content == b"face"
     for path in (
+        "/artwork/portraits/8.jpg",  # a file, but nobody in the catalog
         f"/artwork/posters/{title_id(1)}.jpg",  # known title, no file
         "/artwork/posters/..%2Fsecret.txt",
         f"/artwork/posters/{title_id(0)}.png",
@@ -263,7 +281,8 @@ def test_openapi_documents_every_endpoint_and_error(client):
     schema = client.get("/openapi.json").json()
     assert set(schema["paths"]) == {
         "/health", "/api/v1/catalog", "/api/v1/movies/search", "/api/v1/heroes",
-        "/api/v1/recommendations/from-picks", "/artwork/{kind}/{file_name}",
+        "/api/v1/titles/{title_id}", "/api/v1/recommendations/from-picks",
+        "/artwork/{kind}/{file_name}",
     }  # fmt: skip
     invalid = schema["paths"][PICKS_URL]["post"]["responses"]["422"]
     assert invalid["content"]["application/json"]["schema"]["$ref"].endswith("/ErrorResponse")

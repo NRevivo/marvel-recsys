@@ -64,6 +64,14 @@ def write_files(folder: Path) -> dict[str, Path]:
         for row in range(TITLES)
     ]  # fmt: skip
     del films[3]["posterUrl"]  # a title without artwork
+    for film in films:
+        film |= {"cast": [], "related": {"basis": "style", "titleIds": ids(0, 1)}}
+    films[2]["related"] = {"basis": "characters", "titleIds": ids(4, 0)}
+    films[2]["cast"] = [
+        {"name": "Even", "actor": "A", "characterId": "even",
+         "portraitUrl": "/artwork/portraits/7.jpg"},
+        {"name": "A Voice", "actor": "B", "characterId": None, "portraitUrl": None},
+    ]  # fmt: skip
     characters = [
         {"name": "Even", "kind": "character", "titles": [
             {"imdb_id": title_id(0), "role": "lead"}, {"imdb_id": title_id(2), "role": "cameo"}]},
@@ -76,6 +84,9 @@ def write_files(folder: Path) -> dict[str, Path]:
     posters = folder / "images" / "posters"
     posters.mkdir(parents=True)
     (posters / f"{title_id(0)}.jpg").write_bytes(b"jpeg")
+    (folder / "images" / "portraits").mkdir()
+    for person in (7, 8):
+        (folder / "images" / "portraits" / f"{person}.jpg").write_bytes(b"face")
     (folder / "images" / "secret.txt").write_text("secret")
     return {
         "artifact_dir": folder / "model",

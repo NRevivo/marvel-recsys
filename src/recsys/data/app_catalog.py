@@ -75,6 +75,19 @@ def details_without_tmdb(catalog: pd.DataFrame, runtimes: pd.Series) -> dict[str
     }
 
 
+def cast_records(characters: list[dict]) -> list[dict]:
+    """The main characters of one title (data/cast.py), in the shape of `CastMember`."""
+    return [
+        {
+            "name": c["name"],
+            "actor": c["actor"],
+            "characterId": c["character_id"],
+            "portraitUrl": f"/artwork/portraits/{c['person_id']}.jpg" if c["person_id"] else None,
+        }
+        for c in characters
+    ]
+
+
 def build_app_catalog(
     catalog: pd.DataFrame, style: pd.DataFrame, details: dict[str, dict]
 ) -> list[dict]:
