@@ -15,6 +15,8 @@ class Catalog:
     def __init__(self, films: list[dict], characters: list[dict]) -> None:
         self.films = films  # most-voted first
         self.by_id = {film["id"]: film for film in films}
+        # The export without TMDB gives no title an image (scripts/export_app_catalog.py).
+        self.uses_tmdb = any("posterUrl" in film for film in films)
         self.heroes = _heroes(characters)
         self._search_index = [
             (film, (words := _words(f"{film['title']} {film['year']}")), "".join(words))

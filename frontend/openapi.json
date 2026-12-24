@@ -1,0 +1,957 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Marvel recommender",
+    "description": "\nRecommendations for Marvel films and series from a few picked titles. All ids are IMDb ids.\n\n**Limits**\n- *Age ratings:* the catalog has none, so nothing here is filtered for children.\n- *Personalization:* with a few picks the model's own ranking is similar for everyone.\n  `because_you_liked` and `explore` carry most of the difference between visitors.\n- *Titles without ratings* (series, newest films) are ordered by shared characters only. The\n  quality of that order could not be measured.\n",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Health",
+        "description": "The server is up and its model is loaded.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Catalog",
+        "description": "Every title, most-voted first.",
+        "operationId": "catalog_api_v1_catalog_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/movies/search": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Search",
+        "description": "Search titles. No match gives an empty list.",
+        "operationId": "search_api_v1_movies_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Part of a title",
+              "title": "Q"
+            },
+            "description": "Part of a title"
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "film",
+                    "series"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/heroes": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Heroes",
+        "description": "Characters and the titles they have a lead or major role in.",
+        "operationId": "heroes_api_v1_heroes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeroesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/from-picks": {
+      "post": {
+        "tags": [
+          "recommendations"
+        ],
+        "summary": "Recommendations",
+        "description": "The \"For you\" page: a hero and up to four shelves. No title appears twice.",
+        "operationId": "recommendations_api_v1_recommendations_from_picks_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PicksRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/artwork/{kind}/{file_name}": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Artwork",
+        "description": "The images behind `posterUrl` and `backdropUrl`.",
+        "operationId": "artwork_artwork__kind___file_name__get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "posters",
+                "backdrops"
+              ],
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "file_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "File Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CatalogResponse": {
+        "properties": {
+          "usesTmdb": {
+            "type": "boolean",
+            "title": "Usestmdb",
+            "description": "Show the TMDB credit: images and texts come from TMDB"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Film"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "usesTmdb",
+          "items"
+        ],
+        "title": "CatalogResponse"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "validation_error",
+              "unknown_title",
+              "not_found",
+              "method_not_allowed",
+              "http_error",
+              "internal_error"
+            ],
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "type": "array",
+            "title": "Details",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "Explanation": {
+        "properties": {
+          "reasonType": {
+            "$ref": "#/components/schemas/ReasonType"
+          },
+          "scoringStrategy": {
+            "$ref": "#/components/schemas/ScoringStrategy"
+          },
+          "sourceIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sourceids",
+            "description": "Picks that share a character with the title, strongest link first"
+          },
+          "sharedCharacters": {
+            "items": {
+              "$ref": "#/components/schemas/SharedCharacter"
+            },
+            "type": "array",
+            "title": "Sharedcharacters",
+            "description": "Up to 3, strongest first"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reasonType",
+          "scoringStrategy",
+          "sourceIds",
+          "sharedCharacters"
+        ],
+        "title": "Explanation",
+        "description": "Facts for the UI to put into words."
+      },
+      "Film": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "IMDb id"
+          },
+          "imdbId": {
+            "type": "string",
+            "title": "Imdbid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "film",
+              "series"
+            ],
+            "title": "Kind"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "runtime": {
+            "type": "string",
+            "title": "Runtime"
+          },
+          "genres": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Genres"
+          },
+          "tone": {
+            "type": "number",
+            "title": "Tone",
+            "description": "0 = light, 1 = dark"
+          },
+          "blurb": {
+            "type": "string",
+            "title": "Blurb"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color"
+          },
+          "posterUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Posterurl"
+          },
+          "backdropUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backdropurl"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "imdbId",
+          "kind",
+          "title",
+          "year",
+          "runtime",
+          "genres",
+          "tone",
+          "blurb",
+          "color"
+        ],
+        "title": "Film"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "modelVersion": {
+            "type": "string",
+            "title": "Modelversion"
+          },
+          "trainingCutoff": {
+            "type": "string",
+            "title": "Trainingcutoff"
+          },
+          "titles": {
+            "type": "integer",
+            "title": "Titles"
+          },
+          "ratedTitles": {
+            "type": "integer",
+            "title": "Ratedtitles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "modelVersion",
+          "trainingCutoff",
+          "titles",
+          "ratedTitles"
+        ],
+        "title": "HealthResponse"
+      },
+      "HeroCharacter": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "The id used in `sharedCharacters`"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "character",
+              "mantle"
+            ],
+            "title": "Kind"
+          },
+          "titles": {
+            "items": {
+              "$ref": "#/components/schemas/HeroTitle"
+            },
+            "type": "array",
+            "title": "Titles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "titles"
+        ],
+        "title": "HeroCharacter"
+      },
+      "HeroStrategy": {
+        "type": "string",
+        "enum": [
+          "related_to_picks",
+          "top_ranked",
+          "similar_unrated",
+          "none"
+        ],
+        "title": "HeroStrategy"
+      },
+      "HeroTitle": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "IMDb id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "lead",
+              "major"
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "role"
+        ],
+        "title": "HeroTitle"
+      },
+      "HeroesResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/HeroCharacter"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "HeroesResponse"
+      },
+      "HiddenReason": {
+        "type": "string",
+        "enum": [
+          "no_picks",
+          "too_few_titles"
+        ],
+        "title": "HiddenReason"
+      },
+      "HiddenShelf": {
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/SectionId"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/HiddenReason"
+          },
+          "available": {
+            "type": "integer",
+            "title": "Available",
+            "description": "Titles that were found"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "reason",
+          "available"
+        ],
+        "title": "HiddenShelf"
+      },
+      "PicksRequest": {
+        "properties": {
+          "picks": {
+            "items": {
+              "type": "string",
+              "pattern": "^tt\\d{7,10}$"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Picks",
+            "description": "Titles the visitor likes. Repeats count once; an empty list is allowed."
+          },
+          "hidden": {
+            "items": {
+              "type": "string",
+              "pattern": "^tt\\d{7,10}$"
+            },
+            "type": "array",
+            "maxItems": 118,
+            "title": "Hidden",
+            "description": "\"Not for me\": never returned. Does not change the scores."
+          },
+          "shelfSize": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Shelfsize",
+            "default": 5
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "picks"
+        ],
+        "title": "PicksRequest",
+        "examples": [
+          {
+            "hidden": [],
+            "picks": [
+              "tt0290334",
+              "tt1877832",
+              "tt1270798"
+            ],
+            "shelfSize": 5
+          }
+        ]
+      },
+      "ReasonType": {
+        "type": "string",
+        "enum": [
+          "shared_characters",
+          "fan_favorite",
+          "different_from_picks"
+        ],
+        "title": "ReasonType",
+        "description": "Why the title is in this place. The facts next to it say the rest."
+      },
+      "RecommendationsResponse": {
+        "properties": {
+          "modelVersion": {
+            "type": "string",
+            "title": "Modelversion"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/Scenario"
+          },
+          "hero": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecommendedTitle"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "heroStrategy": {
+            "$ref": "#/components/schemas/HeroStrategy"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/ShelfSection"
+            },
+            "type": "array",
+            "title": "Sections",
+            "description": "In display order; hidden ones left out"
+          },
+          "hiddenSections": {
+            "items": {
+              "$ref": "#/components/schemas/HiddenShelf"
+            },
+            "type": "array",
+            "title": "Hiddensections"
+          },
+          "taste": {
+            "$ref": "#/components/schemas/Taste"
+          }
+        },
+        "type": "object",
+        "required": [
+          "modelVersion",
+          "scenario",
+          "hero",
+          "heroStrategy",
+          "sections",
+          "hiddenSections",
+          "taste"
+        ],
+        "title": "RecommendationsResponse"
+      },
+      "RecommendedTitle": {
+        "properties": {
+          "film": {
+            "$ref": "#/components/schemas/Film"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position",
+            "description": "Place on the shelf, from 1"
+          },
+          "hybridRank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hybridrank",
+            "description": "Place in the model's own ranking, from 1. Null: the title has no ratings"
+          },
+          "score": {
+            "$ref": "#/components/schemas/Score"
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "film",
+          "position",
+          "hybridRank",
+          "score",
+          "explanation"
+        ],
+        "title": "RecommendedTitle"
+      },
+      "Scenario": {
+        "type": "string",
+        "enum": [
+          "no_picks",
+          "rated_only",
+          "unrated_only",
+          "mixed"
+        ],
+        "title": "Scenario"
+      },
+      "Score": {
+        "properties": {
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "liked_probability",
+              "cosine_similarity"
+            ],
+            "title": "Type",
+            "description": "Values of different types cannot be compared"
+          },
+          "parts": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Parts",
+            "description": "Share of each component (mf, bias, content); empty for cosine similarity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "type",
+          "parts"
+        ],
+        "title": "Score"
+      },
+      "ScoringStrategy": {
+        "type": "string",
+        "enum": [
+          "hybrid",
+          "bias_content",
+          "bias",
+          "content_similarity"
+        ],
+        "title": "ScoringStrategy",
+        "description": "What produced the score and the order."
+      },
+      "SearchResponse": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Film"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query",
+          "items"
+        ],
+        "title": "SearchResponse"
+      },
+      "SectionId": {
+        "type": "string",
+        "enum": [
+          "because_you_liked",
+          "explore",
+          "fan_favorites",
+          "something_different"
+        ],
+        "title": "SectionId"
+      },
+      "SharedCharacter": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sourceIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sourceids",
+            "description": "Picks this character appears in"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "sourceIds"
+        ],
+        "title": "SharedCharacter"
+      },
+      "ShelfSection": {
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/SectionId"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendedTitle"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "items"
+        ],
+        "title": "ShelfSection"
+      },
+      "Taste": {
+        "properties": {
+          "tone": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tone",
+            "description": "Mean tone of the picks; null without picks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tone"
+        ],
+        "title": "Taste"
+      }
+    }
+  }
+}

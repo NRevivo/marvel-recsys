@@ -1,6 +1,6 @@
 """Request and response bodies. JSON uses camelCase, like the React types.
 
-`Film` has exactly the fields of `Film` in frontend/src/types.ts (a test compares them).
+The React types are generated from these classes (scripts/export_openapi.py).
 """
 
 from typing import Annotated, Literal
@@ -43,6 +43,7 @@ class Film(ApiModel):
 
 
 class CatalogResponse(ApiModel):
+    uses_tmdb: bool = Field(description="Show the TMDB credit: images and texts come from TMDB")
     items: list[Film]
 
 

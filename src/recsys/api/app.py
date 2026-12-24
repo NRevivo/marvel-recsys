@@ -144,7 +144,9 @@ def _add_routes(app: FastAPI, settings: Settings) -> None:
     async def catalog(response: Response) -> schemas.CatalogResponse:
         """Every title, most-voted first."""
         response.headers["Cache-Control"] = "public, max-age=3600"
-        return schemas.CatalogResponse(items=service().catalog.films)
+        return schemas.CatalogResponse(
+            uses_tmdb=service().catalog.uses_tmdb, items=service().catalog.films
+        )
 
     @app.get(f"{PREFIX}/movies/search", tags=["catalog"], response_model_exclude_unset=True)
     async def search(
@@ -200,8 +202,11 @@ def _add_routes(app: FastAPI, settings: Settings) -> None:
         """The images behind `posterUrl` and `backdropUrl`."""
         title_id, _, extension = file_name.partition(".")
         path = settings.images_dir / kind / file_name
-        # Only names of known titles reach the disk, so a path cannot leave the folder.
-        if extension != "jpg" or title_id not in service().catalog.by_id or not path.is_file():
+        catalog = service().catalog
+        # Only names of known titles reach the disk, so a path cannot leave the folder. With the
+        # catalog without TMDB, images that happen to be in the folder are not served either.
+        known = extension == "jpg" and title_id in catalog.by_id
+        if not (known and catalog.uses_tmdb and path.is_file()):
             raise HTTPException(404, "No such image")
         headers = {"Cache-Control": f"public, max-age={DAY}"}
         return FileResponse(path, media_type="image/jpeg", headers=headers)

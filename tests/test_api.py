@@ -14,7 +14,6 @@ from serving_world import RATED, TITLES, ids, title_id, write_files
 
 from recsys.api.app import Settings, create_app
 from recsys.api.healthcheck import is_healthy
-from recsys.api.schemas import Film
 from recsys.pipeline import REPO_ROOT
 from recsys.serving.artifact import load_artifact
 from recsys.serving.scorer import HybridScorer
@@ -141,6 +140,7 @@ def test_health_and_catalog(client):
 
 
 def test_a_missing_poster_is_a_missing_key_not_null(client):
+    assert client.get("/api/v1/catalog").json()["usesTmdb"] is True
     films = client.get("/api/v1/catalog").json()["items"]
     assert "posterUrl" in films[0] and "posterUrl" not in films[3]
     body = post(client, picks=ids(1), shelfSize=10).json()
@@ -184,6 +184,20 @@ def test_heroes_keep_lead_and_major_roles_only(client):
     ]  # fmt: skip
 
 
+def test_catalog_without_tmdb_serves_no_artwork(settings, tmp_path):
+    films = json.loads(settings.catalog_path.read_text())
+    for film in films:
+        film.pop("posterUrl", None), film.pop("backdropUrl", None)
+    path = tmp_path / "no_tmdb.json"
+    path.write_text(json.dumps(films))
+
+    with TestClient(create_app(replace(settings, catalog_path=path))) as client:
+        assert client.get("/api/v1/catalog").json()["usesTmdb"] is False
+        # The image file is there, but this catalog must not lead to it.
+        assert client.get(f"/artwork/posters/{title_id(0)}.jpg").status_code == 404
+        assert post(client, picks=ids(0, 1, 3)).status_code == 200
+
+
 def test_artwork_serves_known_posters_only(client):
     image = client.get(f"/artwork/posters/{title_id(0)}.jpg")
     assert image.content == b"jpeg" and image.headers["content-type"] == "image/jpeg"
@@ -225,16 +239,12 @@ def test_the_api_loads_no_training_code():
     assert out == "[] ['recsys.api', 'recsys.serving']"
 
 
-def test_film_is_the_react_type():
-    """Same names, same optional fields as `Film` in the frontend."""
-    source = (REPO_ROOT / "frontend/src/types.ts").read_text()
-    body = re.search(r"export interface Film \{(.*?)\n\}", source, re.S).group(1)
-    typescript = dict(re.findall(r"^  (\w+)(\??):", body, re.M))
-    python = {
-        field.alias or name: "" if field.is_required() else "?"
-        for name, field in Film.model_fields.items()
-    }
-    assert python == typescript
+def test_the_contract_of_the_frontend_is_up_to_date():
+    """If this fails: scripts/export_openapi.py, then `npm run api:types` in frontend/."""
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    from export_openapi import OPENAPI_PATH, openapi_text
+
+    assert OPENAPI_PATH.read_text() == openapi_text()
 
 
 def test_openapi_documents_every_endpoint_and_error(client):
