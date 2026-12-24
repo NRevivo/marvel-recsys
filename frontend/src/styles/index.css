@@ -6,6 +6,7 @@
 
   --color-accent: #e62429;
   --color-accent-soft: #ff6b6f; /* accent for small text on black, passes 4.5:1 */
+  --color-star: #f5ead0; /* ratings: warm white, never the red of the favorite heart */
   --color-surface: #1c1c1e; /* grouped cards on black */
   --color-sheet: #0e0e10;
   --color-skeleton: #1a1a1c;
@@ -103,6 +104,13 @@
   from {
     transform: translateY(16px);
     opacity: 0;
+  }
+}
+
+/* A saved rating: a small wave along the stars. */
+@keyframes star-pop {
+  45% {
+    transform: scale(1.14);
   }
 }
 

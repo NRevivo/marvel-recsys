@@ -46,6 +46,40 @@ test('damaged or missing data never stops the app', () => {
   expect(loadLibrary(storage({ [LIBRARY_KEY]: saved }), 1)).toEqual({ a: { mark: 'watched', at: 3 } })
 })
 
+const V1 = {
+  library: { version: 1, titles: { a: { mark: 'favorite', at: 3 }, b: { mark: 'watchlist', at: 2 }, c: { mark: 'notInterested', at: 1 } } },
+}
+
+test('version 1 moves over as it is, and no favorite gets stars', () => {
+  const store = storage(V1)
+  expect(loadLibrary(store, 99)).toEqual(V1.library.titles)
+  expect([...store.items.keys()]).toEqual([LIBRARY_KEY])
+})
+
+test('version 1 stays when version 2 cannot be saved', () => {
+  const store = storage(V1, true)
+  expect(loadLibrary(store, 99)).toEqual(V1.library.titles)
+  expect([...store.items.keys()]).toEqual(['library'])
+})
+
+test('a tab that still runs version 1 cannot erase ratings', () => {
+  const store = storage()
+  const library = { a: { mark: 'watched', at: 1, rating: { stars: 4.5, at: 2 } } } as const
+  saveLibrary(store, library)
+  store.setItem('library', JSON.stringify(V1.library))
+  expect(loadLibrary(store, 99)).toEqual(library)
+})
+
+test('a damaged rating is dropped and its title stays', () => {
+  const at = 1
+  const bad = [{ stars: 4.2, at }, { stars: 6, at }, { stars: 0, at }, { stars: '4', at }, 4, null]
+  const titles = Object.fromEntries(bad.map((rating, i) => [`t${i}`, { mark: 'watched', at, rating }]))
+  const waiting = { mark: 'watchlist', at, rating: { stars: 4, at } } // only watched titles have ratings
+  const loaded = loadLibrary(storage({ [LIBRARY_KEY]: { version: 2, titles: { ...titles, waiting } } }), 9)
+  expect(Object.keys(loaded)).toHaveLength(7)
+  expect(Object.values(loaded).filter((e) => 'rating' in e)).toEqual([])
+})
+
 test('says when it could not save', () => {
   expect([saveLibrary(storage(), {}), saveLibrary(storage({}, true), {}), saveLibrary(null, {})]).toEqual([true, false, false])
 })

@@ -1,7 +1,12 @@
-import type { Entry, Library, Mark } from './library'
+import { isWatched, STARS, type Entry, type Library, type Mark, type Rating, type Stars } from './library'
 
-export const LIBRARY_KEY = 'library'
-const VERSION = 1
+/**
+ * Version 2 added ratings. It has its own key because a tab that still runs version 1 saves only the
+ * fields it knows, and would erase the ratings.
+ */
+export const LIBRARY_KEY = 'library-v2'
+const VERSION = 2
+const VERSION_1_KEY = 'library'
 const MARKS: readonly string[] = ['watchlist', 'watched', 'favorite', 'notInterested'] satisfies Mark[]
 
 /** Before the library, each answer had its own list of ids. The first one that has a title wins. */
@@ -13,16 +18,16 @@ const OLD_LISTS: { key: string; mark: Mark; newestFirst: boolean }[] = [
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
-/** The saved library. On the first visit after the change, it is made from the old lists. */
+/** The saved library. On the first visit after a change of format, it is made from the older data. */
 export function loadLibrary(store: Store | null, now: number): Library {
   if (!store) return {}
-  const saved = parse(store.getItem(LIBRARY_KEY))
-  if (isRecord(saved) && isRecord(saved.titles)) return validEntries(saved.titles)
+  const saved = savedTitles(store, LIBRARY_KEY)
+  if (saved) return saved
 
-  const library = fromOldLists(store, now)
-  // The old lists go only when the new library can be read back in full.
-  if (saveLibrary(store, library) && sameTitles(loadSaved(store), library)) {
-    OLD_LISTS.forEach(({ key }) => store.removeItem(key))
+  const library = savedTitles(store, VERSION_1_KEY) ?? fromOldLists(store, now)
+  // The older data goes only when the new library can be read back in full.
+  if (saveLibrary(store, library) && isSame(savedTitles(store, LIBRARY_KEY), library)) {
+    ;[VERSION_1_KEY, ...OLD_LISTS.map(({ key }) => key)].forEach((key) => store.removeItem(key))
   }
   return library
 }
@@ -59,22 +64,29 @@ function fromOldLists(store: Store, now: number): Library {
   return library
 }
 
-function loadSaved(store: Store): Library {
-  const saved = parse(store.getItem(LIBRARY_KEY))
-  return isRecord(saved) && isRecord(saved.titles) ? validEntries(saved.titles) : {}
+function savedTitles(store: Store, key: string): Library | null {
+  const saved = parse(store.getItem(key))
+  return isRecord(saved) && isRecord(saved.titles) ? validEntries(saved.titles) : null
 }
 
-const sameTitles = (a: Library, b: Library) =>
-  Object.keys(b).every((id) => a[id]?.mark === b[id].mark) && Object.keys(a).length === Object.keys(b).length
+const isSame = (a: Library | null, b: Library) => JSON.stringify(a) === JSON.stringify(b)
 
 function validEntries(titles: Record<string, unknown>): Library {
   const library: Record<string, Entry> = {}
   for (const [id, entry] of Object.entries(titles)) {
-    if (isRecord(entry) && MARKS.includes(entry.mark as string)) {
-      library[id] = { mark: entry.mark as Mark, at: typeof entry.at === 'number' ? entry.at : 0 }
-    }
+    if (!isRecord(entry) || !MARKS.includes(entry.mark as string)) continue
+    const mark = entry.mark as Mark
+    const at = typeof entry.at === 'number' ? entry.at : 0
+    // A damaged rating is dropped; the title stays.
+    const rating = isWatched(mark) ? validRating(entry.rating) : undefined
+    library[id] = isWatched(mark) && rating ? { mark, at, rating } : { mark, at }
   }
   return library
+}
+
+function validRating(value: unknown): Rating | undefined {
+  if (!isRecord(value) || !STARS.includes(value.stars as Stars)) return undefined
+  return { stars: value.stars as Stars, at: typeof value.at === 'number' ? value.at : 0 }
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

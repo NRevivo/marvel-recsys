@@ -1,22 +1,33 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Film } from '../types'
-import { applyAction, applyPatch, describeChange, type Action, type Library, type Mark, type Patch } from './library'
+import { applyAction, applyPatch, applyRating, describeChange, isWatched, type Action, type Library, type Mark, type Patch, type Stars } from './library'
 import { browserStorage, LIBRARY_KEY, loadLibrary, saveLibrary } from './libraryStorage'
 
 export interface Notice {
   /** New for every message, so that the same words twice still count as a new message. */
   id: number
   text: string
-  undo: Patch
-  /** Set after "Mark as watched": the next useful question is whether the visitor loved it. */
-  canLove?: Film
+  /** Missing: nothing changed yet, the visitor only opened the stars. */
+  undo?: Patch
+  /** The message also has this title's stars. */
+  ask?: Film
+  /** It asks for a rating and has no answer yet, so it does not leave by itself. */
+  isWaiting?: boolean
 }
 
 interface LibraryContextValue {
   library: Library
   markOf: (id: string) => Mark | undefined
-  /** quiet: no message, for screens where many titles are marked in a row. */
-  change: (film: Film, action: Action, options?: { quiet?: boolean }) => void
+  starsOf: (id: string) => Stars | undefined
+  /**
+   * quiet: no message, for screens where many titles are marked in a row.
+   * askRating: a title that became watched is also asked about.
+   */
+  change: (film: Film, action: Action, options?: { quiet?: boolean; askRating?: boolean }) => void
+  /** A rating also marks the title as watched. null removes the rating. */
+  rate: (film: Film, stars: Stars | null) => void
+  /** Opens the title's stars without leaving the page. */
+  openRating: (film: Film) => void
   /** Puts earlier entries back without a message. */
   restore: (patch: Patch) => void
   clear: () => void
@@ -58,20 +69,39 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
   const actions = useMemo(() => {
     let notices = 0
     const say = (message: Omit<Notice, 'id'>) => setNotice({ id: ++notices, ...message })
+    /** Saves one title's change, with a message. */
+    const tell = (film: Film, before: Library, next: Library, asks: boolean) => {
+      commit(next)
+      const id = ++notices
+      const [from, to] = [before[film.id], next[film.id]]
+      setNotice((shown) => {
+        // The stars of this title are open: they stay.
+        const isOpen = shown?.ask?.id === film.id && isWatched(to?.mark)
+        return {
+          id,
+          text: describeChange(film.title, from, to),
+          undo: { [film.id]: from },
+          ask: asks || isOpen ? film : undefined,
+          isWaiting: asks || (isOpen && shown.isWaiting && from?.rating === to?.rating),
+        }
+      })
+    }
     return {
-      change: (film: Film, action: Action, { quiet = false } = {}) => {
+      change: (film: Film, action: Action, { quiet = false, askRating = false } = {}) => {
         const before = latest.current
         const next = applyAction(before, film.id, action, Date.now())
         if (next === before) return
-        commit(next)
-        if (quiet) return setNotice(null)
-        const mark = next[film.id]?.mark
-        say({
-          text: describeChange(film.title, before[film.id]?.mark, mark),
-          undo: { [film.id]: before[film.id] },
-          canLove: action === 'markWatched' && mark === 'watched' ? film : undefined,
-        })
+        if (quiet) {
+          commit(next)
+          return setNotice(null)
+        }
+        tell(film, before, next, askRating && isWatched(next[film.id]?.mark) && !isWatched(before[film.id]?.mark))
       },
+      rate: (film: Film, stars: Stars | null) => {
+        const next = applyRating(latest.current, film.id, stars, Date.now())
+        if (next !== latest.current) tell(film, latest.current, next, false)
+      },
+      openRating: (film: Film) => say({ text: film.title, ask: film, isWaiting: true }),
       restore: (patch: Patch) => {
         commit(applyPatch(latest.current, patch))
         setNotice(null)
@@ -86,7 +116,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
   }, [commit])
 
   const value = useMemo(
-    () => ({ library, markOf: (id: string) => library[id]?.mark, notice, isSaved, ...actions }),
+    () => ({ library, markOf: (id: string) => library[id]?.mark, starsOf: (id: string) => library[id]?.rating?.stars, notice, isSaved, ...actions }),
     [library, notice, isSaved, actions],
   )
   return <LibraryContext value={value}>{children}</LibraryContext>

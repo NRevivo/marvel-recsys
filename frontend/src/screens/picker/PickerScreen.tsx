@@ -64,7 +64,7 @@ export function WatchedPicker() {
     <Picker
       titles={titles}
       heading="What have you seen?"
-      intro="Watched titles are never recommended. Your favorites are already in."
+      intro="Watched titles are never recommended. Your favorites and rated titles are already in."
       searchLabel="Search films and series"
       mode="watched"
       status={`${idsIn(library, 'watched').length} watched`}
@@ -84,7 +84,7 @@ interface PickerProps {
 }
 
 function Picker({ titles, heading, intro, searchLabel, mode, status, isReady }: PickerProps) {
-  const { markOf, change, restore } = useLibrary()
+  const { library, markOf, starsOf, change, restore } = useLibrary()
   const [query, setQuery] = useState('')
   const navigate = useNavigate()
   const { state } = useLocation()
@@ -97,8 +97,7 @@ function Picker({ titles, heading, intro, searchLabel, mode, status, isReady }: 
 
   const toggle = (film: Film) => {
     if (!isChosen(film)) {
-      const mark = markOf(film.id)
-      before.current[film.id] = mark && { mark, at: Date.now() }
+      before.current[film.id] = library[film.id]
       return change(film, mode === 'favorite' ? 'addFavorite' : 'markWatched', { quiet: true })
     }
     if (film.id in before.current) {
@@ -129,7 +128,7 @@ function Picker({ titles, heading, intro, searchLabel, mode, status, isReady }: 
               key={film.id}
               film={film}
               selected={isChosen(film)}
-              isLocked={mode === 'watched' && markOf(film.id) === 'favorite'}
+              lock={mode === 'favorite' ? undefined : markOf(film.id) === 'favorite' ? 'favorite' : starsOf(film.id) && 'rated'}
               onToggle={() => toggle(film)}
             />
           ))}
