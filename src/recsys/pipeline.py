@@ -24,6 +24,7 @@ from recsys.models.item_knn import ItemKNN
 from recsys.models.mf import MatrixFactorization
 from recsys.models.popularity import PopularityRecommender
 from recsys.models.torch_mf import TorchMF
+from recsys.models.two_tower import TwoTowerRecommender
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LOCK_PATH = REPO_ROOT / "data" / "reports" / ".experiment.lock"
@@ -97,6 +98,21 @@ def make_bias_baseline() -> BiasBaseline:
 
 def make_item_knn() -> ItemKNN:
     return ItemKNN(make_bias_baseline(), **load_config("item_knn"))
+
+
+def make_two_tower(catalog: pd.DataFrame, settings: dict) -> TwoTowerRecommender:
+    """The two-tower model on the same content vectors as the content-based model.
+
+    `settings`: arguments of TwoTowerRecommender, plus `use_features` (false: ids only).
+    """
+    settings = dict(settings)
+    use_features = settings.pop("use_features")
+    return TwoTowerRecommender(
+        release_dates_by_movie_id(catalog),
+        film_vectors_by_movie_id(catalog) if use_features else None,
+        relevant_rating=load_config("evaluation")["relevant_rating"],
+        **settings,
+    )
 
 
 class FitOnce:
@@ -194,6 +210,7 @@ def build_models(
             release_dates=release_dates_by_movie_id(catalog),
             **load_config("torch_mf_bpr"),
         ),
+        "Two-Tower": lambda: make_two_tower(catalog, load_config("two_tower")),
         **{label: lambda label=label: hybrids[label] for label in hybrids},
     }
 
