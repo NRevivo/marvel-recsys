@@ -141,7 +141,8 @@ stopped there, without a validation run, and the fixed hybrid stays the default.
 
 **Star ratings (not in the model):** real stars make the lists more personal at the same accuracy, and
 more accurate only with many ratings. The served model still uses favorites only. Details in
-[docs/RATINGS.md](docs/RATINGS.md).
+[docs/RATINGS.md](docs/RATINGS.md). Using them only from 10 or 20 ratings on, or blending them in
+gradually, did not pass either: [docs/RATING_SWITCH.md](docs/RATING_SWITCH.md).
 
 **Rolling evaluation (closest to real use).** Models are refit every month on everything rated so
 far, and a new film can be recommended from its release day. A request is one user on one day they
@@ -225,6 +226,7 @@ After building the data (see [Data](#data)), each command reads its settings and
 | Two-Tower steps, validation | `uv run python scripts/run_experiments.py two_tower` | `configs/experiments/two_tower.yaml` | 15 fits |
 | Gated hybrid (after the hybrid row) | `uv run python scripts/evaluate_gate.py`, then `plot_gate.py` | `configs/experiments/gated_hybrid.yaml` | 25 fits of the Two-Tower, 13 of the hybrid |
 | Star ratings | `uv run python scripts/evaluate_ratings.py`, then `plot_ratings.py` | `configs/experiments/explicit_ratings.yaml` | 5 ALS fits, about 9 minutes |
+| Rating switch | `uv run python scripts/evaluate_switch.py`, then `plot_switch.py` | `configs/experiments/rating_switch.yaml` | 5 ALS fits, about 3 minutes |
 | Users with 1, 3 or 5 picks | `uv run python scripts/evaluate_picks.py` | in the script | 7 models once |
 | Model file for serving | `uv run python scripts/export_model.py` (parity also needs `--cutoff 2021-07-01`) | `configs/hybrid.yaml`, `configs/mf.yaml` | 1 fit each |
 | Personalization analysis (after serving parity) | `uv run python scripts/evaluate_personalization.py`, then `plot_personalization.py` | `configs/experiments/personalization.yaml` | none |

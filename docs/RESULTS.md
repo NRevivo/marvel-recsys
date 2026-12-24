@@ -341,6 +341,9 @@ Real star ratings against favorites only, on simulated visitors: more personal l
 no reliable accuracy gain with 3 to 10 ratings (+0.002 [-0.002, +0.006]), and a gain with 20. The served
 model is unchanged. Full results: [RATINGS.md](RATINGS.md).
 
+A follow-up on 2012-17 tested switching to stars at 10 or 20 ratings and a gradual blend. None passed its
+rules; the blend came closest (+0.003 [-0.001, +0.008]): [RATING_SWITCH.md](RATING_SWITCH.md).
+
 ## Limitations
 
 - These are validation results. Scores of the single models are optimistic after more than 110

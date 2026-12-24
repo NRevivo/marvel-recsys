@@ -142,7 +142,7 @@ Keep the served model as it is, and keep collecting ratings. Reasons:
 
 **A hypothesis, not a result:** use the stars only from 10 or 20 ratings on, and favorites before that.
 It was read off these results, so these windows cannot confirm it. The years before 2017-07 have not
-been used by this experiment and could.
+been used by this experiment and could. Tested since, and it did not hold: [RATING_SWITCH.md](RATING_SWITCH.md).
 
 ## Limitations
 
