@@ -57,12 +57,8 @@ def release_dates_by_movie_id(catalog: pd.DataFrame) -> pd.Series:
     )
 
 
-def film_vectors_by_movie_id(catalog: pd.DataFrame) -> pd.DataFrame:
-    """Content vectors of the MovieLens films only, indexed by movie_id.
-
-    Vectors are built over the whole catalog (series included) so every title shares one
-    scale; only films with a MovieLens id can be scored against MovieLens ratings.
-    """
+def title_vectors(catalog: pd.DataFrame) -> pd.DataFrame:
+    """Content vectors of the whole catalog, series included, indexed by imdb_id."""
     vectors = build_content_vectors_from_files(
         catalog, REPO_ROOT / "resources" / "marvel", load_config("content")
     )
@@ -70,6 +66,16 @@ def film_vectors_by_movie_id(catalog: pd.DataFrame) -> pd.DataFrame:
     if empty:
         titles = catalog.set_index("imdb_id").loc[empty, "title"].tolist()
         print(f"WARNING: {len(empty)} titles have a zero content vector: {titles}")
+    return vectors
+
+
+def film_vectors_by_movie_id(catalog: pd.DataFrame) -> pd.DataFrame:
+    """Content vectors of the MovieLens films only, indexed by movie_id.
+
+    Vectors are built over the whole catalog (series included) so every title shares one
+    scale; only films with a MovieLens id can be scored against MovieLens ratings.
+    """
+    vectors = title_vectors(catalog)
     films = catalog.dropna(subset=["movie_id"])
     film_vectors = vectors.loc[films["imdb_id"]]
     film_vectors.index = pd.Index(films["movie_id"].astype(int), name="movie_id")
@@ -132,6 +138,8 @@ class FitOnce:
             self._fitted_on = ratings
 
     def __getattr__(self, name: str):
+        if name == "_model" or name.startswith("__"):  # asked by pickle before _model exists
+            raise AttributeError(name)
         return getattr(self._model, name)
 
 
