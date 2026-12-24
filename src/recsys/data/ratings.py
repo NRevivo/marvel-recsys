@@ -47,6 +47,8 @@ def load_ratings_for_movies(ratings_path: Path, movie_ids: list[int]) -> pd.Data
     """Read only the ratings of the given films.
 
     Returns columns: user_id, movie_id, rating (0.5 to 5.0), timestamp (Unix seconds).
+    Sorted by user, time and film. The film matters: many ratings share a second, and without it
+    their order changes from build to build, and with it the last digits of a trained model.
     """
     if not movie_ids:
         raise ValueError("No movie ids given")
@@ -54,7 +56,7 @@ def load_ratings_for_movies(ratings_path: Path, movie_ids: list[int]) -> pd.Data
         SELECT userId AS user_id, movieId AS movie_id, rating, timestamp
         FROM read_csv(?, header = true, columns = ?)
         WHERE movieId IN (SELECT UNNEST(?::INTEGER[]))
-        ORDER BY user_id, timestamp
+        ORDER BY user_id, timestamp, movie_id
     """
     connection = duckdb.connect()
     ratings = connection.execute(query, [str(ratings_path), RATINGS_CSV_COLUMNS, movie_ids]).df()

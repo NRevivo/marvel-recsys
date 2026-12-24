@@ -23,6 +23,17 @@ def test_load_keeps_only_requested_movies(tmp_path):
     assert list(ratings.columns) == ["user_id", "movie_id", "rating", "timestamp"]
 
 
+def test_ratings_of_the_same_second_are_ordered_by_film(tmp_path):
+    ratings_path = tmp_path / "ratings.csv"
+    ratings_path.write_text(
+        "userId,movieId,rating,timestamp\n2,10,5.0,50\n1,30,4.0,100\n1,10,3.0,100\n1,20,2.0,100\n"
+    )
+    ratings = load_ratings_for_movies(ratings_path, [10, 20, 30])
+
+    assert ratings["movie_id"].tolist() == [10, 20, 30, 10]
+    assert ratings["rating"].tolist() == [3.0, 2.0, 4.0, 5.0]
+
+
 def test_user_and_movie_thresholds_are_inclusive():
     ratings = make_ratings([(1, 10), (1, 11), (2, 10)])
 
