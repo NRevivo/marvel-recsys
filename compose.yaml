@@ -1,0 +1,20 @@
+# The API on this computer:   docker compose up --build   ->   http://127.0.0.1:8000/docs
+# Another port:               API_PORT=9000 docker compose up --build
+services:
+  api:
+    build: .
+    image: marvel-recsys-api
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000" # this computer only
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      RECSYS_CORS_ORIGINS: ${RECSYS_CORS_ORIGINS:-}
+    volumes:
+      # Film artwork is copyrighted, so it is lent to the container and never part of the image.
+      - ./data/images:/app/images:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1
+    mem_limit: 512m
+    restart: unless-stopped

@@ -1,0 +1,13 @@
+# Nothing is sent to Docker unless it is listed here, so a new private file stays out by default.
+*
+!pyproject.toml
+!uv.lock
+!src/recsys/__init__.py
+!src/recsys/api
+!src/recsys/serving
+!artifacts/*/manifest.json
+!artifacts/*/arrays.npz
+!data/processed/app_catalog.json
+!resources/marvel/characters.json
+**/__pycache__
+**/.DS_Store
