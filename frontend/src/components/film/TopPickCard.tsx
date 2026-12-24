@@ -21,7 +21,7 @@ export function TopPickCard({ rec }: { rec: Recommendation }) {
         <h3 className="m-0 text-[19px] leading-tight font-bold tracking-[-0.015em] md:text-[26px]">{film.title}</h3>
         <span className="text-[13px] text-white/55 md:text-sm">{film.year} · {film.runtime}</span>
         {rec.explanation && <p className="m-0 mt-1 text-sm leading-relaxed text-white/80 md:text-base">{rec.explanation}</p>}
-        <div className="mt-auto flex items-center gap-2 pt-2">
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
           <LeadButton film={film} />
           {isWatched(markOf(film.id)) && <TitleLine film={film} />}
           <TitleButton film={film} />
