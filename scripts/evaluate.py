@@ -1,15 +1,14 @@
-"""Evaluate every model on the same split and print the results table.
+"""Evaluate every model on validation and print the results table.
 
 Usage:
     uv run python scripts/evaluate.py           # validation: fit on train, score validation
-    uv run python scripts/evaluate.py --final   # test: fit on train + validation, score test
     uv run python scripts/evaluate.py --ablation                   # hybrid, one part off at a time
     uv run python scripts/evaluate.py --models Two-Tower --reference "Hybrid (fixed)"  # only these
     uv run python scripts/evaluate.py --availability none          # original protocol
     uv run python scripts/evaluate.py --availability window_start  # T0 only
     uv run python scripts/evaluate.py --availability window_end    # T1 only
 
-The test set is for the final results table only: use --final once, at the end.
+The test set cannot be reached from here: only scripts/final_evaluation.py scores it, once.
 """
 
 import argparse
@@ -45,9 +44,6 @@ from recsys.pipeline import (
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--final", action="store_true", help="score the test set (once, at the end)"
-    )
-    parser.add_argument(
         "--availability",
         choices=["both", "window_start", "window_end", "none"],
         default=None,
@@ -69,8 +65,6 @@ def main() -> None:
 
 
 def evaluate_all(args: argparse.Namespace) -> None:
-    is_final = args.final
-
     data_config, eval_config = load_config("data"), load_config("evaluation")
     ratings, catalog = load_ratings_and_catalog()
     films = catalog.dropna(subset=["movie_id"])
@@ -85,7 +79,6 @@ def evaluate_all(args: argparse.Namespace) -> None:
             eval_config["test_start"],
             data_config["min_user_ratings"],
             data_config["min_movie_ratings"],
-            final=is_final,
             release_dates=None if mode == "none" else release_dates,
             test_end=eval_config["test_end"],
             availability="window_end" if mode == "none" else mode,

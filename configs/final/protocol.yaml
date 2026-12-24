@@ -1,0 +1,65 @@
+# The final evaluation, fixed before the test set is scored. Explained in docs/FINAL_EVALUATION.md.
+# frozen.json (next to this file) has the hash of everything the result depends on, this file
+# included: after `--freeze` any change stops the run.
+
+# The history ends where the window starts. The rehearsal is the validation year, run through
+# exactly the code of the test.
+windows:
+  rehearsal: {start: "2021-07-01", end: "2022-07-01"}
+  test: {start: "2022-07-01", end: "2023-10-14"}
+
+candidate: Hybrid (fixed)       # the model that the app serves
+primary_metric: ndcg@5
+
+# Confirmatory comparisons: candidate minus baseline, paired per user. All four are decided
+# together. margin 0: the candidate must be better. margin > 0: it must not be worse by more.
+comparisons:
+  beats_popularity: {scenario: T0, baseline: Popularity (liked count), margin: 0.0}
+  beats_bias: {scenario: T0, baseline: Bias baseline, margin: 0.0}
+  keeps_mf_quality: {scenario: T0, baseline: MF NumPy (ALS), margin: 0.01}
+  beats_content_with_new_films: {scenario: T1, baseline: Content-based, margin: 0.0}
+
+statistics:
+  alpha: 0.025          # one-sided, Holm-adjusted over the four comparisons
+  permutations: 10000   # paired sign-flip test
+  resamples: 10000      # bootstrap over users, 95% interval
+  seed: 42
+
+# Ratings a user has in the history: the first number of each group. Description only.
+history_groups: [5, 10, 20, 50]
+
+# NDCG@5 [T0, T1] that the rehearsal must reproduce (docs/RESULTS.md).
+rehearsal_expected:
+  Popularity (liked count): [0.3560, 0.1792]
+  Popularity (rating count): [0.3010, 0.1527]
+  Bias baseline: [0.4914, 0.2474]
+  Content-based: [0.3150, 0.3479]
+  Item-based CF: [0.4700, 0.2362]
+  MF NumPy (SGD): [0.5225, 0.2640]
+  MF NumPy (ALS): [0.5211, 0.2635]
+  MF PyTorch (MSE): [0.5168, 0.2608]
+  MF PyTorch (BPR): [0.5093, 0.2537]
+  Two-Tower: [0.5138, 0.4403]
+  Hybrid (fixed): [0.5276, 0.5381]
+  Hybrid (adaptive): [0.5180, 0.5320]
+rehearsal_tolerance: 0.0005
+
+# What must not change between the freeze and the test. Data files are compared byte by byte.
+frozen:
+  - configs/*.yaml
+  - configs/final/protocol.yaml
+  - resources/marvel/*
+  - data/processed/marvel_ratings.parquet
+  - data/processed/catalog.parquet
+  - src/recsys/pipeline.py
+  - src/recsys/data/ratings.py
+  - src/recsys/data/split.py
+  - src/recsys/features/content.py
+  - src/recsys/models/*.py
+  - src/recsys/evaluation/evaluator.py
+  - src/recsys/evaluation/final.py
+  - src/recsys/evaluation/metrics.py
+  - src/recsys/evaluation/protocol.py
+  - src/recsys/evaluation/rolling.py
+  - scripts/final_evaluation.py
+  - uv.lock

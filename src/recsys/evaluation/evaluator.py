@@ -105,6 +105,8 @@ class ScenarioReport:
     warm: ScenarioResult
     cold_only: ScenarioResult
     cold_in_full: ScenarioResult  # recall of liked cold films inside the full top-k lists
+    # Per user, for analysis: the first max(ks) films shown and the films they liked.
+    top_lists: dict[int, tuple[list[int], set[int]]]
     num_new_users_skipped: int
     fit_seconds: float
     recommend_ms_per_user: float
@@ -167,6 +169,7 @@ def evaluate_scenarios(
         warm=restricted(warm),
         cold_only=restricted(cold),
         cold_in_full=cold_in_full,
+        top_lists={u: (rankings[u][: max(ks)], liked_by_user[u]) for u in users},
         num_new_users_skipped=len(new_users),
         fit_seconds=fit_seconds,
         recommend_ms_per_user=recommend_ms,
